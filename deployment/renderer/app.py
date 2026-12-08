@@ -204,6 +204,11 @@ def render_tile(z, x, y):
     return image.tostring("png")
 
 
+@app.get("/")
+def index():
+    return jsonify({"service": "openmap-renderer", "engine": "Mapnik", "status": "ok"})
+
+
 @app.get("/health")
 def health():
     return jsonify({"status": "ok", "renderer": "Mapnik", "data_source": "OpenMap Rails API database"})
