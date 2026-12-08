@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: openstreetmap/iD
-          ref: v2.41.2
+          ref: v2.42.3
           path: upstream-id
 
       - name: Set up Node.js
