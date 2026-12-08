@@ -95,11 +95,16 @@ settings = {
   "support_email" => "admin@openmap.invalid",
   "email_from" => "OpenMap <no-reply@openmap.invalid>",
   "email_return_path" => "no-reply@openmap.invalid",
-  "nominatim_url" => nil,
-  "overpass_url" => nil,
-  "graphhopper_url" => nil,
-  "fossgis_osrm_url" => nil,
-  "fossgis_valhalla_url" => nil,
+  # These integrations are intentionally disabled until OpenMap operates
+  # compatible services. The upstream layout still requires non-nil CSP
+  # sources, so use a reserved, non-resolving placeholder origin.
+  "nominatim_url" => "https://openmap.invalid",
+  "overpass_url" => "https://openmap.invalid",
+  "graphhopper_url" => "https://openmap.invalid",
+  "fossgis_osrm_url" => "https://openmap.invalid",
+  "fossgis_valhalla_url" => "https://openmap.invalid",
+  "wikidata_api_url" => "https://openmap.invalid",
+  "wikimedia_commons_url" => "https://openmap.invalid",
   "tile_cdn_url" => "https://tiles.openmap.invalid"
 }
 File.write("config/settings.local.yml", YAML.dump(settings))
