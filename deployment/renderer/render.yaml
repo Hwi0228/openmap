@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: openmap-renderer
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deployment/renderer/Dockerfile
+    dockerContext: ./deployment/renderer
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENMAP_WEBSITE_ORIGIN
+        value: https://openmap-website-hrzf.onrender.com

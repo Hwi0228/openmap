@@ -28,8 +28,7 @@ RUN git -C /app apply --check /tmp/disable-signup-email-confirmation.patch \
  && git -C /app apply /tmp/disable-signup-email-confirmation.patch
 
 # Replace upstream's public and third-party tile providers with the OpenMap
-# tile endpoint. Until the OpenMap renderer is deployed, the base map remains
-# blank rather than silently displaying OpenStreetMap tiles.
+# tile endpoint. The layer points only to the OpenMap-owned Mapnik renderer.
 RUN cat > config/layers.yml <<'YAML'
 - leafletOsmId: "OpenMap"
   code: "O"
@@ -37,7 +36,7 @@ RUN cat > config/layers.yml <<'YAML'
   nameId: "standard"
   canEmbed: true
   maxZoom: 22
-  tileUrl: "/tiles/{z}/{x}/{y}.png"
+  tileUrl: "https://openmap-renderer.onrender.com/tiles/{z}/{x}/{y}.png"
 YAML
 
 # Puma is added as the production HTTP server.
