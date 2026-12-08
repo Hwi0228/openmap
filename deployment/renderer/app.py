@@ -109,6 +109,16 @@ def make_map():
     params = database_parameters()
     map_xml = [
         '<Map srs="EPSG:3857" background-color="#f5f2e9">',
+        style_xml("terrain", [
+            ("[natural] = 'land'", '<PolygonSymbolizer fill="#e8e3d5"/>'),
+            ("[natural] = 'grassland'", '<PolygonSymbolizer fill="#dfe8c9"/>'),
+            ("[natural] = 'scrub'", '<PolygonSymbolizer fill="#cbd6ae"/>'),
+            ("[natural] = 'wood'", '<PolygonSymbolizer fill="#a9c39b"/>'),
+            ("[natural] = 'bare_rock'", '<PolygonSymbolizer fill="#b9ad9a"/>'),
+            ("[natural] = 'sand'", '<PolygonSymbolizer fill="#ead9ae"/>'),
+            ("[natural] = 'wetland'", '<PolygonSymbolizer fill="#b9d0bd"/>'),
+            ("[natural] = 'water'", '<PolygonSymbolizer fill="#a9d1e3"/>'),
+        ]),
         style_xml("landuse", [
             ("[landuse] = 'residential'", '<PolygonSymbolizer fill="#e9e5d8"/>'),
             ("[landuse] = 'industrial'", '<PolygonSymbolizer fill="#e6e0d8"/>'),
@@ -172,6 +182,7 @@ def make_map():
     map_xml.append("</Map>")
     # Insert layers before the closing Map tag, preserving paint order.
     map_xml.pop()
+    add_layer("terrain", "terrain", way_sql("polygon"))
     add_layer("landuse", "landuse", way_sql("polygon"))
     add_layer("water", "water", way_sql("polygon"))
     add_layer("buildings", "buildings", way_sql("polygon"))
