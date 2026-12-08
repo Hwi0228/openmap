@@ -12,4 +12,4 @@ The workflow uses these GitHub Actions variables when configured:
 
 Until all three are configured, the build points iD at the reserved `.invalid` domain. This is deliberate: iD must not silently use the public OpenStreetMap API. The editor becomes usable only after the OpenMap Rails application and OAuth client are deployed and these variables are set.
 
-The deployed upstream version is pinned to the `v2.41.2` release tag in the Pages workflow. The workflow is the only frontend build definition; this directory intentionally contains no local UI implementation.
+The deployed upstream version is pinned to the `v2.42.3` release tag in the Pages workflow. The workflow is the only frontend build definition; this directory intentionally contains no local UI implementation.
