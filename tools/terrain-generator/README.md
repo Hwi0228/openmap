@@ -1,44 +1,67 @@
 # OpenMap procedural terrain generator
 
-A deterministic, dependency-free terrain generator that exports real OSM-compatible
-closed ways. It creates only natural terrain: continent/island landmasses, mountain
-belts, biome patches, and lakes. It does not create roads, buildings, cities,
-administrative boundaries, labels, or import OpenStreetMap source data.
+A deterministic, dependency-free synthetic world generator. It creates one
+shared global elevation field and derives land, mountain belts, rivers, lakes,
+and biomes from that field. It does **not** download, trace, or import
+OpenStreetMap source data.
 
-## Generation model
+## Terrain model
 
-- 2D gradient Perlin noise for irregular coastlines and terrain boundaries
-- FBM (multi-octave noise) for large and small-scale detail
-- Domain warping to bend noise coordinates and avoid circular/blob-like shapes
-- Ridged noise for mountain-belt geometry
-- Seeded placement for reproducible output
+1. **Continental cratons** — authored synthetic control polygons establish
+   coherent continental silhouettes. A domain-warped signed-distance field
+   creates irregular coastlines and peninsulas.
+2. **Tectonic plates** — a seeded moving-plate field approximates convergent and
+   divergent boundaries. A warped Voronoi metric avoids perfectly straight
+   plate edges; convergent boundaries contribute localized uplift.
+3. **Elevation** — continental crust, tectonic uplift, multi-scale gradient
+   noise, and ridged detail are combined into one global elevation field.
+4. **Erosion** — conservative thermal-relaxation passes reduce isolated steep
+   spikes while retaining major relief.
+5. **Hydrology** — D8 steepest-descent routing and flow accumulation derive
+   river paths. Inland lakes are extracted from explicit low-elevation
+   intermontane/tectonic basin depressions in the same elevation field.
+6. **Climate and biomes** — latitude, elevation, moisture noise, and a simple
+   coastal humidity term classify forest, grassland, scrub, desert, and tundra.
+7. **OSM extraction** — raster classes are traced into closed OSM ways; rivers
+   are emitted as open ways. Polygon ways reuse the first node reference to
+   form valid closed rings.
+
+This is a stylized procedural model, **not** a physically calibrated plate
+simulation, climate model, or hydrological solver. Its purpose is to produce a
+coherent fictional world for OpenMap, not to reproduce Earth's geography.
 
 ## Run
 
-```bash
-python3 tools/terrain-generator/generate.py \
-  --seed 20261208 --continents 4 --islands 12 \
-  --output openmap-terrain.osm
-```
+    python3 tools/terrain-generator/generate.py \
+      --seed 20261208 \
+      --resolution 720 \
+      --output data/generated/openmap-terrain.osm
 
-The script uses only Python's standard library. It writes an OSM XML file with
-negative temporary IDs. Review it and upload through an OSM-compatible editor
-such as JOSM to the OpenMap website. The generator itself never connects to or
-writes directly into the production database.
+The grid is global equirectangular: resolution columns by half as many rows.
+The default 720 × 360 grid has 0.5-degree cells. Valid resolutions are even
+integers from 180 through 1440. Only the Python standard library is required.
 
-## Terrain tags
+The generator writes OSM XML with negative temporary IDs. Review the output
+before uploading through an OSM-compatible editor or a controlled import path.
+The generator never connects to or writes directly into a database.
 
-- `natural=land`: base landmass
-- `natural=bare_rock`: stylized mountain belts
-- `natural=wood`, `natural=scrub`, `natural=grassland`: biome patches
-- `natural=water`: lakes
+## Generated tags
 
-Generated features carry `openmap:generated=terrain` and a terrain type tag,
-so they can be identified separately from user-created features.
+- natural=land — continental landmass
+- natural=bare_rock — elevated, rugged mountain terrain
+- natural=wood, grassland, scrub, sand, heath — climate-derived biome
+- natural=water — basin lakes
+- waterway=river — D8-derived drainage paths
+- openmap:generated=terrain — identifies generator-owned features
+- openmap:terrain:type — continent, mountain, biome, lake, or river
 
-## Rendering
+All generated features carry source=OpenMap synthetic elevation model. No
+roads, buildings, settlements, administrative boundaries, labels, or external
+map features are generated.
 
-The Mapnik renderer has a dedicated terrain polygon style. Ocean remains the map
-background; generated land, mountain, biome, and lake polygons are drawn from
-OpenMap's own Rails current-object tables. No external tile or map-data source is
-used.
+## Validation
+
+    python3 -m unittest discover -s tools/terrain-generator -p 'test_*.py'
+
+The tests check deterministic output and OSM node/way integrity. They do not
+validate visual realism or claim geophysical accuracy.
