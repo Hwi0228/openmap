@@ -12,6 +12,24 @@ The upstream Rails application provides the website, accounts, OAuth provider, c
 
 OpenMap carries one narrowly scoped policy patch in `patches/disable-signup-email-confirmation.patch`: newly registered accounts are activated immediately instead of being left pending until an email confirmation link is used. Email addresses remain required for account identity and account-related communication. The upstream email-change confirmation flow is unchanged.
 
+## iD editor OAuth
+
+The embedded upstream iD editor reads its OAuth client ID from the Rails `id_application` setting. The entrypoint maps the Render environment variable `OPENMAP_ID_APPLICATION` to that setting.
+
+Register an OAuth 2 application on the OpenMap website with the website origin as its redirect URI, then set only its **Client ID** as `OPENMAP_ID_APPLICATION` in Render. Do not put the Client Secret in this variable. Without the Client ID, the upstream website intentionally reports that iD is not configured.
+
+The GitHub Pages build of iD has separate build-time variables (`OPENMAP_OAUTH_CLIENT_ID`, `OPENMAP_OAUTH_URL`, and `OPENMAP_API_URL`); those do not configure the Rails-embedded editor.
+
+## Base map and renderer
+
+The upstream `config/layers.yml` is replaced at image build time with one OpenMap layer:
+
+- Tile URL: `/tiles/{z}/{x}/{y}.png`
+- No public OSM tile, CyclOSM, HOT, MapTiler, or other third-party base layers are exposed.
+- The URL is reserved for the OpenMap-owned renderer. Until that renderer is deployed, the base map is blank; there is deliberately no fallback to public OpenStreetMap tiles.
+
+This is separate from the Rails API. The API database contains only OpenMap-created objects and is not populated from OSM planet files or regional extracts. The renderer must later consume this same OpenMap database.
+
 ## Database safety
 
 The service must use a **new, empty PostgreSQL + PostGIS database**. Do not point it at the existing prototype Neon branch or the legacy FastAPI schema.
@@ -35,8 +53,8 @@ The service uses Render's generated hostname through `RENDER_EXTERNAL_HOSTNAME`.
 
 ## Current limitations
 
-- This is the upstream Rails website/API layer; the renderer is not deployed yet.
+- This is the upstream Rails website/API layer; the OpenMap tile renderer is not deployed yet.
 - OpenMap has no imported OSM planet or regional data. The API database starts empty.
-- The map tile endpoint must be replaced with an OpenMap-owned renderer before map browsing can show OpenMap features. The config intentionally disables OSM's public geocoder, Overpass, and routing endpoints.
+- The Rails map layer now points only to the future OpenMap tile endpoint, so map backgrounds remain blank until the renderer is online.
 - Email delivery is not required for initial signup; password-reset and account-notification email delivery still need SMTP configuration and a mail-job worker.
 - OAuth client registration, storage persistence, backups, and production process sizing still require configuration.

@@ -18,5 +18,7 @@ services:
           type: web
           name: openmap-website
           envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: OPENMAP_ID_APPLICATION
+        sync: false
       - key: OPENMAP_DB_BOOTSTRAP
         value: "false"

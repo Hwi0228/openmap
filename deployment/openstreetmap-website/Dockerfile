@@ -27,6 +27,19 @@ COPY deployment/openstreetmap-website/patches/disable-signup-email-confirmation.
 RUN git -C /app apply --check /tmp/disable-signup-email-confirmation.patch \
  && git -C /app apply /tmp/disable-signup-email-confirmation.patch
 
+# Replace upstream's public and third-party tile providers with the OpenMap
+# tile endpoint. Until the OpenMap renderer is deployed, the base map remains
+# blank rather than silently displaying OpenStreetMap tiles.
+RUN cat > config/layers.yml <<'YAML'
+- leafletOsmId: "OpenMap"
+  code: "O"
+  layerId: "openmap"
+  nameId: "standard"
+  canEmbed: true
+  maxZoom: 22
+  tileUrl: "/tiles/{z}/{x}/{y}.png"
+YAML
+
 # Puma is added as the production HTTP server.
 RUN printf '\ngem "puma"\n' >> Gemfile \
  && bundle install \
@@ -113,6 +126,12 @@ settings = {
   "wikimedia_commons_url" => "https://openmap.invalid",
   "tile_cdn_url" => "https://tiles.openmap.invalid"
 }
+
+# The iD OAuth client ID is public configuration, not a client secret.
+# Omit the setting entirely until the OAuth application has been registered.
+id_application = ENV["OPENMAP_ID_APPLICATION"]
+settings["id_application"] = id_application if id_application && !id_application.empty?
+
 File.write("config/settings.local.yml", YAML.dump(settings))
 '
 
