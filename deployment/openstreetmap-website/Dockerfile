@@ -40,6 +40,12 @@ local:
   root: <%= Rails.root.join("storage") %>
 YAML
 
+RUN cat > config/settings.local.yml <<'YAML'
+server_protocol: "https"
+server_url: "openmap.invalid"
+generator: "OpenMap"
+YAML
+
 # Rails initialization reads database.yml even for asset tasks. A build-only URL
 # satisfies configuration loading; it is never used to connect to a database.
 RUN DATABASE_URL=postgresql://127.0.0.1/openmap_build \
