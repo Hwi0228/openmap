@@ -1,5 +1,5 @@
 # Keep the Rails website source pinned to a reviewed upstream commit.
-FROM ruby:3.3-bookworm
+FROM ruby:3.3-trixie
 
 ENV DEBIAN_FRONTEND=noninteractive
 
