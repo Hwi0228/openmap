@@ -18,7 +18,7 @@ COPY app.py ./app.py
 # missing; this catches native Mapnik ABI and packaging issues before deploy.
 RUN python3 -m py_compile app.py \
  && python3 -c "import mapnik, psycopg2, flask; print('Mapnik Python bindings loaded')" \
- && command -v gunicorn
+ && python3 -m gunicorn --version
 
 EXPOSE 10000
-CMD ["gunicorn", "--bind", "0.0.0.0:10000", "--workers", "1", "--threads", "4", "--timeout", "90", "--log-level", "debug", "--access-logfile", "-", "--error-logfile", "-", "app:app"]
+CMD ["python3", "-m", "gunicorn", "--bind", "0.0.0.0:10000", "--workers", "1", "--threads", "4", "--timeout", "90", "--log-level", "debug", "--access-logfile", "-", "--error-logfile", "-", "app:app"]
