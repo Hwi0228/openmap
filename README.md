@@ -7,7 +7,18 @@ OpenMap is a collaborative fictional-world mapping platform inspired by OpenGeof
 - Frontend: React, Vite, TypeScript, MapLibre GL JS
 - API: FastAPI, asyncpg
 - Database: Neon PostgreSQL + PostGIS
-- Hosting: Render (static frontend + API service)
+- Hosting: GitHub Pages (frontend) + Render (API)
+
+## Deployment
+
+- Frontend: https://hwi0228.github.io/openmap/
+- API: https://openmap-api.onrender.com
+- GitHub Actions builds and deploys the frontend on pushes to `main`.
+- Render runs only the FastAPI API service.
+
+Enable GitHub Pages in repository settings and select **GitHub Actions** as the build and deployment source. The workflow is `.github/workflows/deploy-pages.yml`.
+
+The API's `DATABASE_URL` is a secret and must be configured in Render's Environment settings. Never commit a real `.env` file or database URL.
 
 ## Local development
 
@@ -31,19 +42,11 @@ npm install
 npm run dev
 ```
 
-Set `VITE_API_BASE_URL=http://localhost:8000` in `frontend/.env.local` if the API is not running at its default URL.
+Set `VITE_API_BASE_URL=http://localhost:8000` in `frontend/.env.local` when developing locally.
 
 ## Database
 
-Apply migrations in order from `database/migrations/` to the Neon `openmap` database. The initial schema uses EPSG:3857 geometries for the fictional map canvas and PostGIS-generated vector tiles.
-
-## Render
-
-The root `render.yaml` defines:
-- `openmap-api`: FastAPI web service
-- `openmap-web`: static Vite frontend
-
-The API's `DATABASE_URL` is a secret and must be supplied in Render's Environment settings. Never commit a real `.env` file or database URL.
+The initial schema migration is in `database/migrations/001_initial.sql`. It uses EPSG:3857 geometries and PostGIS-generated vector tiles.
 
 ## Current scope
 
