@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: openmap-website
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deployment/openstreetmap-website/Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: OPENMAP_PUBLIC_HOST
+        fromService:
+          type: web
+          name: openmap-website
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: OPENMAP_DB_BOOTSTRAP
+        value: "false"
