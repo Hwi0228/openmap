@@ -34,8 +34,12 @@ production:
   pool: <%= ENV.fetch("RAILS_MAX_THREADS", 3) %>
 YAML
 
-RUN RAILS_ENV=production bundle exec i18n export \
- && SECRET_KEY_BASE_DUMMY=1 RAILS_ENV=production bundle exec rails assets:precompile
+# Rails initialization reads database.yml even for asset tasks. A build-only URL
+# satisfies configuration loading; it is never used to connect to a database.
+RUN DATABASE_URL=postgresql://127.0.0.1/openmap_build \
+    SECRET_KEY_BASE_DUMMY=1 RAILS_ENV=production bundle exec i18n export \
+ && DATABASE_URL=postgresql://127.0.0.1/openmap_build \
+    SECRET_KEY_BASE_DUMMY=1 RAILS_ENV=production bundle exec rails assets:precompile
 
 RUN cat > /entrypoint.sh <<'SH'
 #!/bin/sh
@@ -77,7 +81,7 @@ if [ "${OPENMAP_DB_BOOTSTRAP:-false}" = "true" ]; then
   RAILS_ENV=production bundle exec rails db:prepare
 fi
 
-exec bundle exec puma -C config/puma.rb
+exec bundle exec puma -C config/puma.rb -b "tcp://0.0.0.0:${PORT:-3000}" -t 3:3
 SH
 RUN chmod +x /entrypoint.sh
 
