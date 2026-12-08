@@ -1,0 +1,48 @@
+name: Generate initial terrain dataset (one-time)
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# This job is intentionally gated to one uniquely named commit.
+# The generated-data commit and all later commits will skip it.
+jobs:
+  generate:
+    if: github.event.head_commit.message == 'feat: trigger one-time terrain generation'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out OpenMap
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate initial terrain
+        run: |
+          mkdir -p data/generated
+          python tools/terrain-generator/generate.py \
+            --seed 20261208 \
+            --continents 4 \
+            --islands 12 \
+            --output data/generated/openmap-terrain.osm
+
+      - name: Commit generated dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/openmap-terrain.osm
+          if git diff --cached --quiet; then
+            echo "Generated terrain is unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: add initial generated terrain dataset [skip ci]" \
+            -m "Co-authored-by: Hwi0228 & ChatGPT <ai.team@openai.com>"
+          git push origin HEAD:main
