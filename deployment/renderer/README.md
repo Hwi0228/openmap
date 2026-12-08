@@ -1,6 +1,6 @@
 # OpenMap Mapnik tile renderer
 
-This service uses the upstream Mapnik rendering engine to produce raster PNG tiles from the **OpenMap Rails database**.
+This service uses the upstream Mapnik rendering engine to produce raster PNG tiles from the **OpenMap Rails database**. It is deployed at `https://openmap-renderer.onrender.com` and serves `/tiles/{z}/{x}/{y}.png`.
 
 ## Data boundary
 
@@ -49,4 +49,4 @@ The initial stylesheet is deliberately lightweight: land use, water, buildings, 
 - The in-memory cache is lost on restart and is not a durable tile store.
 - The Neon database is the source of truth. The renderer has read-only application behavior.
 - The Rails database schema has no geometry columns for current objects; the renderer constructs geometry at query time from the Rails latitude/longitude and way-node tables. For large maps, add maintained PostGIS geometry/indexes via a reviewed Rails-compatible migration or a dedicated derived-data pipeline.
-- This first deployment is a functional Mapnik raster endpoint, not the full `mod_tile/renderd` cache topology. It keeps the initial service small and can later be moved behind renderd without changing the tile URL contract.
+- This first deployment is a direct Mapnik raster endpoint, not the full `mod_tile/renderd` cache topology. It keeps the initial service small and can later be moved behind renderd without changing the tile URL contract.

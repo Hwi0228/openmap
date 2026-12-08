@@ -108,7 +108,7 @@ def style_xml(name, rules):
 def make_map():
     params = database_parameters()
     map_xml = [
-        '<Map srs="+init=epsg:3857" background-color="#f5f2e9">',
+        '<Map srs="EPSG:3857" background-color="#f5f2e9">',
         style_xml("landuse", [
             ("[landuse] = 'residential'", '<PolygonSymbolizer fill="#e9e5d8"/>'),
             ("[landuse] = 'industrial'", '<PolygonSymbolizer fill="#e6e0d8"/>'),
@@ -144,7 +144,7 @@ def make_map():
     ]
 
     def add_layer(name, style, table):
-        map_xml.append(f'<Layer name="{name}" srs="+init=epsg:3857">')
+        map_xml.append(f'<Layer name="{name}" srs="EPSG:3857">')
         map_xml.append(f"<StyleName>{style}</StyleName><Datasource>")
         values = {
             "type": "postgis",
