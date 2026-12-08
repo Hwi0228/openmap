@@ -7,11 +7,11 @@ on:
 permissions:
   contents: write
 
-# This job is intentionally gated to one uniquely named commit.
-# The generated-data commit and all later commits will skip it.
+# Only the uniquely named trigger commit runs the generator.
+# The resulting dataset commit and all future commits are ignored.
 jobs:
   generate:
-    if: github.event.head_commit.message == 'feat: trigger one-time terrain generation'
+    if: contains(github.event.head_commit.message, 'trigger terrain generation once')
     runs-on: ubuntu-latest
     steps:
       - name: Check out OpenMap
