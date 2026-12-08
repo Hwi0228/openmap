@@ -108,7 +108,7 @@ def style_xml(name, rules):
 def make_map():
     params = database_parameters()
     map_xml = [
-        '<Map srs="EPSG:3857" background-color="#f5f2e9">',
+        '<Map srs="EPSG:3857" background-color="#dceaf0">',
         style_xml("terrain", [
             ("[natural] = 'land'", '<PolygonSymbolizer fill="#e8e3d5"/>'),
             ("[natural] = 'grassland'", '<PolygonSymbolizer fill="#dfe8c9"/>'),

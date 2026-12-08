@@ -77,7 +77,8 @@ class TerrainGenerator:
         self.next_way_id = -1
 
     def warped_shape(self, lon: float, lat: float, rx: float, ry: float,
-                     count: int, salt: int, elongation: float = 1.0) -> list[tuple[float, float]]:
+                     count: int, salt: int, elongation: float = 1.0,
+                     ridged_detail: bool = False) -> list[tuple[float, float]]:
         # Domain warping bends the sampling coordinates before FBM is evaluated.
         angle_offset = (salt % 997) * 0.017
         points = []
@@ -87,7 +88,10 @@ class TerrainGenerator:
             ux, uy = ca * elongation, sa / elongation
             wx = ux + 0.28 * self.noise.noise(ux * 1.8 + angle_offset, uy * 1.8)
             wy = uy + 0.28 * self.noise.noise(ux * 1.8, uy * 1.8 + angle_offset)
-            detail = fbm(self.noise, wx * 2.7 + salt, wy * 2.7 - salt, 5)
+            detail = (
+                (ridged(self.noise, wx * 2.7 + salt, wy * 2.7 - salt) - 0.65) * 1.5
+                if ridged_detail else fbm(self.noise, wx * 2.7 + salt, wy * 2.7 - salt, 5)
+            )
             broad = self.noise.noise(wx * 0.85 + salt * 0.01, wy * 0.85)
             radius = 1.0 + 0.22 * detail + 0.11 * broad
             points.append((lon + rx * wx * radius, lat + ry * wy * radius))
@@ -111,7 +115,10 @@ class TerrainGenerator:
             angle = self.rng.uniform(-0.9, 0.9)
             # Rotate the centerline while retaining a long, irregular ridge shape.
             ca, sa = math.cos(angle), math.sin(angle)
-            rotated = self.warped_shape(0, 0, mx, my, 64, self.seed + index * 503 + j, 2.5)
+            rotated = self.warped_shape(
+                0, 0, mx, my, 64, self.seed + index * 503 + j,
+                elongation=2.5, ridged_detail=True
+            )
             ridge = [(cx + x * ca - y * sa, cy + x * sa + y * ca) for x, y in rotated]
             self.add_polygon(ridge, {"natural": "bare_rock", "openmap:generated": "terrain",
                                      "openmap:terrain:type": "mountain"})
