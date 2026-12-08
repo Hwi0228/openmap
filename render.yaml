@@ -14,3 +14,24 @@ services:
         sync: false
       - key: CORS_ORIGINS
         value: https://hwi0228.github.io,http://localhost:5173
+
+  # Separate upstream OSM Rails website/API service. It does not replace the
+  # legacy FastAPI service until the OSM stack is verified.
+  - type: web
+    name: openmap-website
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deployment/openstreetmap-website/Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: OPENMAP_PUBLIC_HOST
+        value: openmap-website.onrender.com
+      - key: OPENMAP_DB_BOOTSTRAP
+        value: "false"
