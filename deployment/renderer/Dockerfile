@@ -14,5 +14,11 @@ RUN apt-get update \
 WORKDIR /srv/openmap-renderer
 COPY app.py ./app.py
 
+# Fail the image build if the system Python bindings or runtime entrypoint are
+# missing; this catches native Mapnik ABI and packaging issues before deploy.
+RUN python3 -m py_compile app.py \
+ && python3 -c "import mapnik, psycopg2, flask; print('Mapnik Python bindings loaded')" \
+ && command -v gunicorn
+
 EXPOSE 10000
-CMD ["gunicorn", "--bind", "0.0.0.0:10000", "--workers", "1", "--threads", "4", "--timeout", "90", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:10000", "--workers", "1", "--threads", "4", "--timeout", "90", "--log-level", "debug", "--access-logfile", "-", "--error-logfile", "-", "app:app"]
