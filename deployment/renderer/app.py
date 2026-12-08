@@ -45,7 +45,7 @@ def way_sql(geometry_kind):
     predicate = "ST_IsClosed(line)" if polygon else "NOT ST_IsClosed(line)"
     return f"""
     (
-      WITH way_base AS (
+      WITH way_lines AS (
         SELECT
           w.id,
           ST_MakeLine(
@@ -57,17 +57,25 @@ def way_sql(geometry_kind):
               3857
             )
             ORDER BY wn.sequence_id
-          ) AS line,
-          COALESCE(
-            jsonb_object_agg(t.k, t.v) FILTER (WHERE t.k IS NOT NULL),
-            '{{}}'::jsonb
-          ) AS tags
+          ) AS line
         FROM current_ways AS w
         JOIN current_way_nodes AS wn ON wn.way_id = w.id
         JOIN current_nodes AS n ON n.id = wn.node_id AND n.visible = TRUE
-        LEFT JOIN current_way_tags AS t ON t.way_id = w.id
         WHERE w.visible = TRUE
         GROUP BY w.id
+      ),
+      way_tags AS (
+        SELECT way_id, jsonb_object_agg(k, v) AS tags
+        FROM current_way_tags
+        GROUP BY way_id
+      ),
+      way_base AS (
+        SELECT
+          lines.id,
+          lines.line,
+          COALESCE(tags.tags, '{{}}'::jsonb) AS tags
+        FROM way_lines AS lines
+        LEFT JOIN way_tags AS tags ON tags.way_id = lines.id
       )
       SELECT
         id,
@@ -85,8 +93,6 @@ def way_sql(geometry_kind):
         AND line && !bbox!
     ) AS openmap_features
     """
-
-
 def style_xml(name, rules):
     parts = [f'<Style name="{name}">']
     for filter_expression, symbolizer in rules:
