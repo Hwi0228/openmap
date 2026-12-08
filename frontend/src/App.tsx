@@ -24,55 +24,34 @@ export default function App() {
       container: mapElement.current,
       style: {
         version: 8,
-        sources: {},
+        sources: {
+          "osm-raster": {
+            type: "raster",
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>',
+          },
+        },
         layers: [
           {
-            id: "background",
-            type: "background",
-            paint: { "background-color": "#e8edf0" },
+            id: "osm-raster",
+            type: "raster",
+            source: "osm-raster",
+            minzoom: 0,
+            maxzoom: 19,
           },
         ],
       },
-      center: [0, 0],
+      center: [0, 20],
       zoom: 2,
-      minZoom: 0,
-      maxZoom: 20,
-      attributionControl: false,
+      minZoom: 1,
+      maxZoom: 19,
+      attributionControl: { compact: true },
     });
 
     map.addControl(new maplibregl.NavigationControl(), "bottom-right");
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
-
-    map.on("load", () => {
-      map.addSource("openmap", {
-        type: "vector",
-        tiles: [`${API_BASE}/api/v1/tiles/{z}/{x}/{y}.mvt`],
-        minzoom: 0,
-        maxzoom: 22,
-      });
-      map.addLayer({
-        id: "ways",
-        type: "line",
-        source: "openmap",
-        "source-layer": "ways",
-        paint: {
-          "line-color": "#526d82",
-          "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1, 12, 3, 18, 7],
-        },
-      });
-      map.addLayer({
-        id: "nodes",
-        type: "circle",
-        source: "openmap",
-        "source-layer": "nodes",
-        paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2, 12, 4, 18, 7],
-          "circle-color": "#e08a45",
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": 1,
-        },
-      });
-    });
+    map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
 
     mapRef.current = map;
     return () => {
@@ -97,41 +76,38 @@ export default function App() {
       <section className="workspace">
         <aside className="sidebar">
           <div>
-            <p className="eyebrow">FICTIONAL WORLD PROJECT</p>
+            <p className="eyebrow">OPENSTREETMAP-BASED MAPPING</p>
             <h1>하나의 세계,<br />함께 만드는 지도</h1>
             <p className="intro">
-              국가와 도시, 도로와 철도, 행정구역을 직접 설계하는 공동 창작 지도 프로젝트.
+              OpenStreetMap의 지도 편집 생태계를 기반으로 국가와 도시, 도로와 철도를 함께 설계하는 프로젝트.
             </p>
           </div>
           <div className="sidebar-divider" />
           <div className="tool-section">
-            <p className="section-label">지도 편집</p>
-            <button className="tool-button active" type="button" disabled>
+            <p className="section-label">지도 도구</p>
+            <div className="tool-button active">
               <span>⌖</span> 지도 탐색
-            </button>
-            <button className="tool-button" type="button" disabled>
-              <span>＋</span> 객체 추가
-            </button>
-            <button className="tool-button" type="button" disabled>
-              <span>◇</span> 영역 생성
-            </button>
-            <p className="hint">편집 도구는 다음 개발 단계에서 활성화돼.</p>
+            </div>
+            <a className="tool-button editor-link" href="https://github.com/openstreetmap/iD" target="_blank" rel="noreferrer">
+              <span>↗</span> iD 편집기 소스
+            </a>
+            <p className="hint">OpenMap 전용 API 연결 전까지 편집 기능은 비활성화돼.</p>
           </div>
           <div className="sidebar-footer">
-            <span className="footer-label">PROJECT STATUS</span>
-            <strong>초기 기반 구성 중</strong>
-            <span className="version">OpenMap 0.1.0</span>
+            <span className="footer-label">MAP DATA</span>
+            <strong>OpenStreetMap 타일 배경</strong>
+            <span className="version">OpenMap 자체 객체 데이터는 아직 비어 있음</span>
           </div>
         </aside>
-        <section className="map-panel" aria-label="Fictional world map">
+        <section className="map-panel" aria-label="OpenStreetMap-based map viewer">
           <div className="map-toolbar">
             <span className="map-title">세계 지도</span>
-            <span className="map-coordinates">EPSG:3857 · Web Mercator</span>
+            <span className="map-coordinates">OSM · EPSG:3857</span>
           </div>
           <div ref={mapElement} className="map-canvas" />
           <div className="map-empty">
-            <strong>아직 등록된 지도 객체가 없어.</strong>
-            <span>첫 번째 지형과 도로를 추가할 준비가 됐어.</span>
+            <strong>OpenMap 객체 데이터는 아직 없어.</strong>
+            <span>배경은 OpenStreetMap 타일을 표시하고 있어.</span>
           </div>
         </section>
       </section>
