@@ -1,0 +1,14 @@
+diff --git a/app/controllers/users_controller.rb b/app/controllers/users_controller.rb
+--- a/app/controllers/users_controller.rb
++++ b/app/controllers/users_controller.rb
+@@ -216,8 +216,10 @@
+     if user.auth_uid.blank?
+       user.auth_provider = nil
+       user.auth_uid = nil
+     elsif email_hmac && ActiveSupport::SecurityUtils.secure_compare(email_hmac, UsersController.message_hmac(user.email))
+       user.activate
+     end
+ 
++    user.activate if user.pending?
++
+     user.save

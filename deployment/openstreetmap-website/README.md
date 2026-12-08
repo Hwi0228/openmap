@@ -8,7 +8,9 @@ The Dockerfile checks out the upstream `openstreetmap-website` repository at:
 
 `d6dda62f79c81856e6f429b302bbe75c5c9ea00b`
 
-The upstream Rails application provides the website, accounts, OAuth provider, changesets, history, and OSM API v0.6. The container adds Puma as the HTTP server and supplies deployment configuration; it does not replace upstream controllers, models, routes, views, or API behavior.
+The upstream Rails application provides the website, accounts, OAuth provider, changesets, history, and OSM API v0.6. The container adds Puma as the production HTTP server and supplies deployment configuration.
+
+OpenMap carries one narrowly scoped policy patch in `patches/disable-signup-email-confirmation.patch`: newly registered accounts are activated immediately instead of being left pending until an email confirmation link is used. Email addresses remain required for account identity and account-related communication. The upstream email-change confirmation flow is unchanged.
 
 ## Database safety
 
@@ -36,5 +38,5 @@ The service uses Render's generated hostname through `RENDER_EXTERNAL_HOSTNAME`.
 - This is the upstream Rails website/API layer; the renderer is not deployed yet.
 - OpenMap has no imported OSM planet or regional data. The API database starts empty.
 - The map tile endpoint must be replaced with an OpenMap-owned renderer before map browsing can show OpenMap features. The config intentionally disables OSM's public geocoder, Overpass, and routing endpoints.
-- Email delivery, OAuth client registration, storage persistence, backups, and production process sizing still require configuration.
-- The Docker image and Rails boot have not yet been validated by a successful Render deployment.
+- Email delivery is not required for initial signup; password-reset and account-notification email delivery still need SMTP configuration and a mail-job worker.
+- OAuth client registration, storage persistence, backups, and production process sizing still require configuration.

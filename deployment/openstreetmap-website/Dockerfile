@@ -21,7 +21,13 @@ RUN git init /app \
  && git -C /app fetch --depth 1 origin ${OSM_WEBSITE_COMMIT} \
  && git -C /app checkout --detach FETCH_HEAD
 
-# Puma is added as the production HTTP server. Upstream Rails code remains intact.
+# Apply the sole OpenMap policy deviation: new accounts become active
+# immediately, without sending a signup confirmation email.
+COPY deployment/openstreetmap-website/patches/disable-signup-email-confirmation.patch /tmp/disable-signup-email-confirmation.patch
+RUN git -C /app apply --check /tmp/disable-signup-email-confirmation.patch \
+ && git -C /app apply /tmp/disable-signup-email-confirmation.patch
+
+# Puma is added as the production HTTP server.
 RUN printf '\ngem "puma"\n' >> Gemfile \
  && bundle install \
  && bin/yarn install
