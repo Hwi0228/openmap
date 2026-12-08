@@ -1,53 +1,49 @@
 # OpenMap
 
-OpenMap is a collaborative fictional-world mapping platform built on the **OpenStreetMap software ecosystem**. It uses OpenStreetMap's editing model and software, but stores and serves **OpenMap's own map data**. It does not import OpenStreetMap planet data.
+OpenMap is a collaborative fictional-world mapping platform built on the **OpenStreetMap software ecosystem**. It reuses upstream OSM software and protocols while storing only OpenMap's own map data. It does not import OpenStreetMap planet data or regional extracts.
 
 ## Product direction
 
-- Use the OpenStreetMap API v0.6 data model and editing protocol.
-- Use the upstream `openstreetmap-website` Rails application as the authoritative API/site implementation.
-- Use `cgimap` for the API endpoints it supports, while Rails remains the reference implementation and handles the endpoints cgimap does not implement.
-- Use the upstream iD editor against OpenMap's own API.
-- Keep the public map viewer on GitHub Pages where practical.
-- Keep PostgreSQL + PostGIS on Neon if the upstream Rails schema can be initialized on a **new, empty database**.
-- Evaluate Render for the Rails/API deployment; do not assume the current FastAPI service can host the full OSM stack unchanged.
+- Use the upstream `openstreetmap-website` Rails application as the authoritative OSM API v0.6 and website implementation.
+- Use upstream **iD** as the editor, without recreating its interface.
+- Use `cgimap` only for the API endpoints it supports, alongside Rails.
+- Host the upstream iD static build on GitHub Pages where practical.
+- Keep PostgreSQL + PostGIS on Neon as a candidate, initializing the Rails schema only in a new, empty database.
+- Evaluate Render for the Rails/API deployment; the existing FastAPI service is not a drop-in OSM API.
 
 ## Target architecture
 
 | Component | Responsibility | Target |
 |---|---|---|
-| Public viewer | Browse OpenMap maps | React + MapLibre on GitHub Pages |
-| Base map | Geographic reference layer | OpenStreetMap raster tiles with attribution |
-| Editing UI | OSM-style map editing | Upstream iD, configured for OpenMap |
-| Editing API/site | OSM API v0.6, accounts, changesets, history | `openstreetmap-website` |
+| Website and editing API | Accounts, map browsing, changesets, history, OSM API v0.6 | Upstream `openstreetmap-website` |
+| Editing UI | OSM-native map editing | Upstream iD |
 | API acceleration | Supported read/download endpoints | `cgimap` alongside Rails |
-| Primary data | Nodes, ways, relations, tags, versions, changesets | PostgreSQL + PostGIS (Neon candidate) |
-| Vector tiles | Viewer tiles from OpenMap data | OpenMap-owned tile pipeline |
-| Raster tile stack | Mapnik / mod_tile / renderd | Evaluate after API and data flow are stable |
+| Primary data | OpenMap nodes, ways, relations, tags, versions, changesets | PostgreSQL + PostGIS (Neon candidate) |
+| Static editor hosting | Serve upstream iD assets | GitHub Pages |
+| Rendering | Render OpenMap-owned data | Evaluate upstream OSM renderer stack after API is stable |
 
-The GitHub Pages viewer and the editing service are separate deployables. The viewer must never send edits to `api.openstreetmap.org`; all editing traffic must target the OpenMap API.
+No custom React/MapLibre interface is part of the product. The GitHub Pages workflow checks out the pinned upstream iD release and builds its original UI and assets.
 
 ## Data policy
 
 - Do not import OSM planet files, regional extracts, or bulk OSM feature datasets into OpenMap.
 - Do not migrate the legacy prototype's database tables. They contain no user map data and are not the target schema.
 - Initialize the OSM Rails schema only in a fresh, empty OpenMap database when the editing backend is ready.
-- Public OSM raster tiles are currently used as a visual reference layer; they are not copied into OpenMap's database. Respect the tile service's attribution and usage policy.
+- Do not send OpenMap editing traffic to `api.openstreetmap.org`.
 
 ## Current implementation status
 
-The original FastAPI schema and API are a prototype, **not an OSM API implementation**. They remain in the repository during the transition so that the existing deployment is not broken while the replacement is prepared.
-
+- `.github/workflows/deploy-pages.yml`: builds upstream iD `v2.41.2` and deploys its static files to GitHub Pages.
+- The iD build is fail-closed: until OpenMap OAuth/API variables are configured, it uses the reserved `.invalid` domain instead of public OSM endpoints.
 - `backend/`: legacy FastAPI + asyncpg prototype; not the target editing API.
 - `database/migrations/001_initial.sql`: legacy prototype schema; do not migrate it.
-- `frontend/`: GitHub Pages MapLibre viewer with an OpenStreetMap raster base layer.
 - `docs/osm-architecture.md`: architecture decisions and constraints.
-- `docs/osm-migration.md`: replacement plan; no legacy data migration is required.
+- `docs/osm-migration.md`: backend replacement and validation plan.
 
 ## Deployment
 
-- Viewer: https://hwi0228.github.io/openmap/
-- Legacy API: https://openmap-api.onrender.com
+- GitHub Pages: https://hwi0228.github.io/openmap/
+- Existing legacy API: https://openmap-api.onrender.com
 - Repository: https://github.com/Hwi0228/openmap
 
 The current Render service and Neon default branch are retained. Do not run schema migrations against the existing Neon default branch or overwrite the legacy database. The replacement editing service must use a fresh database.
