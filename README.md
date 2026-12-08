@@ -33,7 +33,7 @@ No custom React/MapLibre interface is part of the product. The GitHub Pages work
 
 ## Current implementation status
 
-- `.github/workflows/deploy-pages.yml`: builds upstream iD `v2.41.2` and deploys its static files to GitHub Pages.
+- `.github/workflows/deploy-pages.yml`: builds upstream iD `v2.42.3` and deploys its static files to GitHub Pages.
 - The iD build is fail-closed: until OpenMap OAuth/API variables are configured, it uses the reserved `.invalid` domain instead of public OSM endpoints.
 - `backend/`: legacy FastAPI + asyncpg prototype; not the target editing API.
 - `database/migrations/001_initial.sql`: legacy prototype schema; do not migrate it.
