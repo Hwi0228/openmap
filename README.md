@@ -1,53 +1,51 @@
 # OpenMap
 
-OpenMap is a collaborative fictional-world mapping platform inspired by OpenGeofiction and OpenStreetMap.
+OpenMap is a collaborative fictional-world mapping platform built on the **OpenStreetMap software ecosystem**. It uses OpenStreetMap's editing model and software, but stores and serves **OpenMap's own map data**. It does not import OpenStreetMap planet data.
 
-## Stack
+## Product direction
 
-- Frontend: React, Vite, TypeScript, MapLibre GL JS
-- API: FastAPI, asyncpg
-- Database: Neon PostgreSQL + PostGIS
-- Hosting: GitHub Pages (frontend) + Render (API)
+- Use the OpenStreetMap API v0.6 data model and editing protocol.
+- Use the upstream `openstreetmap-website` Rails application as the authoritative API/site implementation.
+- Use `cgimap` for the API endpoints it supports, while Rails remains the reference implementation and handles the endpoints cgimap does not implement.
+- Use the upstream iD editor against OpenMap's own API.
+- Keep the public map viewer on GitHub Pages where practical.
+- Keep PostgreSQL + PostGIS on Neon if the upstream Rails migrations and required extensions are compatible.
+- Evaluate Render for the Rails/API deployment; do not assume the current FastAPI service can host the full OSM stack unchanged.
+
+## Target architecture
+
+| Component | Responsibility | Target |
+|---|---|---|
+| Public viewer | Browse OpenMap maps | React + MapLibre on GitHub Pages |
+| Editing UI | OSM-style map editing | Upstream iD, configured for OpenMap |
+| Editing API/site | OSM API v0.6, accounts, changesets, history | `openstreetmap-website` |
+| API acceleration | Supported read/download endpoints | `cgimap` alongside Rails |
+| Primary data | Nodes, ways, relations, tags, versions, changesets | PostgreSQL + PostGIS (Neon candidate) |
+| Vector tiles | Viewer tiles from OpenMap data | Existing PostGIS MVT endpoint during transition |
+| Raster tile stack | Mapnik / mod_tile / renderd | Evaluate after API and data flow are stable |
+
+The GitHub Pages viewer and the editing service are separate deployables. The viewer must never send edits to `api.openstreetmap.org`; all editing traffic must target the OpenMap API.
+
+## Current implementation status
+
+The original FastAPI schema and API are a prototype, **not an OSM API implementation**. They remain in the repository during the migration so that the existing deployment is not broken while the replacement is tested.
+
+- `backend/`: legacy FastAPI + asyncpg prototype; not the target editing API.
+- `database/migrations/001_initial.sql`: legacy OSM-inspired schema; not compatible with cgimap.
+- `frontend/`: GitHub Pages map viewer using MapLibre and the legacy MVT endpoint.
+- `docs/osm-architecture.md`: architecture decisions and constraints.
+- `docs/osm-migration.md`: staged migration and validation plan.
 
 ## Deployment
 
-- Frontend: https://hwi0228.github.io/openmap/
-- API: https://openmap-api.onrender.com
-- GitHub Actions builds and deploys the frontend on pushes to `main`.
-- Render runs only the FastAPI API service.
+- Viewer: https://hwi0228.github.io/openmap/
+- Legacy API: https://openmap-api.onrender.com
+- Repository: https://github.com/Hwi0228/openmap
 
-Enable GitHub Pages in repository settings and select **GitHub Actions** as the build and deployment source. The workflow is `.github/workflows/deploy-pages.yml`.
+The current Render service and Neon default branch are retained during migration. The OSM migration is developed on `feat/osm-native-stack` and tested against a separate Neon branch. Do not point production traffic at the new stack until the API, editor, database migrations, and deployment checks pass.
 
-The API's `DATABASE_URL` is a secret and must be configured in Render's Environment settings. Never commit a real `.env` file or database URL.
+## Development
 
-## Local development
+See the migration and architecture documents before changing API or database code. The upstream OSM Rails application has its own supported installation and database migration workflow; do not recreate its API database schema by hand.
 
-### API
-
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:DATABASE_URL="postgresql://USER:PASSWORD@HOST/DB?sslmode=require"
-$env:CORS_ORIGINS="http://localhost:5173"
-uvicorn app.main:app --reload --port 8000
-```
-
-### Frontend
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Set `VITE_API_BASE_URL=http://localhost:8000` in `frontend/.env.local` when developing locally.
-
-## Database
-
-The initial schema migration is in `database/migrations/001_initial.sql`. It uses EPSG:3857 geometries and PostGIS-generated vector tiles.
-
-## Current scope
-
-This is the infrastructure and application skeleton. Authentication, editing transactions, changeset review, territory permissions, and wiki functionality are planned next.
+Never commit database URLs, OAuth client secrets, or other credentials.
