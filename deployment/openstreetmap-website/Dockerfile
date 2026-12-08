@@ -46,6 +46,27 @@ server_url: "openmap.invalid"
 generator: "OpenMap"
 YAML
 
+# Render currently probes /up. The pinned upstream Rails version does not
+# define that route, so provide a lightweight liveness response before Rails
+# routing. This deliberately does not depend on the database.
+RUN cat > config/initializers/openmap_health_check.rb <<'RUBY'
+class OpenMapHealthCheck
+  def initialize(app)
+    @app = app
+  end
+
+  def call(env)
+    if env["REQUEST_METHOD"] == "GET" && env["PATH_INFO"] == "/up"
+      return [200, { "content-type" => "text/plain; charset=utf-8", "content-length" => "2", "cache-control" => "no-store" }, ["OK"]]
+    end
+
+    @app.call(env)
+  end
+end
+
+Rails.application.config.middleware.insert_before 0, OpenMapHealthCheck
+RUBY
+
 # Rails initialization reads database.yml even for asset tasks. A build-only URL
 # satisfies configuration loading; it is never used to connect to a database.
 RUN DATABASE_URL=postgresql://127.0.0.1/openmap_build \

@@ -6,7 +6,7 @@ services:
     region: singapore
     dockerfilePath: ./deployment/openstreetmap-website/Dockerfile
     dockerContext: .
-    healthCheckPath: /api/0.6/capabilities
+    healthCheckPath: /up
     autoDeployTrigger: commit
     envVars:
       - key: DATABASE_URL
