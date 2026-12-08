@@ -84,7 +84,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="OpenMap home">
+        <a className="brand" href="/openmap/" aria-label="OpenMap home">
           <span className="brand-mark">O</span>
           <span>OpenMap</span>
         </a>
