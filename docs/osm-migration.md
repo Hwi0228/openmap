@@ -1,84 +1,55 @@
-# OpenMap OSM-native migration plan
+# OpenMap OSM-native implementation plan
 
-## Safety boundary
+## Safety boundaries
 
-This migration is staged. The current GitHub `main`, Render FastAPI service, and Neon default branch are not overwritten during the initial work.
+- Work directly on GitHub `main`.
+- Preserve the current Render FastAPI service and Neon default branch.
+- Do not migrate the legacy prototype database schema; it contains no map data and is not the target schema.
+- Run upstream Rails migrations only against a new, empty database.
+- Never point the editor at the public OSM editing API.
 
-Working targets:
-- Git branch: `feat/osm-native-stack`
-- Neon test branch: `osm-native-stack`
-- Neon project: existing `openmap` project
+## Stage 1 — Upstream editor on GitHub Pages
 
-The existing `nodes`, `ways`, `relations`, and `changesets` tables were inspected and contained zero rows at the start of this migration. This makes a future schema replacement simpler, but it does not authorize destructive changes to the default branch.
-
-## Stage 1 — Architecture and compatibility gate
-
-- [x] Confirm the current FastAPI schema is not the OSM API database schema.
-- [x] Confirm cgimap expects an existing Rails-compatible API database and implements only a subset of API v0.6.
-- [x] Preserve the GitHub Pages viewer and existing Render service during migration.
-- [x] Create isolated Git and Neon working branches.
-- [ ] Verify the exact upstream Rails release, Ruby/Rails versions, database extensions, and migration behavior.
-- [ ] Verify Neon privileges and extension support against the upstream migration set.
-- [ ] Decide whether Render can run the Rails + FCGI topology within its operational limits.
+- [x] Replace the custom React/MapLibre deployment with the upstream iD build.
+- [x] Pin the iD release used by Pages.
+- [x] Configure fail-closed API/OAuth placeholders so the editor cannot silently target public OSM.
+- [ ] Verify the GitHub Actions build and Pages deployment.
+- [ ] After the OpenMap Rails API and OAuth client are deployed, set `OPENMAP_OAUTH_URL`, `OPENMAP_API_URL`, and `OPENMAP_OAUTH_CLIENT_ID` as repository Actions variables.
+- [ ] Verify all iD requests target the OpenMap origin.
 
 ## Stage 2 — Bring up the upstream OSM application
 
-1. Pin a specific upstream `openstreetmap-website` release/commit; do not build production from a floating branch.
-2. Use the upstream Docker/development setup as the local reference environment.
-3. Configure the Rails application for OpenMap branding, canonical URL, email, OAuth2, and storage.
-4. Run the upstream Rails migrations against a disposable PostgreSQL database first.
-5. Repeat the migration test on the isolated Neon branch using the direct (non-pooled) database connection.
-6. Do not use the existing simplified `001_initial.sql` as a substitute for Rails migrations.
+1. Pin a specific `openstreetmap-website` release/commit.
+2. Use the upstream installation/deployment instructions as the reference.
+3. Configure the canonical URL, OAuth, email, and storage.
+4. Run upstream migrations against a disposable PostgreSQL database.
+5. Test Neon compatibility on a new isolated branch/database using a direct connection.
+6. Keep the existing Render service and Neon default branch unchanged.
 
 Acceptance checks:
 - Rails boots in production mode.
-- Rails database migrations complete without skipped or manually patched schema steps.
-- `/api/versions`, `/api/capabilities`, `/api/0.6/map`, and representative node/way/relation reads return OSM API-compatible responses.
+- Upstream migrations complete without hand-written replacement tables.
+- `/api/versions`, `/api/capabilities`, `/api/0.6/map`, and representative object reads return compatible responses.
 - No request is sent to the public OSM API.
 
-## Stage 3 — iD editor integration
+## Stage 3 — Connect iD
 
-1. Build and serve upstream iD from the OpenMap editing origin.
-2. Replace/configure iD's OSM service so all reads and writes target the OpenMap API.
-3. Configure OAuth2 against OpenMap's own account service.
-4. Configure CORS and allowed origins for the GitHub Pages viewer.
-5. Verify read-only editing loads, then test create/update/delete and changeset upload only on test data.
-
-Acceptance checks:
-- The editor loads OpenMap's own data.
-- The editor's API requests target only the configured OpenMap API.
-- A test edit creates the expected changeset and object versions in the isolated database.
-- Version conflicts and validation errors are surfaced correctly.
+1. Configure the Actions variables with the OpenMap website origin, API URL, and OAuth client ID.
+2. Rebuild and deploy iD.
+3. Verify read-only loading against OpenMap data.
+4. Test create/update/delete and changeset upload only against isolated test data.
 
 ## Stage 4 — cgimap
 
 1. Build cgimap from a pinned upstream revision.
-2. Configure it to use the same Rails-managed API database.
-3. Route only the endpoints supported by cgimap through it; leave all other endpoints on Rails.
-4. Compare response semantics against the Rails implementation.
+2. Configure it against the same Rails-managed database.
+3. Route only supported endpoints through cgimap; leave all other requests on Rails.
+4. Compare supported endpoint behavior against Rails.
 
-Acceptance checks:
-- cgimap and Rails return equivalent results for supported read/download endpoints.
-- Unsupported operations continue to route to Rails.
-- API behavior remains correct for empty databases and test fixtures.
+## Stage 5 — Rendering
 
-## Stage 5 — Viewer and rendering
-
-- Keep the GitHub Pages React/MapLibre viewer.
-- Replace the viewer's legacy API dependency only after the target tile/data API is selected.
-- Keep the existing PostGIS MVT endpoint temporarily if it can read the canonical OSM API database without introducing a second source of truth.
-- Evaluate Mapnik + mod_tile/renderd only after an explicit, tested pipeline can update the rendering database from OpenMap edits.
+Use upstream rendering components only after the API and edit-to-render pipeline are established. Do not introduce a custom viewer UI or import OSM source data.
 
 ## Stage 6 — Production cutover
 
-Cut over only after:
-- Rails, iD, cgimap routing, and database migrations pass in the isolated environment.
-- A backup/restore test is complete.
-- Production secrets and object storage are configured.
-- Render (or the selected host) passes cold-start, health, and persistence tests.
-- The viewer's API base URL and editor link point to OpenMap endpoints.
-- The previous API remains available for rollback until the new stack is stable.
-
-## Rollback
-
-Do not drop the legacy schema or delete the current Render service as part of initial migration. Keep the old viewer/API path until the new stack has passed the production acceptance checks. Database branch experiments are disposable; production schema changes require a separate reviewed migration and explicit cutover.
+Cut over only after the API, editor, database, OAuth, backup/restore, and deployment checks pass. Keep the old Render service available for rollback until the new stack is stable.
