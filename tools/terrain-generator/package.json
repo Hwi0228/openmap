@@ -1,14 +1,17 @@
 {
-  "name": "openmap-mapgen2-terrain",
+  "name": "openmap-physical-tin-terrain",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
-  "description": "OpenMap's Mapgen2-based procedural terrain exporter",
-  "license": "Apache-2.0",
+  "version": "2.0.0",
+  "description": "Poisson-TIN tectonics and landscape evolution terrain generator for OpenMap",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test-physical.mjs",
+    "generate": "node generate-physical.mjs"
+  },
   "dependencies": {
     "delaunator": "5.0.1",
     "poisson-disk-sampling": "2.3.1",
-    "simplex-noise": "2.4.0",
-    "esbuild": "0.25.0"
+    "simplex-noise": "2.4.0"
   }
 }

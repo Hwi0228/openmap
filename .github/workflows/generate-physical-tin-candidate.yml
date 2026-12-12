@@ -1,0 +1,48 @@
+name: Generate physical TIN terrain candidate
+
+on:
+  push:
+    branches: [feat/physical-tin-terrain]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/physical-tin-terrain
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install generator dependencies
+        working-directory: tools/terrain-generator
+        run: npm install --no-audit --no-fund
+      - name: Validate physical TIN generator
+        working-directory: tools/terrain-generator
+        run: npm test
+      - name: Generate candidate dataset
+        working-directory: tools/terrain-generator
+        run: |
+          mkdir -p ../../data/generated
+          node generate-physical.mjs \
+            --seed 20261212 \
+            --spacing 25 \
+            --iterations 48 \
+            --output ../../data/generated/openmap-terrain-tin-candidate.osm
+      - name: Commit candidate only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/openmap-terrain-tin-candidate.osm
+          if git diff --cached --quiet; then
+            echo "No generated candidate changes."
+            exit 0
+          fi
+          git commit -m "chore: generate physical TIN terrain candidate [skip ci]" \
+            -m "Co-authored-by: Hwi0228 & ChatGPT <ai.team@openai.com>"
+          git push origin HEAD:feat/physical-tin-terrain
