@@ -375,7 +375,7 @@ function roughenBoundary(points, seed) {
   for (let i = 0; i < points.length - 1; i++) {
     const a = points[i], b = points[i + 1];
     const length = distance(a, b);
-    result.push(...subdivide(a, b, 2, length * 0.075));
+    result.push(...subdivide(a, b, 3, length * 0.11));
   }
   return result;
 }

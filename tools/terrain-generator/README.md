@@ -10,7 +10,7 @@ The world is built **from the Voronoi diagram itself**. A Voronoi cell is the at
 4. Three continental regions grow through that graph. Their coastlines are unions of Voronoi cells, not ellipse masks.
 5. Twelve macro-plates are seeded by farthest-point sampling and grown over the Voronoi adjacency graph with multi-source Dijkstra. Every plate is a connected union of Voronoi cells.
 6. Each macro-plate receives one coherent velocity vector. Only shared cell edges between different plates become tectonic boundaries; relative normal motion classifies them as convergent, divergent or transform.
-7. Boundary segments are stitched into continuous polylines by plate pair and boundary regime. The paths follow the exact shared Voronoi edges; no smoothing or raster displacement is applied.
+7. Boundary segments are stitched into continuous polylines by plate pair and boundary regime. Each path is anchored to the shared Voronoi-edge topology, then given a restrained multi-scale midpoint-displacement trace between junctions. This adds tectonic irregularity without raster grids or curve smoothing.
 8. Cell-level elevation, latitude/temperature, humidity, precipitation, biome and flow attributes are computed from the Voronoi plate graph.
 9. OSM contains plate-cell polygons, continuous shared plate-boundary ways and cell-graph river paths. Internal construction geometry is not exported.
 
