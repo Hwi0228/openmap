@@ -271,38 +271,123 @@ function assignContinentalCrust(cells) {
   return targets;
 }
 
-function assignPlateMotion(cells, seed) {
+function assignTectonicPlates(cells, seed, plateCount = 12) {
   const random = makeRandom(seed ^ 0x5f3759df);
-  for (const cell of cells) {
-    const angle = random() * Math.PI * 2;
-    const speed = 0.12 + random() * 0.68;
-    cell.vx = Math.cos(angle) * speed;
-    cell.vy = Math.sin(angle) * speed;
+  const seeds = [Math.floor(random() * cells.length)];
+  const nearest = cells.map(cell => distance(cell.center, cells[seeds[0]].center));
+  while (seeds.length < Math.min(plateCount, cells.length)) {
+    let best = -1, farthest = -1;
+    for (let i = 0; i < cells.length; i++) {
+      if (!seeds.includes(i) && nearest[i] > farthest) {
+        best = i; farthest = nearest[i];
+      }
+    }
+    seeds.push(best);
+    for (let i = 0; i < cells.length; i++) {
+      nearest[i] = Math.min(nearest[i], distance(cells[i].center, cells[best].center));
+    }
   }
+
+  // Multi-source Dijkstra makes every tectonic plate a connected region of Voronoi cells.
+  const bestDistance = Array(cells.length).fill(Infinity);
+  const queue = seeds.map((cellId, plateIndex) => {
+    bestDistance[cellId] = 0;
+    return { cellId, plateIndex, cost: 0 };
+  });
+  while (queue.length) {
+    queue.sort((a, b) => a.cost - b.cost || a.plateIndex - b.plateIndex);
+    const current = queue.shift();
+    if (current.cost !== bestDistance[current.cellId]) continue;
+    const cell = cells[current.cellId];
+    cell.plateIndex = current.plateIndex;
+    for (const neighborId of cell.neighbors) {
+      const step = distance(cell.center, cells[neighborId].center);
+      const candidate = current.cost + step;
+      if (candidate < bestDistance[neighborId]) {
+        bestDistance[neighborId] = candidate;
+        queue.push({ cellId: neighborId, plateIndex: current.plateIndex, cost: candidate });
+      }
+    }
+  }
+
+  const plates = seeds.map((seedCell, index) => {
+    const angle = random() * Math.PI * 2;
+    const speed = 0.16 + random() * 0.34;
+    return {
+      id: "plate-" + String(index + 1).padStart(2, "0"),
+      seedCell, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, cells: [],
+    };
+  });
+  for (const cell of cells) {
+    const plate = plates[cell.plateIndex];
+    cell.plateId = plate.id;
+    cell.vx = plate.vx; cell.vy = plate.vy;
+    plate.cells.push(cell.id);
+  }
+  return plates;
 }
 
 function classifyBoundaries(cells, boundaries) {
   const result = [];
   for (const edge of boundaries) {
     const a = cells[edge.left], b = cells[edge.right];
-    const dx = b.site[0] - a.site[0], dy = b.site[1] - a.site[1];
+    if (a.plateIndex === b.plateIndex) continue;
+    const dx = b.center[0] - a.center[0], dy = b.center[1] - a.center[1];
     const length = Math.max(1, Math.hypot(dx, dy));
     const nx = dx / length, ny = dy / length;
     const relative = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
-    const type = relative > 0.12 ? "convergent"
-      : relative < -0.12 ? "divergent" : "transform";
-    const boundary = {
-      ...edge,
-      type,
-      relativeVelocity: relative,
-      leftPlate: "plate-" + String(a.id + 1).padStart(2, "0"),
-      rightPlate: "plate-" + String(b.id + 1).padStart(2, "0"),
-    };
-    a.boundaryTypes.push(type);
-    b.boundaryTypes.push(type);
+    const type = relative > 0.055 ? "convergent"
+      : relative < -0.055 ? "divergent" : "transform";
+    const boundary = { ...edge, type, relativeVelocity: relative,
+      leftPlate: a.plateId, rightPlate: b.plateId };
+    a.boundaryTypes.push(type); b.boundaryTypes.push(type);
     result.push(boundary);
   }
   return result;
+}
+
+function chainBoundaries(boundaries) {
+  const groups = new Map();
+  for (const edge of boundaries) {
+    const pair = [edge.leftPlate, edge.rightPlate].sort();
+    const key = pair.join("|") + "|" + edge.type;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(edge);
+  }
+  const lines = [];
+  const keyOf = p => pointKey(p);
+  for (const edges of groups.values()) {
+    const at = new Map();
+    edges.forEach((edge, index) => {
+      for (const p of [edge.a, edge.b]) {
+        const key = keyOf(p);
+        if (!at.has(key)) at.set(key, []);
+        at.get(key).push(index);
+      }
+    });
+    const unused = new Set(edges.map((_, i) => i));
+    while (unused.size) {
+      const degree = p => (at.get(keyOf(p)) || []).filter(i => unused.has(i)).length;
+      let index = [...unused].find(i => degree(edges[i].a) === 1 || degree(edges[i].b) === 1);
+      if (index === undefined) index = unused.values().next().value;
+      const first = edges[index];
+      let point = degree(first.a) === 1 ? first.a : first.b;
+      const points = [point];
+      while (unused.has(index)) {
+        unused.delete(index);
+        const edge = edges[index];
+        point = keyOf(edge.a) === keyOf(point) ? edge.b : edge.a;
+        points.push(point);
+        const next = (at.get(keyOf(point)) || []).filter(i => unused.has(i));
+        if (next.length !== 1) break;
+        index = next[0];
+      }
+      lines.push({ points, type: first.type, leftPlate: first.leftPlate,
+        rightPlate: first.rightPlate, relativeVelocity: first.relativeVelocity,
+        segments: points.length - 1 });
+    }
+  }
+  return lines;
 }
 
 function applyBoundaryRelief(cells, boundaries, seed) {
@@ -428,7 +513,9 @@ function buildVoronoiWorld(seed = 20261212, spacing = DEFAULT_SPACING) {
 
   const continents = assignContinentalCrust(cells);
   assignPlateMotion(cells, seed);
+  const plates = assignTectonicPlates(cells, seed, 12);
   const boundaries = classifyBoundaries(cells, rawBoundaries);
+  const boundaryLines = chainBoundaries(boundaries);
   applyBoundaryRelief(cells, boundaries, seed);
   createHydrology(cells, seed);
 
@@ -496,7 +583,7 @@ function buildVoronoiWorld(seed = 20261212, spacing = DEFAULT_SPACING) {
     if (rivers.length >= 24) break;
   }
 
-  return { seed, spacing, sites, cells, boundaries, continents, rivers, areaError };
+  return { seed, spacing, sites, cells, plates, boundaries, boundaryLines, continents, rivers, areaError };
 }
 
 function coordinate(point) {
@@ -558,9 +645,9 @@ function exportOsm(world, outputPath) {
       ...(cell.crust === "oceanic" ? { water: "sea" } : {}),
       geological: "tectonic_plate",
       "openmap:generated": "terrain",
-      "openmap:terrain:algorithm": "voronoi-world-v1",
+      "openmap:terrain:algorithm": "voronoi-tectonic-plates-v2",
       "openmap:terrain:type": "plate_cell",
-      "openmap:plate:id": "plate-" + String(cell.id + 1).padStart(2, "0"),
+      "openmap:plate:id": cell.plateId,
       "openmap:plate:crust": cell.crust,
       "openmap:continent": continent,
       "openmap:terrain:biome": cell.biome,
@@ -588,18 +675,18 @@ function exportOsm(world, outputPath) {
   }
 
   let boundaryCount = 0;
-  for (const boundary of world.boundaries) {
-    const a = world.cells[boundary.left], b = world.cells[boundary.right];
-    addWay([boundary.a, boundary.b], {
+  for (const boundary of world.boundaryLines) {
+    addWay(boundary.points, {
       geological: "plate_boundary",
       boundary: "tectonic",
       "openmap:generated": "terrain",
-      "openmap:terrain:algorithm": "voronoi-world-v1",
+      "openmap:terrain:algorithm": "voronoi-tectonic-plates-v2",
       "openmap:terrain:type": "plate_boundary",
       "openmap:plate:boundary": boundary.type,
-      "openmap:plate:left": "plate-" + String(a.id + 1).padStart(2, "0"),
-      "openmap:plate:right": "plate-" + String(b.id + 1).padStart(2, "0"),
+      "openmap:plate:left": boundary.leftPlate,
+      "openmap:plate:right": boundary.rightPlate,
       "openmap:plate:relative_velocity": boundary.relativeVelocity.toFixed(3),
+      "openmap:plate:boundary_segments": String(boundary.segments),
     }, false);
     boundaryCount++;
   }
@@ -610,7 +697,7 @@ function exportOsm(world, outputPath) {
     if (addWay(points, {
       waterway: "river",
       "openmap:generated": "terrain",
-      "openmap:terrain:algorithm": "voronoi-world-v1",
+      "openmap:terrain:algorithm": "voronoi-tectonic-plates-v2",
       "openmap:terrain:type": "river",
       "openmap:env:flow": river.flow.toFixed(2),
     }, false)) riverCount++;
@@ -633,6 +720,8 @@ function exportOsm(world, outputPath) {
     ways: ways.length,
     plateCells: polygonCount,
     plateBoundaries: boundaryCount,
+    boundarySegments: world.boundaries.length,
+    tectonicPlates: world.plates.length,
     rivers: riverCount,
     bytes: Buffer.byteLength(xml),
   };
@@ -642,6 +731,8 @@ export function selfTest() {
   const world = buildVoronoiWorld(20261212, 190);
   assert.ok(world.cells.length >= 45 && world.cells.length <= 180);
   assert.ok(world.boundaries.length >= world.cells.length);
+  assert.equal(world.plates.length, 12);
+  assert.ok(world.boundaries.length > world.boundaryLines.length);
   assert.ok(world.areaError < 0.0005);
   assert.ok(world.continents.every(c => c.area > 0));
   assert.equal(world.continents.length, CONTINENT_TARGETS.length);
@@ -650,6 +741,11 @@ export function selfTest() {
   assert.equal(adjacencyEdges, world.boundaries.length);
   assert.ok(world.boundaries.every(b =>
     ["convergent", "divergent", "transform"].includes(b.type)
+  ));
+  assert.ok(world.cells.every(c => c.plateId));
+  assert.ok(world.plates.every(p => p.cells.length > 0));
+  assert.ok(world.boundaryLines.every(line =>
+    line.points.length >= 2 && line.segments === line.points.length - 1
   ));
 
   for (const target of CONTINENT_TARGETS) {
@@ -680,7 +776,9 @@ export function selfTest() {
   assert.equal(nodeLines.length, stats.nodes);
   assert.equal(wayBlocks.length, stats.ways);
   assert.equal(stats.plateCells, world.cells.length);
-  assert.equal(stats.plateBoundaries, world.boundaries.length);
+  assert.equal(stats.plateBoundaries, world.boundaryLines.length);
+  assert.equal(stats.boundarySegments, world.boundaries.length);
+  assert.equal(stats.tectonicPlates, world.plates.length);
   assert.ok(stats.rivers > 0);
 
   let seenCells = 0, seenBoundaries = 0;
@@ -703,17 +801,19 @@ export function selfTest() {
       assert.equal(refs[0], refs.at(-1));
     } else if (body.includes('openmap:terrain:type" v="plate_boundary"')) {
       seenBoundaries++;
-      assert.equal(refs.length, 2);
+      assert.ok(refs.length >= 2);
     }
   }
   assert.equal(seenCells, world.cells.length);
-  assert.equal(seenBoundaries, world.boundaries.length);
+  assert.equal(seenBoundaries, world.boundaryLines.length);
   assert.ok(!xml.includes("tin-lem"));
   assert.ok(!xml.includes("mapgen2"));
   fs.rmSync(dir, { recursive: true, force: true });
   console.log("Voronoi-first world test passed", JSON.stringify({
     cells: world.cells.length,
-    boundaries: world.boundaries.length,
+    plates: world.plates.length,
+    boundarySegments: world.boundaries.length,
+    boundaryLines: world.boundaryLines.length,
     continents: world.continents,
     stats,
   }));
