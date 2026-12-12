@@ -1,17 +1,15 @@
 {
-  "name": "openmap-physical-tin-terrain",
+  "name": "openmap-voronoi-world",
   "private": true,
   "type": "module",
-  "version": "2.0.0",
-  "description": "Poisson-TIN tectonics and landscape evolution terrain generator for OpenMap",
+  "version": "3.0.0",
+  "description": "Voronoi-first tectonic plate and world-region generator for OpenMap",
   "license": "MIT",
   "scripts": {
-    "test": "node test-physical.mjs",
-    "generate": "node generate-physical.mjs"
+    "test": "node test-voronoi.mjs",
+    "generate": "node generate-voronoi.mjs"
   },
   "dependencies": {
-    "delaunator": "5.0.1",
-    "poisson-disk-sampling": "2.3.1",
-    "simplex-noise": "2.4.0"
+    "poisson-disk-sampling": "2.3.1"
   }
 }

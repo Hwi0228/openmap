@@ -1,41 +1,43 @@
-# OpenMap terrain generator
+# OpenMap Voronoi-first world generator
 
-The current generator combines an irregular Poisson-disc TIN with a simplified landscape-evolution model and an explicit Voronoi tectonic plate partition.
+The world is built **from the Voronoi diagram itself**. A Voronoi cell is the atomic geographic and tectonic unit; the generator does not bolt a Voronoi overlay onto a TIN, raster, Mapgen2 or landscape-evolution pipeline.
 
-## Tectonic plate diagram
+## Core model
 
-- 18 named plate nuclei define a finite planar Voronoi tessellation across the map extent.
-- Each terrain vertex belongs to its nearest plate nucleus.
-- Every shared Voronoi edge is calculated once by clipping the pair's perpendicular bisector against all other plate half-planes and the map rectangle.
-- Plate boundary lines are exported as two-node OSM ways; Voronoi cell polygons and TIN faces are not exported.
-- Boundary type is classified from relative normal plate velocity: convergent, divergent or transform.
-- The renderer styles the three boundary classes separately.
+1. Seeded Poisson-disc sampling places irregular Voronoi nuclei.
+2. Each cell is computed directly by clipping the world rectangle against the perpendicular bisectors between its nucleus and every other nucleus. There is no Delaunay TIN or raster elevation grid.
+3. The cell adjacency graph is extracted from shared polygon edges.
+4. Three continental regions grow through that graph. Their coastlines are unions of Voronoi cells, not ellipse masks.
+5. Each cell is one tectonic plate with a deterministic velocity vector and continental/oceanic crust class.
+6. Each shared Voronoi edge is emitted exactly once. Relative normal motion classifies it as convergent, divergent or transform.
+7. Cell-level elevation, latitude/temperature, humidity, precipitation, biome and flow attributes are computed from the Voronoi plate graph.
+8. OSM contains plate-cell polygons, shared plate-boundary lines and cell-graph river paths. Internal construction geometry is not exported.
 
-The plate layout is an intentional fictional-world layout, not an attempt to reproduce modern Earth's observed plate geometry. Its velocity vectors are qualitative and do not represent measured plate motion.
+## What is deliberately not used
 
-## Terrain simulation
+- No regular raster or square grid.
+- No Delaunay/TIN terrain evolution.
+- No Stream Power / hillslope diffusion solver.
+- No Mapgen2 pipeline.
+- No Voronoi added as a decorative layer to another terrain generator.
+- No post-generation curve smoothing.
 
-- Poisson-disc point placement; no regular raster or square grid.
-- Delaunay TIN for vertex neighbourhoods and simulation connectivity.
-- Simplified convergent-boundary uplift and divergent-basin subsidence.
-- Stream-power incision, priority-flood drainage, flow accumulation and hillslope diffusion.
-- Latitude/elevation temperature, precipitation and a simple orographic rain-shadow approximation.
-- Adjacent terrain triangles are merged before OSM export; mesh cells remain internal.
+## OSM tags
+
+Plate cells use `openmap:terrain:type=plate_cell`, `openmap:plate:id`, `openmap:plate:crust`, and `openmap:continent`.
+
+Shared edges use `openmap:terrain:type=plate_boundary` and `openmap:plate:boundary=convergent|divergent|transform`, together with both adjacent plate IDs and relative normal velocity.
 
 ## Run
 
 ```sh
 npm install --no-audit --no-fund
 npm test
-npm run generate -- --seed 20261212 --spacing 10 --iterations 48 --output ../../data/generated/openmap-terrain-voronoi-plates.osm
+npm run generate -- --seed 20261212 --spacing 190 --output ../../data/generated/openmap-voronoi-world.osm
 ```
 
-The generated plate boundaries are saved as `geological=plate_boundary` line ways and tagged with:
-- `openmap:plate:boundary=convergent|divergent|transform`
-- `openmap:plate:left`
-- `openmap:plate:right`
-- `openmap:plate:relative_velocity`
+A smaller `--spacing` produces more cells. Valid spacing is 130–300 model units.
 
 ## Limitations
 
-This is a physically-inspired procedural model, not a calibrated plate-kinematics or landscape-evolution solver. The Voronoi partition is deliberately used to make plate regions and their boundaries explicit; it should not be interpreted as a scientific reconstruction of Earth's tectonic plates.
+This is a deliberately simplified fictional-world model. Continental regions are connected graph-growth regions seeded at chosen map locations, and plate velocities are synthetic. The model demonstrates Voronoi-first topology and plate boundaries; it is not a reconstruction of Earth's actual plate map or a calibrated climate/geology simulation.
