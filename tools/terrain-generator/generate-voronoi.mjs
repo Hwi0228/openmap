@@ -512,7 +512,7 @@ function buildVoronoiWorld(seed = 20261212, spacing = DEFAULT_SPACING) {
   }
 
   const continents = assignContinentalCrust(cells);
-  assignPlateMotion(cells, seed);
+  const plates = assignTectonicPlates(cells, seed, 12);
   const plates = assignTectonicPlates(cells, seed, 12);
   const boundaries = classifyBoundaries(cells, rawBoundaries);
   const boundaryLines = chainBoundaries(boundaries);
