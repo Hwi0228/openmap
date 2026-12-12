@@ -26,7 +26,13 @@ class TerrainGeneratorTests(unittest.TestCase):
             world.export(output)
             root = ET.parse(output).getroot()
 
-        nodes = {node.attrib["id"] for node in root.findall("node")}
+        node_elements = root.findall("node")
+        nodes = {node.attrib["id"] for node in node_elements}
+        self.assertTrue(all(-180.0 <= float(n.attrib["lon"]) <= 180.0 for n in node_elements))
+        self.assertTrue(all(-90.0 <= float(n.attrib["lat"]) <= 90.0 for n in node_elements))
+        # Chaikin-smoothed boundaries should not remain locked to the source grid.
+        grid_step = 360.0 / world.width
+        self.assertTrue(any(abs((float(n.attrib["lon"]) + 180.0) / grid_step - round((float(n.attrib["lon"]) + 180.0) / grid_step)) > 1e-5 for n in node_elements))
         ways = root.findall("way")
         self.assertTrue(nodes)
         self.assertTrue(ways)
