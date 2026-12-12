@@ -259,7 +259,12 @@ class World:
                 self.biome[y][x]=kind
 
     def cell_center(self,x,y):
-        return (-180+(x+.5)*self.dx,-90+(y+.5)*self.dy)
+        # Longitude is periodic on a global grid. Hydrology paths can cross the
+        # antimeridian, so normalize unwrapped grid coordinates before OSM export.
+        lon=-180+(x+.5)*self.dx
+        lon=((lon+180.0)%360.0)-180.0
+        lat=-90+(y+.5)*self.dy
+        return lon,lat
 
     def _rings(self,mask):
         # Trace the union boundary of same-class raster cells into closed rings.
