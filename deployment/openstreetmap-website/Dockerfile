@@ -27,6 +27,12 @@ COPY deployment/openstreetmap-website/patches/disable-signup-email-confirmation.
 RUN git -C /app apply --check /tmp/disable-signup-email-confirmation.patch \
  && git -C /app apply /tmp/disable-signup-email-confirmation.patch
 
+# Start new visitors with the full extent of the synthetic OpenMap dataset.
+# Existing URL map positions and saved map-location cookies remain authoritative.
+COPY deployment/openstreetmap-website/patches/default-world-map.patch /tmp/default-world-map.patch
+RUN git -C /app apply --check /tmp/default-world-map.patch \
+ && git -C /app apply /tmp/default-world-map.patch
+
 # Use the upstream Rails layer switcher and its MapLibre-Leaflet adapter.
 # The only base layer is the OpenMap-owned vector style; no public OSM or
 # third-party tile providers are configured as fallbacks.
