@@ -346,7 +346,41 @@ function classifyBoundaries(cells, boundaries) {
   return result;
 }
 
-function chainBoundaries(boundaries) {
+function hashString(value) {
+  let hash = 2166136261;
+  for (const char of value) {
+    hash ^= char.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function roughenBoundary(points, seed) {
+  const random = makeRandom(seed);
+  const result = [points[0]];
+  function subdivide(a, b, depth, amplitude) {
+    if (depth === 0) return [b];
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const length = Math.hypot(dx, dy);
+    const offset = (random() * 2 - 1) * amplitude;
+    const middle = [
+      (a[0] + b[0]) * 0.5 - dy / Math.max(1, length) * offset,
+      (a[1] + b[1]) * 0.5 + dx / Math.max(1, length) * offset,
+    ];
+    return [
+      ...subdivide(a, middle, depth - 1, amplitude * 0.52),
+      ...subdivide(middle, b, depth - 1, amplitude * 0.52),
+    ];
+  }
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i], b = points[i + 1];
+    const length = distance(a, b);
+    result.push(...subdivide(a, b, 2, length * 0.075));
+  }
+  return result;
+}
+
+function chainBoundaries(boundaries, seed) {
   const groups = new Map();
   for (const edge of boundaries) {
     const pair = [edge.leftPlate, edge.rightPlate].sort();
@@ -382,9 +416,14 @@ function chainBoundaries(boundaries) {
         if (next.length !== 1) break;
         index = next[0];
       }
-      lines.push({ points, type: first.type, leftPlate: first.leftPlate,
+      const sourceSegments = points.length - 1;
+      const traceSeed = seed ^ hashString(
+        [first.leftPlate, first.rightPlate].sort().join("|") + "|" + first.type
+      ) ^ lines.length;
+      const tracePoints = roughenBoundary(points, traceSeed >>> 0);
+      lines.push({ points: tracePoints, type: first.type, leftPlate: first.leftPlate,
         rightPlate: first.rightPlate, relativeVelocity: first.relativeVelocity,
-        segments: points.length - 1 });
+        sourceSegments, segments: tracePoints.length - 1 });
     }
   }
   return lines;
@@ -514,7 +553,7 @@ function buildVoronoiWorld(seed = 20261212, spacing = DEFAULT_SPACING) {
   const continents = assignContinentalCrust(cells);
   const plates = assignTectonicPlates(cells, seed, 12);
   const boundaries = classifyBoundaries(cells, rawBoundaries);
-  const boundaryLines = chainBoundaries(boundaries);
+  const boundaryLines = chainBoundaries(boundaries, seed);
   applyBoundaryRelief(cells, boundaries, seed);
   createHydrology(cells, seed);
 
