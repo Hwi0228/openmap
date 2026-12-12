@@ -19581,8 +19581,8 @@
     <nd ref="-1301" />
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
-    <tag k="natural" v="scrub" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="natural" v="bare_rock" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="north_america" />
     <tag k="openmap:env:temperature" v="-3.121" />
     <tag k="openmap:env:humidity" v="31.343" />
@@ -19610,7 +19610,7 @@
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="natural" v="bare_rock" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="north_america" />
     <tag k="openmap:env:temperature" v="0.439" />
     <tag k="openmap:env:humidity" v="36.897" />
@@ -19638,7 +19638,7 @@
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="natural" v="bare_rock" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="north_america" />
     <tag k="openmap:env:temperature" v="-0.297" />
     <tag k="openmap:env:humidity" v="44.380" />
@@ -19666,7 +19666,7 @@
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="natural" v="bare_rock" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="north_america" />
     <tag k="openmap:env:temperature" v="2.085" />
     <tag k="openmap:env:humidity" v="53.120" />
@@ -35541,8 +35541,8 @@
     <nd ref="-1494" />
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
-    <tag k="natural" v="grassland" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="natural" v="bare_rock" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="eurasia" />
     <tag k="openmap:env:temperature" v="-1.274" />
     <tag k="openmap:env:humidity" v="45.724" />
@@ -36144,7 +36144,7 @@
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="natural" v="bare_rock" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="eurasia" />
     <tag k="openmap:env:temperature" v="2.961" />
     <tag k="openmap:env:humidity" v="30.903" />
@@ -36256,7 +36256,7 @@
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="natural" v="bare_rock" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="eurasia" />
     <tag k="openmap:env:temperature" v="-0.210" />
     <tag k="openmap:env:humidity" v="42.514" />
@@ -36955,8 +36955,8 @@
     <nd ref="-1486" />
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
-    <tag k="natural" v="grassland" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="natural" v="bare_rock" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="eurasia" />
     <tag k="openmap:env:temperature" v="0.089" />
     <tag k="openmap:env:humidity" v="41.530" />
@@ -36984,7 +36984,7 @@
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="natural" v="bare_rock" />
-    <tag k="openmap:terrain:type" v="biome" />
+    <tag k="openmap:terrain:type" v="mountain" />
     <tag k="openmap:continent" v="eurasia" />
     <tag k="openmap:env:temperature" v="2.257" />
     <tag k="openmap:env:humidity" v="32.589" />
@@ -43976,7 +43976,1387 @@
     <tag k="openmap:env:soil_fertility" v="0.608" />
     <tag k="openmap:env:bedrock" v="0.219" />
   </node>
+  <node id="-1601" lon="-74.844490" lat="65.353336" />
+  <node id="-1602" lon="-74.817935" lat="65.439850" />
+  <node id="-1603" lon="-74.820210" lat="65.527738" />
+  <node id="-1604" lon="-74.849237" lat="65.613057" />
+  <node id="-1605" lon="-74.899774" lat="65.693128" />
+  <node id="-1606" lon="-74.965365" lat="65.766939" />
+  <node id="-1607" lon="-75.040323" lat="65.834838" />
+  <node id="-1608" lon="-75.121106" lat="65.897699" />
+  <node id="-1609" lon="-75.206694" lat="65.955924" />
+  <node id="-1610" lon="-75.297943" lat="66.008710" />
+  <node id="-1611" lon="-75.396263" lat="66.053896" />
+  <node id="-1612" lon="-75.502191" lat="66.088492" />
+  <node id="-1613" lon="-75.614444" lat="66.109740" />
+  <node id="-1614" lon="-75.729837" lat="66.116316" />
+  <node id="-1615" lon="-75.844138" lat="66.109235" />
+  <node id="-1616" lon="-75.953518" lat="66.092067" />
+  <node id="-1617" lon="-76.056075" lat="66.070308" />
+  <node id="-1618" lon="-76.152796" lat="66.050023" />
+  <node id="-1619" lon="-76.247521" lat="66.036149" />
+  <node id="-1620" lon="-76.345819" lat="66.030966" />
+  <node id="-1621" lon="-76.453044" lat="66.033243" />
+  <node id="-1622" lon="-76.572181" lat="66.038351" />
+  <node id="-1623" lon="-76.702195" lat="66.039358" />
+  <node id="-1624" lon="-76.837471" lat="66.028821" />
+  <node id="-1625" lon="-76.968620" lat="66.000734" />
+  <node id="-1626" lon="-77.084492" lat="65.952106" />
+  <node id="-1627" lon="-77.174846" lat="65.883673" />
+  <node id="-1628" lon="-77.232907" lat="65.799597" />
+  <node id="-1629" lon="-77.257040" lat="65.706253" />
+  <node id="-1630" lon="-77.251065" lat="65.610507" />
+  <node id="-1631" lon="-77.223106" lat="65.518024" />
+  <node id="-1632" lon="-77.183343" lat="65.432103" />
+  <node id="-1633" lon="-77.141334" lat="65.353336" />
+  <node id="-1634" lon="-77.103719" lat="65.280133" />
+  <node id="-1635" lon="-77.072921" lat="65.209842" />
+  <node id="-1636" lon="-77.047181" lat="65.140043" />
+  <node id="-1637" lon="-77.021782" lat="65.069553" />
+  <node id="-1638" lon="-76.991001" lat="64.998808" />
+  <node id="-1639" lon="-76.950079" lat="64.929548" />
+  <node id="-1640" lon="-76.896591" lat="64.863967" />
+  <node id="-1641" lon="-76.830809" lat="64.803707" />
+  <node id="-1642" lon="-76.755046" lat="64.749105" />
+  <node id="-1643" lon="-76.672322" lat="64.699033" />
+  <node id="-1644" lon="-76.584916" lat="64.651419" />
+  <node id="-1645" lon="-76.493408" lat="64.604296" />
+  <node id="-1646" lon="-76.396576" lat="64.557000" />
+  <node id="-1647" lon="-76.292230" lat="64.511064" />
+  <node id="-1648" lon="-76.178648" lat="64.470433" />
+  <node id="-1649" lon="-76.056075" lat="64.440827" />
+  <node id="-1650" lon="-75.927666" lat="64.428389" />
+  <node id="-1651" lon="-75.799429" lat="64.437978" />
+  <node id="-1652" lon="-75.679081" lat="64.471651" />
+  <node id="-1653" lon="-75.574080" lat="64.527800" />
+  <node id="-1654" lon="-75.489456" lat="64.601277" />
+  <node id="-1655" lon="-75.426137" lat="64.684495" />
+  <node id="-1656" lon="-75.380368" lat="64.769215" />
+  <node id="-1657" lon="-75.344505" lat="64.848518" />
+  <node id="-1658" lon="-75.309007" lat="64.918374" />
+  <node id="-1659" lon="-75.265090" lat="64.978382" />
+  <node id="-1660" lon="-75.207271" lat="65.031465" />
+  <node id="-1661" lon="-75.135032" lat="65.082678" />
+  <node id="-1662" lon="-75.053121" lat="65.137493" />
+  <node id="-1663" lon="-74.970395" lat="65.200128" />
+  <node id="-1664" lon="-74.897558" lat="65.272386" />
   <way id="-793">
+    <nd ref="-1601" />
+    <nd ref="-1602" />
+    <nd ref="-1603" />
+    <nd ref="-1604" />
+    <nd ref="-1605" />
+    <nd ref="-1606" />
+    <nd ref="-1607" />
+    <nd ref="-1608" />
+    <nd ref="-1609" />
+    <nd ref="-1610" />
+    <nd ref="-1611" />
+    <nd ref="-1612" />
+    <nd ref="-1613" />
+    <nd ref="-1614" />
+    <nd ref="-1615" />
+    <nd ref="-1616" />
+    <nd ref="-1617" />
+    <nd ref="-1618" />
+    <nd ref="-1619" />
+    <nd ref="-1620" />
+    <nd ref="-1621" />
+    <nd ref="-1622" />
+    <nd ref="-1623" />
+    <nd ref="-1624" />
+    <nd ref="-1625" />
+    <nd ref="-1626" />
+    <nd ref="-1627" />
+    <nd ref="-1628" />
+    <nd ref="-1629" />
+    <nd ref="-1630" />
+    <nd ref="-1631" />
+    <nd ref="-1632" />
+    <nd ref="-1633" />
+    <nd ref="-1634" />
+    <nd ref="-1635" />
+    <nd ref="-1636" />
+    <nd ref="-1637" />
+    <nd ref="-1638" />
+    <nd ref="-1639" />
+    <nd ref="-1640" />
+    <nd ref="-1641" />
+    <nd ref="-1642" />
+    <nd ref="-1643" />
+    <nd ref="-1644" />
+    <nd ref="-1645" />
+    <nd ref="-1646" />
+    <nd ref="-1647" />
+    <nd ref="-1648" />
+    <nd ref="-1649" />
+    <nd ref="-1650" />
+    <nd ref="-1651" />
+    <nd ref="-1652" />
+    <nd ref="-1653" />
+    <nd ref="-1654" />
+    <nd ref="-1655" />
+    <nd ref="-1656" />
+    <nd ref="-1657" />
+    <nd ref="-1658" />
+    <nd ref="-1659" />
+    <nd ref="-1660" />
+    <nd ref="-1661" />
+    <nd ref="-1662" />
+    <nd ref="-1663" />
+    <nd ref="-1664" />
+    <nd ref="-1601" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="north_america" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="58.20" />
+  </way>
+  <node id="-1665" lon="-58.216341" lat="37.287791" />
+  <node id="-1666" lon="-58.210020" lat="37.393808" />
+  <node id="-1667" lon="-58.223487" lat="37.499915" />
+  <node id="-1668" lon="-58.251836" lat="37.604908" />
+  <node id="-1669" lon="-58.291298" lat="37.708683" />
+  <node id="-1670" lon="-58.340699" lat="37.811335" />
+  <node id="-1671" lon="-58.401739" lat="37.912007" />
+  <node id="-1672" lon="-58.478024" lat="38.008036" />
+  <node id="-1673" lon="-58.573205" lat="38.094812" />
+  <node id="-1674" lon="-58.688946" lat="38.166539" />
+  <node id="-1675" lon="-58.823492" lat="38.217738" />
+  <node id="-1676" lon="-58.971403" lat="38.245037" />
+  <node id="-1677" lon="-59.124642" lat="38.248633" />
+  <node id="-1678" lon="-59.274697" lat="38.232885" />
+  <node id="-1679" lon="-59.415048" lat="38.205711" />
+  <node id="-1680" lon="-59.543151" lat="38.176865" />
+  <node id="-1681" lon="-59.661205" lat="38.155522" />
+  <node id="-1682" lon="-59.775405" lat="38.147846" />
+  <node id="-1683" lon="-59.893833" lat="38.155267" />
+  <node id="-1684" lon="-60.023621" lat="38.173976" />
+  <node id="-1685" lon="-60.168282" lat="38.195834" />
+  <node id="-1686" lon="-60.326067" lat="38.210428" />
+  <node id="-1687" lon="-60.489878" lat="38.207704" />
+  <node id="-1688" lon="-60.648820" lat="38.180420" />
+  <node id="-1689" lon="-60.790902" lat="38.125741" />
+  <node id="-1690" lon="-60.906074" lat="38.045588" />
+  <node id="-1691" lon="-60.988678" lat="37.945713" />
+  <node id="-1692" lon="-61.038563" lat="37.833875" />
+  <node id="-1693" lon="-61.060595" lat="37.717742" />
+  <node id="-1694" lon="-61.062751" lat="37.603148" />
+  <node id="-1695" lon="-61.053480" lat="37.493211" />
+  <node id="-1696" lon="-61.039196" lat="37.388461" />
+  <node id="-1697" lon="-61.022674" lat="37.287791" />
+  <node id="-1698" lon="-61.002840" lat="37.189776" />
+  <node id="-1699" lon="-60.975897" lat="37.093817" />
+  <node id="-1700" lon="-60.937330" lat="37.000654" />
+  <node id="-1701" lon="-60.884012" lat="36.912093" />
+  <node id="-1702" lon="-60.815664" lat="36.830080" />
+  <node id="-1703" lon="-60.735120" lat="36.755537" />
+  <node id="-1704" lon="-60.647349" lat="36.687489" />
+  <node id="-1705" lon="-60.557582" lat="36.622905" />
+  <node id="-1706" lon="-60.469265" lat="36.557448" />
+  <node id="-1707" lon="-60.382607" lat="36.486959" />
+  <node id="-1708" lon="-60.294299" lat="36.409237" />
+  <node id="-1709" lon="-60.198579" lat="36.325494" />
+  <node id="-1710" lon="-60.089332" lat="36.240927" />
+  <node id="-1711" lon="-59.962537" lat="36.164118" />
+  <node id="-1712" lon="-59.818219" lat="36.105298" />
+  <node id="-1713" lon="-59.661205" lat="36.073931" />
+  <node id="-1714" lon="-59.500336" lat="36.076279" />
+  <node id="-1715" lon="-59.346345" lat="36.113673" />
+  <node id="-1716" lon="-59.208985" lat="36.182018" />
+  <node id="-1717" lon="-59.094345" lat="36.272695" />
+  <node id="-1718" lon="-59.003170" lat="36.374629" />
+  <node id="-1719" lon="-58.930763" lat="36.476925" />
+  <node id="-1720" lon="-58.868501" lat="36.571328" />
+  <node id="-1721" lon="-58.806525" lat="36.653834" />
+  <node id="-1722" lon="-58.736749" lat="36.725041" />
+  <node id="-1723" lon="-58.655297" lat="36.789243" />
+  <node id="-1724" lon="-58.563599" lat="36.852620" />
+  <node id="-1725" lon="-58.467882" lat="36.921152" />
+  <node id="-1726" lon="-58.377257" lat="36.998894" />
+  <node id="-1727" lon="-58.301070" lat="37.087113" />
+  <node id="-1728" lon="-58.246376" lat="37.184429" />
+  <way id="-794">
+    <nd ref="-1665" />
+    <nd ref="-1666" />
+    <nd ref="-1667" />
+    <nd ref="-1668" />
+    <nd ref="-1669" />
+    <nd ref="-1670" />
+    <nd ref="-1671" />
+    <nd ref="-1672" />
+    <nd ref="-1673" />
+    <nd ref="-1674" />
+    <nd ref="-1675" />
+    <nd ref="-1676" />
+    <nd ref="-1677" />
+    <nd ref="-1678" />
+    <nd ref="-1679" />
+    <nd ref="-1680" />
+    <nd ref="-1681" />
+    <nd ref="-1682" />
+    <nd ref="-1683" />
+    <nd ref="-1684" />
+    <nd ref="-1685" />
+    <nd ref="-1686" />
+    <nd ref="-1687" />
+    <nd ref="-1688" />
+    <nd ref="-1689" />
+    <nd ref="-1690" />
+    <nd ref="-1691" />
+    <nd ref="-1692" />
+    <nd ref="-1693" />
+    <nd ref="-1694" />
+    <nd ref="-1695" />
+    <nd ref="-1696" />
+    <nd ref="-1697" />
+    <nd ref="-1698" />
+    <nd ref="-1699" />
+    <nd ref="-1700" />
+    <nd ref="-1701" />
+    <nd ref="-1702" />
+    <nd ref="-1703" />
+    <nd ref="-1704" />
+    <nd ref="-1705" />
+    <nd ref="-1706" />
+    <nd ref="-1707" />
+    <nd ref="-1708" />
+    <nd ref="-1709" />
+    <nd ref="-1710" />
+    <nd ref="-1711" />
+    <nd ref="-1712" />
+    <nd ref="-1713" />
+    <nd ref="-1714" />
+    <nd ref="-1715" />
+    <nd ref="-1716" />
+    <nd ref="-1717" />
+    <nd ref="-1718" />
+    <nd ref="-1719" />
+    <nd ref="-1720" />
+    <nd ref="-1721" />
+    <nd ref="-1722" />
+    <nd ref="-1723" />
+    <nd ref="-1724" />
+    <nd ref="-1725" />
+    <nd ref="-1726" />
+    <nd ref="-1727" />
+    <nd ref="-1728" />
+    <nd ref="-1665" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="north_america" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="79.43" />
+  </way>
+  <node id="-1729" lon="-43.081282" lat="9.268850" />
+  <node id="-1730" lon="-43.078005" lat="9.385217" />
+  <node id="-1731" lon="-43.119310" lat="9.497793" />
+  <node id="-1732" lon="-43.198091" lat="9.600336" />
+  <node id="-1733" lon="-43.302847" lat="9.689427" />
+  <node id="-1734" lon="-43.420761" lat="9.765005" />
+  <node id="-1735" lon="-43.540790" lat="9.829823" />
+  <node id="-1736" lon="-43.655892" lat="9.888060" />
+  <node id="-1737" lon="-43.763837" lat="9.943603" />
+  <node id="-1738" lon="-43.866512" lat="9.998600" />
+  <node id="-1739" lon="-43.968145" lat="10.052768" />
+  <node id="-1740" lon="-44.073142" lat="10.103666" />
+  <node id="-1741" lon="-44.184331" lat="10.147779" />
+  <node id="-1742" lon="-44.302164" lat="10.181999" />
+  <node id="-1743" lon="-44.425060" lat="10.204928" />
+  <node id="-1744" lon="-44.550607" lat="10.217502" />
+  <node id="-1745" lon="-44.677063" lat="10.222697" />
+  <node id="-1746" lon="-44.804435" lat="10.224374" />
+  <node id="-1747" lon="-44.934652" lat="10.225673" />
+  <node id="-1748" lon="-45.070653" lat="10.227524" />
+  <node id="-1749" lon="-45.214675" lat="10.227834" />
+  <node id="-1750" lon="-45.366361" lat="10.221683" />
+  <node id="-1751" lon="-45.521433" lat="10.202550" />
+  <node id="-1752" lon="-45.671556" lat="10.164205" />
+  <node id="-1753" lon="-45.805609" lat="10.102696" />
+  <node id="-1754" lon="-45.912151" lat="10.017774" />
+  <node id="-1755" lon="-45.982393" lat="9.913286" />
+  <node id="-1756" lon="-46.012788" lat="9.796372" />
+  <node id="-1757" lon="-46.006400" lat="9.675692" />
+  <node id="-1758" lon="-45.972546" lat="9.559210" />
+  <node id="-1759" lon="-45.924723" lat="9.452218" />
+  <node id="-1760" lon="-45.877346" lat="9.356197" />
+  <node id="-1761" lon="-45.842205" lat="9.268850" />
+  <node id="-1762" lon="-45.825633" lat="9.185266" />
+  <node id="-1763" lon="-45.827183" lat="9.099816" />
+  <node id="-1764" lon="-45.840130" lat="9.008168" />
+  <node id="-1765" lon="-45.853607" lat="8.908769" />
+  <node id="-1766" lon="-45.855677" lat="8.803376" />
+  <node id="-1767" lon="-45.836413" lat="8.696483" />
+  <node id="-1768" lon="-45.790115" lat="8.593925" />
+  <node id="-1769" lon="-45.716105" lat="8.501135" />
+  <node id="-1770" lon="-45.618023" lat="8.421690" />
+  <node id="-1771" lon="-45.502031" lat="8.356604" />
+  <node id="-1772" lon="-45.374632" lat="8.304583" />
+  <node id="-1773" lon="-45.240890" lat="8.263103" />
+  <node id="-1774" lon="-45.103618" lat="8.229881" />
+  <node id="-1775" lon="-44.963689" lat="8.204166" />
+  <node id="-1776" lon="-44.821225" lat="8.187366" />
+  <node id="-1777" lon="-44.677063" lat="8.182739" />
+  <node id="-1778" lon="-44.533817" lat="8.194239" />
+  <node id="-1779" lon="-44.396022" lat="8.224912" />
+  <node id="-1780" lon="-44.269199" lat="8.275406" />
+  <node id="-1781" lon="-44.158115" lat="8.343158" />
+  <node id="-1782" lon="-44.064871" lat="8.422600" />
+  <node id="-1783" lon="-43.987547" lat="8.506386" />
+  <node id="-1784" lon="-43.920045" lat="8.587296" />
+  <node id="-1785" lon="-43.853341" lat="8.660228" />
+  <node id="-1786" lon="-43.777928" lat="8.723638" />
+  <node id="-1787" lon="-43.686769" lat="8.779945" />
+  <node id="-1788" lon="-43.577871" lat="8.834742" />
+  <node id="-1789" lon="-43.455640" lat="8.895034" />
+  <node id="-1790" lon="-43.330508" lat="8.967042" />
+  <node id="-1791" lon="-43.216851" lat="9.054242" />
+  <node id="-1792" lon="-43.129718" lat="9.156246" />
+  <way id="-795">
+    <nd ref="-1729" />
+    <nd ref="-1730" />
+    <nd ref="-1731" />
+    <nd ref="-1732" />
+    <nd ref="-1733" />
+    <nd ref="-1734" />
+    <nd ref="-1735" />
+    <nd ref="-1736" />
+    <nd ref="-1737" />
+    <nd ref="-1738" />
+    <nd ref="-1739" />
+    <nd ref="-1740" />
+    <nd ref="-1741" />
+    <nd ref="-1742" />
+    <nd ref="-1743" />
+    <nd ref="-1744" />
+    <nd ref="-1745" />
+    <nd ref="-1746" />
+    <nd ref="-1747" />
+    <nd ref="-1748" />
+    <nd ref="-1749" />
+    <nd ref="-1750" />
+    <nd ref="-1751" />
+    <nd ref="-1752" />
+    <nd ref="-1753" />
+    <nd ref="-1754" />
+    <nd ref="-1755" />
+    <nd ref="-1756" />
+    <nd ref="-1757" />
+    <nd ref="-1758" />
+    <nd ref="-1759" />
+    <nd ref="-1760" />
+    <nd ref="-1761" />
+    <nd ref="-1762" />
+    <nd ref="-1763" />
+    <nd ref="-1764" />
+    <nd ref="-1765" />
+    <nd ref="-1766" />
+    <nd ref="-1767" />
+    <nd ref="-1768" />
+    <nd ref="-1769" />
+    <nd ref="-1770" />
+    <nd ref="-1771" />
+    <nd ref="-1772" />
+    <nd ref="-1773" />
+    <nd ref="-1774" />
+    <nd ref="-1775" />
+    <nd ref="-1776" />
+    <nd ref="-1777" />
+    <nd ref="-1778" />
+    <nd ref="-1779" />
+    <nd ref="-1780" />
+    <nd ref="-1781" />
+    <nd ref="-1782" />
+    <nd ref="-1783" />
+    <nd ref="-1784" />
+    <nd ref="-1785" />
+    <nd ref="-1786" />
+    <nd ref="-1787" />
+    <nd ref="-1788" />
+    <nd ref="-1789" />
+    <nd ref="-1790" />
+    <nd ref="-1791" />
+    <nd ref="-1792" />
+    <nd ref="-1729" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="south_america" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="77.54" />
+  </way>
+  <node id="-1793" lon="-51.976695" lat="20.596949" />
+  <node id="-1794" lon="-51.999152" lat="20.709102" />
+  <node id="-1795" lon="-52.051045" lat="20.815823" />
+  <node id="-1796" lon="-52.122926" lat="20.914622" />
+  <node id="-1797" lon="-52.205874" lat="21.005329" />
+  <node id="-1798" lon="-52.293670" lat="21.089248" />
+  <node id="-1799" lon="-52.383777" lat="21.167858" />
+  <node id="-1800" lon="-52.476956" lat="21.241638" />
+  <node id="-1801" lon="-52.575800" lat="21.309448" />
+  <node id="-1802" lon="-52.682809" lat="21.368757" />
+  <node id="-1803" lon="-52.798789" lat="21.416615" />
+  <node id="-1804" lon="-52.922147" lat="21.451014" />
+  <node id="-1805" lon="-53.049343" lat="21.472089" />
+  <node id="-1806" lon="-53.176273" lat="21.482663" />
+  <node id="-1807" lon="-53.300030" lat="21.487835" />
+  <node id="-1808" lon="-53.420297" lat="21.493643" />
+  <node id="-1809" lon="-53.539786" lat="21.505182" />
+  <node id="-1810" lon="-53.663423" lat="21.524766" />
+  <node id="-1811" lon="-53.796475" lat="21.550751" />
+  <node id="-1812" lon="-53.942211" lat="21.577473" />
+  <node id="-1813" lon="-54.099887" lat="21.596385" />
+  <node id="-1814" lon="-54.263827" lat="21.598146" />
+  <node id="-1815" lon="-54.424004" lat="21.575041" />
+  <node id="-1816" lon="-54.568093" lat="21.523059" />
+  <node id="-1817" lon="-54.684445" lat="21.442986" />
+  <node id="-1818" lon="-54.765126" lat="21.340213" />
+  <node id="-1819" lon="-54.808085" lat="21.223314" />
+  <node id="-1820" lon="-54.817781" lat="21.101842" />
+  <node id="-1821" lon="-54.804040" lat="20.984003" />
+  <node id="-1822" lon="-54.779455" lat="20.874894" />
+  <node id="-1823" lon="-54.756086" lat="20.775769" />
+  <node id="-1824" lon="-54.742433" lat="20.684498" />
+  <node id="-1825" lon="-54.741532" lat="20.596949" />
+  <node id="-1826" lon="-54.750676" lat="20.508801" />
+  <node id="-1827" lon="-54.762757" lat="20.417149" />
+  <node id="-1828" lon="-54.768710" lat="20.321414" />
+  <node id="-1829" lon="-54.760251" lat="20.223302" />
+  <node id="-1830" lon="-54.732039" lat="20.125931" />
+  <node id="-1831" lon="-54.682655" lat="20.032530" />
+  <node id="-1832" lon="-54.614204" lat="19.945232" />
+  <node id="-1833" lon="-54.530835" lat="19.864449" />
+  <node id="-1834" lon="-54.436803" lat="19.789082" />
+  <node id="-1835" lon="-54.334850" lat="19.717477" />
+  <node id="-1836" lon="-54.225482" lat="19.648776" />
+  <node id="-1837" lon="-54.107400" lat="19.584107" />
+  <node id="-1838" lon="-53.978863" lat="19.527121" />
+  <node id="-1839" lon="-53.839422" lat="19.483564" />
+  <node id="-1840" lon="-53.691298" lat="19.459946" />
+  <node id="-1841" lon="-53.539786" lat="19.461645" />
+  <node id="-1842" lon="-53.392422" lat="19.491069" />
+  <node id="-1843" lon="-53.257082" lat="19.546481" />
+  <node id="-1844" lon="-53.139621" lat="19.621930" />
+  <node id="-1845" lon="-53.041830" lat="19.708404" />
+  <node id="-1846" lon="-52.960492" lat="19.795908" />
+  <node id="-1847" lon="-52.887943" lat="19.875903" />
+  <node id="-1848" lon="-52.814099" lat="19.943384" />
+  <node id="-1849" lon="-52.729410" lat="19.997987" />
+  <node id="-1850" lon="-52.627878" lat="20.043807" />
+  <node id="-1851" lon="-52.509207" lat="20.087986" />
+  <node id="-1852" lon="-52.379413" lat="20.138525" />
+  <node id="-1853" lon="-52.249664" lat="20.201976" />
+  <node id="-1854" lon="-52.133670" lat="20.281686" />
+  <node id="-1855" lon="-52.044374" lat="20.377095" />
+  <node id="-1856" lon="-51.990910" lat="20.484197" />
+  <way id="-796">
+    <nd ref="-1793" />
+    <nd ref="-1794" />
+    <nd ref="-1795" />
+    <nd ref="-1796" />
+    <nd ref="-1797" />
+    <nd ref="-1798" />
+    <nd ref="-1799" />
+    <nd ref="-1800" />
+    <nd ref="-1801" />
+    <nd ref="-1802" />
+    <nd ref="-1803" />
+    <nd ref="-1804" />
+    <nd ref="-1805" />
+    <nd ref="-1806" />
+    <nd ref="-1807" />
+    <nd ref="-1808" />
+    <nd ref="-1809" />
+    <nd ref="-1810" />
+    <nd ref="-1811" />
+    <nd ref="-1812" />
+    <nd ref="-1813" />
+    <nd ref="-1814" />
+    <nd ref="-1815" />
+    <nd ref="-1816" />
+    <nd ref="-1817" />
+    <nd ref="-1818" />
+    <nd ref="-1819" />
+    <nd ref="-1820" />
+    <nd ref="-1821" />
+    <nd ref="-1822" />
+    <nd ref="-1823" />
+    <nd ref="-1824" />
+    <nd ref="-1825" />
+    <nd ref="-1826" />
+    <nd ref="-1827" />
+    <nd ref="-1828" />
+    <nd ref="-1829" />
+    <nd ref="-1830" />
+    <nd ref="-1831" />
+    <nd ref="-1832" />
+    <nd ref="-1833" />
+    <nd ref="-1834" />
+    <nd ref="-1835" />
+    <nd ref="-1836" />
+    <nd ref="-1837" />
+    <nd ref="-1838" />
+    <nd ref="-1839" />
+    <nd ref="-1840" />
+    <nd ref="-1841" />
+    <nd ref="-1842" />
+    <nd ref="-1843" />
+    <nd ref="-1844" />
+    <nd ref="-1845" />
+    <nd ref="-1846" />
+    <nd ref="-1847" />
+    <nd ref="-1848" />
+    <nd ref="-1849" />
+    <nd ref="-1850" />
+    <nd ref="-1851" />
+    <nd ref="-1852" />
+    <nd ref="-1853" />
+    <nd ref="-1854" />
+    <nd ref="-1855" />
+    <nd ref="-1856" />
+    <nd ref="-1793" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="south_america" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="77.70" />
+  </way>
+  <node id="-1857" lon="-5.278815" lat="-16.901465" />
+  <node id="-1858" lon="-5.323965" lat="-16.780647" />
+  <node id="-1859" lon="-5.411480" lat="-16.670474" />
+  <node id="-1860" lon="-5.528991" lat="-16.575843" />
+  <node id="-1861" lon="-5.660822" lat="-16.497654" />
+  <node id="-1862" lon="-5.791706" lat="-16.432671" />
+  <node id="-1863" lon="-5.910244" lat="-16.374643" />
+  <node id="-1864" lon="-6.011166" lat="-16.316315" />
+  <node id="-1865" lon="-6.095816" lat="-16.251734" />
+  <node id="-1866" lon="-6.170844" lat="-16.178103" />
+  <node id="-1867" lon="-6.245615" lat="-16.096655" />
+  <node id="-1868" lon="-6.329193" lat="-16.012273" />
+  <node id="-1869" lon="-6.427834" lat="-15.932039" />
+  <node id="-1870" lon="-6.543682" lat="-15.863204" />
+  <node id="-1871" lon="-6.674914" lat="-15.811248" />
+  <node id="-1872" lon="-6.817081" lat="-15.778639" />
+  <node id="-1873" lon="-6.965027" lat="-15.764654" />
+  <node id="-1874" lon="-7.114605" lat="-15.766252" />
+  <node id="-1875" lon="-7.263555" lat="-15.779622" />
+  <node id="-1876" lon="-7.411274" lat="-15.801840" />
+  <node id="-1877" lon="-7.557647" lat="-15.832014" />
+  <node id="-1878" lon="-7.701506" lat="-15.871524" />
+  <node id="-1879" lon="-7.839413" lat="-15.923284" />
+  <node id="-1880" lon="-7.965408" lat="-15.990292" />
+  <node id="-1881" lon="-8.071958" lat="-16.074039" />
+  <node id="-1882" lon="-8.151939" lat="-16.173349" />
+  <node id="-1883" lon="-8.201022" lat="-16.284134" />
+  <node id="-1884" lon="-8.219646" lat="-16.400189" />
+  <node id="-1885" lon="-8.213804" lat="-16.514815" />
+  <node id="-1886" lon="-8.194217" lat="-16.622746" />
+  <node id="-1887" lon="-8.173970" lat="-16.721712" />
+  <node id="-1888" lon="-8.165206" lat="-16.813105" />
+  <node id="-1889" lon="-8.175798" lat="-16.901465" />
+  <node id="-1890" lon="-8.206999" lat="-16.992901" />
+  <node id="-1891" lon="-8.252799" lat="-17.092939" />
+  <node id="-1892" lon="-8.301232" lat="-17.204450" />
+  <node id="-1893" lon="-8.337286" lat="-17.326348" />
+  <node id="-1894" lon="-8.346618" lat="-17.453472" />
+  <node id="-1895" lon="-8.318998" lat="-17.577720" />
+  <node id="-1896" lon="-8.250564" lat="-17.690082" />
+  <node id="-1897" lon="-8.144292" lat="-17.782960" />
+  <node id="-1898" lon="-8.008671" lat="-17.852043" />
+  <node id="-1899" lon="-7.855093" lat="-17.897188" />
+  <node id="-1900" lon="-7.694821" lat="-17.922057" />
+  <node id="-1901" lon="-7.536461" lat="-17.932683" />
+  <node id="-1902" lon="-7.384632" lat="-17.935441" />
+  <node id="-1903" lon="-7.240088" lat="-17.935121" />
+  <node id="-1904" lon="-7.101035" lat="-17.933693" />
+  <node id="-1905" lon="-6.965027" lat="-17.930136" />
+  <node id="-1906" lon="-6.830650" lat="-17.921307" />
+  <node id="-1907" lon="-6.698381" lat="-17.903495" />
+  <node id="-1908" lon="-6.570324" lat="-17.874077" />
+  <node id="-1909" lon="-6.449020" lat="-17.832658" />
+  <node id="-1910" lon="-6.335877" lat="-17.781309" />
+  <node id="-1911" lon="-6.229935" lat="-17.723816" />
+  <node id="-1912" lon="-6.127581" lat="-17.664232" />
+  <node id="-1913" lon="-6.023481" lat="-17.605266" />
+  <node id="-1914" lon="-5.912540" lat="-17.547117" />
+  <node id="-1915" lon="-5.792268" lat="-17.487212" />
+  <node id="-1916" lon="-5.664734" lat="-17.420990" />
+  <node id="-1917" lon="-5.537340" lat="-17.343509" />
+  <node id="-1918" lon="-5.421976" lat="-17.251352" />
+  <node id="-1919" lon="-5.332651" lat="-17.144176" />
+  <node id="-1920" lon="-5.282172" lat="-17.025360" />
+  <way id="-797">
+    <nd ref="-1857" />
+    <nd ref="-1858" />
+    <nd ref="-1859" />
+    <nd ref="-1860" />
+    <nd ref="-1861" />
+    <nd ref="-1862" />
+    <nd ref="-1863" />
+    <nd ref="-1864" />
+    <nd ref="-1865" />
+    <nd ref="-1866" />
+    <nd ref="-1867" />
+    <nd ref="-1868" />
+    <nd ref="-1869" />
+    <nd ref="-1870" />
+    <nd ref="-1871" />
+    <nd ref="-1872" />
+    <nd ref="-1873" />
+    <nd ref="-1874" />
+    <nd ref="-1875" />
+    <nd ref="-1876" />
+    <nd ref="-1877" />
+    <nd ref="-1878" />
+    <nd ref="-1879" />
+    <nd ref="-1880" />
+    <nd ref="-1881" />
+    <nd ref="-1882" />
+    <nd ref="-1883" />
+    <nd ref="-1884" />
+    <nd ref="-1885" />
+    <nd ref="-1886" />
+    <nd ref="-1887" />
+    <nd ref="-1888" />
+    <nd ref="-1889" />
+    <nd ref="-1890" />
+    <nd ref="-1891" />
+    <nd ref="-1892" />
+    <nd ref="-1893" />
+    <nd ref="-1894" />
+    <nd ref="-1895" />
+    <nd ref="-1896" />
+    <nd ref="-1897" />
+    <nd ref="-1898" />
+    <nd ref="-1899" />
+    <nd ref="-1900" />
+    <nd ref="-1901" />
+    <nd ref="-1902" />
+    <nd ref="-1903" />
+    <nd ref="-1904" />
+    <nd ref="-1905" />
+    <nd ref="-1906" />
+    <nd ref="-1907" />
+    <nd ref="-1908" />
+    <nd ref="-1909" />
+    <nd ref="-1910" />
+    <nd ref="-1911" />
+    <nd ref="-1912" />
+    <nd ref="-1913" />
+    <nd ref="-1914" />
+    <nd ref="-1915" />
+    <nd ref="-1916" />
+    <nd ref="-1917" />
+    <nd ref="-1918" />
+    <nd ref="-1919" />
+    <nd ref="-1920" />
+    <nd ref="-1857" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="africa" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="83.21" />
+  </way>
+  <node id="-1921" lon="19.624177" lat="-35.566903" />
+  <node id="-1922" lon="19.557721" lat="-35.461953" />
+  <node id="-1923" lon="19.466913" lat="-35.368188" />
+  <node id="-1924" lon="19.365401" lat="-35.286431" />
+  <node id="-1925" lon="19.265122" lat="-35.214374" />
+  <node id="-1926" lon="19.173758" lat="-35.147790" />
+  <node id="-1927" lon="19.093584" lat="-35.082252" />
+  <node id="-1928" lon="19.021913" lat="-35.014757" />
+  <node id="-1929" lon="18.952846" lat="-34.944742" />
+  <node id="-1930" lon="18.879666" lat="-34.874166" />
+  <node id="-1931" lon="18.797053" lat="-34.806696" />
+  <node id="-1932" lon="18.702456" lat="-34.746327" />
+  <node id="-1933" lon="18.596259" lat="-34.695957" />
+  <node id="-1934" lon="18.480887" lat="-34.656454" />
+  <node id="-1935" lon="18.359299" lat="-34.626544" />
+  <node id="-1936" lon="18.233568" lat="-34.603577" />
+  <node id="-1937" lon="18.104140" lat="-34.584873" />
+  <node id="-1938" lon="17.970090" lat="-34.569172" />
+  <node id="-1939" lon="17.830279" lat="-34.557616" />
+  <node id="-1940" lon="17.684949" lat="-34.553882" />
+  <node id="-1941" lon="17.537084" lat="-34.563335" />
+  <node id="-1942" lon="17.392900" lat="-34.591454" />
+  <node id="-1943" lon="17.261108" lat="-34.641998" />
+  <node id="-1944" lon="17.151039" lat="-34.715547" />
+  <node id="-1945" lon="17.070130" lat="-34.808901" />
+  <node id="-1946" lon="17.021546" lat="-34.915598" />
+  <node id="-1947" lon="17.002756" lat="-35.027421" />
+  <node id="-1948" lon="17.005622" lat="-35.136466" />
+  <node id="-1949" lon="17.018095" lat="-35.237128" />
+  <node id="-1950" lon="17.027149" lat="-35.327408" />
+  <node id="-1951" lon="17.022130" lat="-35.409127" />
+  <node id="-1952" lon="16.997579" lat="-35.487008" />
+  <node id="-1953" lon="16.954712" lat="-35.566903" />
+  <node id="-1954" lon="16.901110" lat="-35.653763" />
+  <node id="-1955" lon="16.848741" lat="-35.749960" />
+  <node id="-1956" lon="16.810883" lat="-35.854490" />
+  <node id="-1957" lon="16.798858" lat="-35.963248" />
+  <node id="-1958" lon="16.819500" lat="-36.070268" />
+  <node id="-1959" lon="16.874005" lat="-36.169449" />
+  <node id="-1960" lon="16.958389" lat="-36.256203" />
+  <node id="-1961" lon="17.065249" lat="-36.328481" />
+  <node id="-1962" lon="17.186175" lat="-36.386873" />
+  <node id="-1963" lon="17.313978" lat="-36.433802" />
+  <node id="-1964" lon="17.444079" lat="-36.472161" />
+  <node id="-1965" lon="17.574699" lat="-36.503899" />
+  <node id="-1966" lon="17.705982" lat="-36.529093" />
+  <node id="-1967" lon="17.838512" lat="-36.545846" />
+  <node id="-1968" lon="17.971914" lat="-36.551057" />
+  <node id="-1969" lon="18.104140" lat="-36.541776" />
+  <node id="-1970" lon="18.231744" lat="-36.516652" />
+  <node id="-1971" lon="18.351065" lat="-36.476918" />
+  <node id="-1972" lon="18.459853" lat="-36.426521" />
+  <node id="-1973" lon="18.558644" lat="-36.371277" />
+  <node id="-1974" lon="18.651277" lat="-36.317288" />
+  <node id="-1975" lon="18.744183" lat="-36.269103" />
+  <node id="-1976" lon="18.844530" lat="-36.228254" />
+  <node id="-1977" lon="18.957727" lat="-36.192641" />
+  <node id="-1978" lon="19.085070" lat="-36.157044" />
+  <node id="-1979" lon="19.222335" lat="-36.114618" />
+  <node id="-1980" lon="19.359879" lat="-36.058944" />
+  <node id="-1981" lon="19.484359" lat="-35.986002" />
+  <node id="-1982" lon="19.581668" lat="-35.895466" />
+  <node id="-1983" lon="19.640302" lat="-35.790900" />
+  <node id="-1984" lon="19.654190" lat="-35.678818" />
+  <way id="-798">
+    <nd ref="-1921" />
+    <nd ref="-1922" />
+    <nd ref="-1923" />
+    <nd ref="-1924" />
+    <nd ref="-1925" />
+    <nd ref="-1926" />
+    <nd ref="-1927" />
+    <nd ref="-1928" />
+    <nd ref="-1929" />
+    <nd ref="-1930" />
+    <nd ref="-1931" />
+    <nd ref="-1932" />
+    <nd ref="-1933" />
+    <nd ref="-1934" />
+    <nd ref="-1935" />
+    <nd ref="-1936" />
+    <nd ref="-1937" />
+    <nd ref="-1938" />
+    <nd ref="-1939" />
+    <nd ref="-1940" />
+    <nd ref="-1941" />
+    <nd ref="-1942" />
+    <nd ref="-1943" />
+    <nd ref="-1944" />
+    <nd ref="-1945" />
+    <nd ref="-1946" />
+    <nd ref="-1947" />
+    <nd ref="-1948" />
+    <nd ref="-1949" />
+    <nd ref="-1950" />
+    <nd ref="-1951" />
+    <nd ref="-1952" />
+    <nd ref="-1953" />
+    <nd ref="-1954" />
+    <nd ref="-1955" />
+    <nd ref="-1956" />
+    <nd ref="-1957" />
+    <nd ref="-1958" />
+    <nd ref="-1959" />
+    <nd ref="-1960" />
+    <nd ref="-1961" />
+    <nd ref="-1962" />
+    <nd ref="-1963" />
+    <nd ref="-1964" />
+    <nd ref="-1965" />
+    <nd ref="-1966" />
+    <nd ref="-1967" />
+    <nd ref="-1968" />
+    <nd ref="-1969" />
+    <nd ref="-1970" />
+    <nd ref="-1971" />
+    <nd ref="-1972" />
+    <nd ref="-1973" />
+    <nd ref="-1974" />
+    <nd ref="-1975" />
+    <nd ref="-1976" />
+    <nd ref="-1977" />
+    <nd ref="-1978" />
+    <nd ref="-1979" />
+    <nd ref="-1980" />
+    <nd ref="-1981" />
+    <nd ref="-1982" />
+    <nd ref="-1983" />
+    <nd ref="-1984" />
+    <nd ref="-1921" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="africa" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="73.73" />
+  </way>
+  <node id="-1985" lon="93.927203" lat="70.370397" />
+  <node id="-1986" lon="93.872885" lat="70.454007" />
+  <node id="-1987" lon="93.796729" lat="70.528478" />
+  <node id="-1988" lon="93.709054" lat="70.592554" />
+  <node id="-1989" lon="93.621204" lat="70.647860" />
+  <node id="-1990" lon="93.542762" lat="70.698614" />
+  <node id="-1991" lon="93.479177" lat="70.750468" />
+  <node id="-1992" lon="93.430498" lat="70.808792" />
+  <node id="-1993" lon="93.391595" lat="70.876907" />
+  <node id="-1994" lon="93.353796" lat="70.954816" />
+  <node id="-1995" lon="93.307433" lat="71.038837" />
+  <node id="-1996" lon="93.244539" lat="71.122288" />
+  <node id="-1997" lon="93.160915" lat="71.197032" />
+  <node id="-1998" lon="93.056994" lat="71.255438" />
+  <node id="-1999" lon="92.937344" lat="71.292182" />
+  <node id="-2000" lon="92.809053" lat="71.305381" />
+  <node id="-2001" lon="92.679607" lat="71.296743" />
+  <node id="-2002" lon="92.554956" lat="71.270755" />
+  <node id="-2003" lon="92.438366" lat="71.233189" />
+  <node id="-2004" lon="92.330360" lat="71.189445" />
+  <node id="-2005" lon="92.229627" lat="71.143228" />
+  <node id="-2006" lon="92.134469" lat="71.095943" />
+  <node id="-2007" lon="92.044178" lat="71.046931" />
+  <node id="-2008" lon="91.959787" lat="70.994371" />
+  <node id="-2009" lon="91.883897" lat="70.936468" />
+  <node id="-2010" lon="91.819648" lat="70.872470" />
+  <node id="-2011" lon="91.769238" lat="70.803136" />
+  <node id="-2012" lon="91.732580" lat="70.730507" />
+  <node id="-2013" lon="91.706683" lat="70.657091" />
+  <node id="-2014" lon="91.686099" lat="70.584798" />
+  <node id="-2015" lon="91.664392" lat="70.514057" />
+  <node id="-2016" lon="91.636234" lat="70.443503" />
+  <node id="-2017" lon="91.599456" lat="70.370397" />
+  <node id="-2018" lon="91.556347" lat="70.291694" />
+  <node id="-2019" lon="91.513709" lat="70.205415" />
+  <node id="-2020" lon="91.481539" lat="70.111853" />
+  <node id="-2021" lon="91.470646" lat="70.014150" />
+  <node id="-2022" lon="91.489873" lat="69.917998" />
+  <node id="-2023" lon="91.543727" lat="69.830464" />
+  <node id="-2024" lon="91.631125" lat="69.758259" />
+  <node id="-2025" lon="91.745630" lat="69.705964" />
+  <node id="-2026" lon="91.877089" lat="69.674738" />
+  <node id="-2027" lon="92.014206" lat="69.661952" />
+  <node id="-2028" lon="92.147247" lat="69.661857" />
+  <node id="-2029" lon="92.270124" lat="69.667120" />
+  <node id="-2030" lon="92.381285" lat="69.670778" />
+  <node id="-2031" lon="92.483223" lat="69.668036" />
+  <node id="-2032" lon="92.580893" lat="69.657390" />
+  <node id="-2033" lon="92.679607" lat="69.640779" />
+  <node id="-2034" lon="92.783115" lat="69.622764" />
+  <node id="-2035" lon="92.892486" lat="69.609043" />
+  <node id="-2036" lon="93.006069" lat="69.604786" />
+  <node id="-2037" lon="93.120417" lat="69.613316" />
+  <node id="-2038" lon="93.231762" lat="69.635513" />
+  <node id="-2039" lon="93.337405" lat="69.670047" />
+  <node id="-2040" lon="93.436494" lat="69.714293" />
+  <node id="-2041" lon="93.529862" lat="69.765524" />
+  <node id="-2042" lon="93.619021" lat="69.821937" />
+  <node id="-2043" lon="93.704689" lat="69.883131" />
+  <node id="-2044" lon="93.785469" lat="69.949891" />
+  <node id="-2045" lon="93.857241" lat="70.023381" />
+  <node id="-2046" lon="93.913614" lat="70.104097" />
+  <node id="-2047" lon="93.947411" lat="70.190995" />
+  <node id="-2048" lon="93.952772" lat="70.281191" />
+  <way id="-799">
+    <nd ref="-1985" />
+    <nd ref="-1986" />
+    <nd ref="-1987" />
+    <nd ref="-1988" />
+    <nd ref="-1989" />
+    <nd ref="-1990" />
+    <nd ref="-1991" />
+    <nd ref="-1992" />
+    <nd ref="-1993" />
+    <nd ref="-1994" />
+    <nd ref="-1995" />
+    <nd ref="-1996" />
+    <nd ref="-1997" />
+    <nd ref="-1998" />
+    <nd ref="-1999" />
+    <nd ref="-2000" />
+    <nd ref="-2001" />
+    <nd ref="-2002" />
+    <nd ref="-2003" />
+    <nd ref="-2004" />
+    <nd ref="-2005" />
+    <nd ref="-2006" />
+    <nd ref="-2007" />
+    <nd ref="-2008" />
+    <nd ref="-2009" />
+    <nd ref="-2010" />
+    <nd ref="-2011" />
+    <nd ref="-2012" />
+    <nd ref="-2013" />
+    <nd ref="-2014" />
+    <nd ref="-2015" />
+    <nd ref="-2016" />
+    <nd ref="-2017" />
+    <nd ref="-2018" />
+    <nd ref="-2019" />
+    <nd ref="-2020" />
+    <nd ref="-2021" />
+    <nd ref="-2022" />
+    <nd ref="-2023" />
+    <nd ref="-2024" />
+    <nd ref="-2025" />
+    <nd ref="-2026" />
+    <nd ref="-2027" />
+    <nd ref="-2028" />
+    <nd ref="-2029" />
+    <nd ref="-2030" />
+    <nd ref="-2031" />
+    <nd ref="-2032" />
+    <nd ref="-2033" />
+    <nd ref="-2034" />
+    <nd ref="-2035" />
+    <nd ref="-2036" />
+    <nd ref="-2037" />
+    <nd ref="-2038" />
+    <nd ref="-2039" />
+    <nd ref="-2040" />
+    <nd ref="-2041" />
+    <nd ref="-2042" />
+    <nd ref="-2043" />
+    <nd ref="-2044" />
+    <nd ref="-2045" />
+    <nd ref="-2046" />
+    <nd ref="-2047" />
+    <nd ref="-2048" />
+    <nd ref="-1985" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="eurasia" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="59.49" />
+  </way>
+  <node id="-2049" lon="116.884187" lat="24.327049" />
+  <node id="-2050" lon="116.797822" lat="24.420586" />
+  <node id="-2051" lon="116.701190" lat="24.501893" />
+  <node id="-2052" lon="116.608250" lat="24.573066" />
+  <node id="-2053" lon="116.529411" lat="24.639090" />
+  <node id="-2054" lon="116.469236" lat="24.706184" />
+  <node id="-2055" lon="116.425762" lat="24.779745" />
+  <node id="-2056" lon="116.391569" lat="24.862537" />
+  <node id="-2057" lon="116.356209" lat="24.953674" />
+  <node id="-2058" lon="116.309239" lat="25.048725" />
+  <node id="-2059" lon="116.242953" lat="25.140861" />
+  <node id="-2060" lon="116.154042" lat="25.222686" />
+  <node id="-2061" lon="116.043831" lat="25.288152" />
+  <node id="-2062" lon="115.917173" lat="25.333962" />
+  <node id="-2063" lon="115.780524" lat="25.360053" />
+  <node id="-2064" lon="115.639935" lat="25.369050" />
+  <node id="-2065" lon="115.499648" lat="25.364954" />
+  <node id="-2066" lon="115.361720" lat="25.351536" />
+  <node id="-2067" lon="115.226670" lat="25.331009" />
+  <node id="-2068" lon="115.094783" lat="25.303434" />
+  <node id="-2069" lon="114.967422" lat="25.267035" />
+  <node id="-2070" lon="114.847748" lat="25.219273" />
+  <node id="-2071" lon="114.740453" lat="25.158259" />
+  <node id="-2072" lon="114.650513" lat="25.083975" />
+  <node id="-2073" lon="114.581377" lat="24.998820" />
+  <node id="-2074" lon="114.533245" lat="24.907254" />
+  <node id="-2075" lon="114.502153" lat="24.814637" />
+  <node id="-2076" lon="114.480336" lat="24.725628" />
+  <node id="-2077" lon="114.457929" lat="24.642713" />
+  <node id="-2078" lon="114.425619" lat="24.565394" />
+  <node id="-2079" lon="114.377483" lat="24.490342" />
+  <node id="-2080" lon="114.313145" lat="24.412539" />
+  <node id="-2081" lon="114.238532" lat="24.327049" />
+  <node id="-2082" lon="114.164906" lat="24.230878" />
+  <node id="-2083" lon="114.106370" lat="24.124304" />
+  <node id="-2084" lon="114.076516" lat="24.011233" />
+  <node id="-2085" lon="114.085144" lat="23.898423" />
+  <node id="-2086" lon="114.135976" lat="23.793817" />
+  <node id="-2087" lon="114.225980" lat="23.704464" />
+  <node id="-2088" lon="114.346450" lat="23.634697" />
+  <node id="-2089" lon="114.485448" lat="23.585101" />
+  <node id="-2090" lon="114.630853" lat="23.552598" />
+  <node id="-2091" lon="114.773105" lat="23.531589" />
+  <node id="-2092" lon="114.906888" lat="23.515767" />
+  <node id="-2093" lon="115.031382" lat="23.500025" />
+  <node id="-2094" lon="115.149179" lat="23.481848" />
+  <node id="-2095" lon="115.264382" lat="23.461787" />
+  <node id="-2096" lon="115.380616" lat="23.442915" />
+  <node id="-2097" lon="115.499648" lat="23.429500" />
+  <node id="-2098" lon="115.621039" lat="23.425401" />
+  <node id="-2099" lon="115.742812" lat="23.432743" />
+  <node id="-2100" lon="115.862776" lat="23.451319" />
+  <node id="-2101" lon="115.979871" lat="23.478908" />
+  <node id="-2102" lon="116.094902" lat="23.512355" />
+  <node id="-2103" lon="116.210300" lat="23.548988" />
+  <node id="-2104" lon="116.328899" lat="23.587849" />
+  <node id="-2105" lon="116.452138" lat="23.630246" />
+  <node id="-2106" lon="116.578364" lat="23.679415" />
+  <node id="-2107" lon="116.701935" lat="23.739356" />
+  <node id="-2108" lon="116.813596" lat="23.813261" />
+  <node id="-2109" lon="116.902196" lat="23.902046" />
+  <node id="-2110" lon="116.957354" lat="24.003561" />
+  <node id="-2111" lon="116.972303" lat="24.112754" />
+  <node id="-2112" lon="116.946061" lat="24.222832" />
+  <way id="-800">
+    <nd ref="-2049" />
+    <nd ref="-2050" />
+    <nd ref="-2051" />
+    <nd ref="-2052" />
+    <nd ref="-2053" />
+    <nd ref="-2054" />
+    <nd ref="-2055" />
+    <nd ref="-2056" />
+    <nd ref="-2057" />
+    <nd ref="-2058" />
+    <nd ref="-2059" />
+    <nd ref="-2060" />
+    <nd ref="-2061" />
+    <nd ref="-2062" />
+    <nd ref="-2063" />
+    <nd ref="-2064" />
+    <nd ref="-2065" />
+    <nd ref="-2066" />
+    <nd ref="-2067" />
+    <nd ref="-2068" />
+    <nd ref="-2069" />
+    <nd ref="-2070" />
+    <nd ref="-2071" />
+    <nd ref="-2072" />
+    <nd ref="-2073" />
+    <nd ref="-2074" />
+    <nd ref="-2075" />
+    <nd ref="-2076" />
+    <nd ref="-2077" />
+    <nd ref="-2078" />
+    <nd ref="-2079" />
+    <nd ref="-2080" />
+    <nd ref="-2081" />
+    <nd ref="-2082" />
+    <nd ref="-2083" />
+    <nd ref="-2084" />
+    <nd ref="-2085" />
+    <nd ref="-2086" />
+    <nd ref="-2087" />
+    <nd ref="-2088" />
+    <nd ref="-2089" />
+    <nd ref="-2090" />
+    <nd ref="-2091" />
+    <nd ref="-2092" />
+    <nd ref="-2093" />
+    <nd ref="-2094" />
+    <nd ref="-2095" />
+    <nd ref="-2096" />
+    <nd ref="-2097" />
+    <nd ref="-2098" />
+    <nd ref="-2099" />
+    <nd ref="-2100" />
+    <nd ref="-2101" />
+    <nd ref="-2102" />
+    <nd ref="-2103" />
+    <nd ref="-2104" />
+    <nd ref="-2105" />
+    <nd ref="-2106" />
+    <nd ref="-2107" />
+    <nd ref="-2108" />
+    <nd ref="-2109" />
+    <nd ref="-2110" />
+    <nd ref="-2111" />
+    <nd ref="-2112" />
+    <nd ref="-2049" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="eurasia" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="72.74" />
+  </way>
+  <node id="-2113" lon="154.909325" lat="-33.087813" />
+  <node id="-2114" lon="154.873139" lat="-33.007845" />
+  <node id="-2115" lon="154.824256" lat="-32.933287" />
+  <node id="-2116" lon="154.769735" lat="-32.864022" />
+  <node id="-2117" lon="154.716960" lat="-32.797914" />
+  <node id="-2118" lon="154.671364" lat="-32.731205" />
+  <node id="-2119" lon="154.634602" lat="-32.659649" />
+  <node id="-2120" lon="154.603788" lat="-32.580070" />
+  <node id="-2121" lon="154.572114" lat="-32.491850" />
+  <node id="-2122" lon="154.530714" lat="-32.397821" />
+  <node id="-2123" lon="154.471235" lat="-32.304204" />
+  <node id="-2124" lon="154.388331" lat="-32.219517" />
+  <node id="-2125" lon="154.281314" lat="-32.152696" />
+  <node id="-2126" lon="154.154457" lat="-32.110948" />
+  <node id="-2127" lon="154.015862" lat="-32.097936" />
+  <node id="-2128" lon="153.875256" lat="-32.112855" />
+  <node id="-2129" lon="153.741407" lat="-32.150642" />
+  <node id="-2130" lon="153.619976" lat="-32.203297" />
+  <node id="-2131" lon="153.512412" lat="-32.261896" />
+  <node id="-2132" lon="153.416219" lat="-32.318740" />
+  <node id="-2133" lon="153.326395" lat="-32.369013" />
+  <node id="-2134" lon="153.237544" lat="-32.411531" />
+  <node id="-2135" lon="153.145905" lat="-32.448428" />
+  <node id="-2136" lon="153.050657" lat="-32.483976" />
+  <node id="-2137" lon="152.954085" lat="-32.522975" />
+  <node id="-2138" lon="152.860635" lat="-32.569242" />
+  <node id="-2139" lon="152.775243" lat="-32.624670" />
+  <node id="-2140" lon="152.701596" lat="-32.689079" />
+  <node id="-2141" lon="152.640960" lat="-32.760800" />
+  <node id="-2142" lon="152.592013" lat="-32.837675" />
+  <node id="-2143" lon="152.551744" lat="-32.918044" />
+  <node id="-2144" lon="152.517096" lat="-33.001304" />
+  <node id="-2145" lon="152.486721" lat="-33.087813" />
+  <node id="-2146" lon="152.462201" lat="-33.178201" />
+  <node id="-2147" lon="152.448202" lat="-33.272357" />
+  <node id="-2148" lon="152.451449" lat="-33.368541" />
+  <node id="-2149" lon="152.478766" lat="-33.463024" />
+  <node id="-2150" lon="152.534818" lat="-33.550500" />
+  <node id="-2151" lon="152.620281" lat="-33.625239" />
+  <node id="-2152" lon="152.731090" lat="-33.682656" />
+  <node id="-2153" lon="152.859074" lat="-33.720813" />
+  <node id="-2154" lon="152.993831" lat="-33.741326" />
+  <node id="-2155" lon="153.125309" lat="-33.749312" />
+  <node id="-2156" lon="153.246324" lat="-33.752311" />
+  <node id="-2157" lon="153.354224" lat="-33.758414" />
+  <node id="-2158" lon="153.451212" lat="-33.774126" />
+  <node id="-2159" lon="153.543236" lat="-33.802557" />
+  <node id="-2160" lon="153.637799" lat="-33.842502" />
+  <node id="-2161" lon="153.741407" lat="-33.888659" />
+  <node id="-2162" lon="153.857432" lat="-33.932944" />
+  <node id="-2163" lon="153.985039" lat="-33.966517" />
+  <node id="-2164" lon="154.119464" lat="-33.981918" />
+  <node id="-2165" lon="154.253486" lat="-33.974731" />
+  <node id="-2166" lon="154.379551" lat="-33.944325" />
+  <node id="-2167" lon="154.491831" lat="-33.893535" />
+  <node id="-2168" lon="154.587540" lat="-33.827481" />
+  <node id="-2169" lon="154.667125" lat="-33.751938" />
+  <node id="-2170" lon="154.733332" lat="-33.671827" />
+  <node id="-2171" lon="154.789564" lat="-33.590260" />
+  <node id="-2172" lon="154.838141" lat="-33.508375" />
+  <node id="-2173" lon="154.879154" lat="-33.425910" />
+  <node id="-2174" lon="154.910300" lat="-33.342194" />
+  <node id="-2175" lon="154.927798" lat="-33.257115" />
+  <node id="-2176" lon="154.928034" lat="-33.171659" />
+  <way id="-801">
+    <nd ref="-2113" />
+    <nd ref="-2114" />
+    <nd ref="-2115" />
+    <nd ref="-2116" />
+    <nd ref="-2117" />
+    <nd ref="-2118" />
+    <nd ref="-2119" />
+    <nd ref="-2120" />
+    <nd ref="-2121" />
+    <nd ref="-2122" />
+    <nd ref="-2123" />
+    <nd ref="-2124" />
+    <nd ref="-2125" />
+    <nd ref="-2126" />
+    <nd ref="-2127" />
+    <nd ref="-2128" />
+    <nd ref="-2129" />
+    <nd ref="-2130" />
+    <nd ref="-2131" />
+    <nd ref="-2132" />
+    <nd ref="-2133" />
+    <nd ref="-2134" />
+    <nd ref="-2135" />
+    <nd ref="-2136" />
+    <nd ref="-2137" />
+    <nd ref="-2138" />
+    <nd ref="-2139" />
+    <nd ref="-2140" />
+    <nd ref="-2141" />
+    <nd ref="-2142" />
+    <nd ref="-2143" />
+    <nd ref="-2144" />
+    <nd ref="-2145" />
+    <nd ref="-2146" />
+    <nd ref="-2147" />
+    <nd ref="-2148" />
+    <nd ref="-2149" />
+    <nd ref="-2150" />
+    <nd ref="-2151" />
+    <nd ref="-2152" />
+    <nd ref="-2153" />
+    <nd ref="-2154" />
+    <nd ref="-2155" />
+    <nd ref="-2156" />
+    <nd ref="-2157" />
+    <nd ref="-2158" />
+    <nd ref="-2159" />
+    <nd ref="-2160" />
+    <nd ref="-2161" />
+    <nd ref="-2162" />
+    <nd ref="-2163" />
+    <nd ref="-2164" />
+    <nd ref="-2165" />
+    <nd ref="-2166" />
+    <nd ref="-2167" />
+    <nd ref="-2168" />
+    <nd ref="-2169" />
+    <nd ref="-2170" />
+    <nd ref="-2171" />
+    <nd ref="-2172" />
+    <nd ref="-2173" />
+    <nd ref="-2174" />
+    <nd ref="-2175" />
+    <nd ref="-2176" />
+    <nd ref="-2113" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="63.44" />
+  </way>
+  <node id="-2177" lon="121.919833" lat="-34.175542" />
+  <node id="-2178" lon="121.852293" lat="-34.085103" />
+  <node id="-2179" lon="121.785478" lat="-34.002732" />
+  <node id="-2180" lon="121.729854" lat="-33.924496" />
+  <node id="-2181" lon="121.691292" lat="-33.844571" />
+  <node id="-2182" lon="121.669376" lat="-33.757123" />
+  <node id="-2183" lon="121.657425" lat="-33.658400" />
+  <node id="-2184" lon="121.644246" lat="-33.548380" />
+  <node id="-2185" lon="121.617150" lat="-33.431405" />
+  <node id="-2186" lon="121.565327" lat="-33.315564" />
+  <node id="-2187" lon="121.482627" lat="-33.210932" />
+  <node id="-2188" lon="121.368953" lat="-33.127175" />
+  <node id="-2189" lon="121.229934" lat="-33.071209" />
+  <node id="-2190" lon="121.075074" lat="-33.045592" />
+  <node id="-2191" lon="120.915023" lat="-33.048113" />
+  <node id="-2192" lon="120.758849" lat="-33.072669" />
+  <node id="-2193" lon="120.612146" lat="-33.111118" />
+  <node id="-2194" lon="120.476465" lat="-33.155534" />
+  <node id="-2195" lon="120.350115" lat="-33.200161" />
+  <node id="-2196" lon="120.229897" lat="-33.242520" />
+  <node id="-2197" lon="120.113064" lat="-33.283404" />
+  <node id="-2198" lon="119.998771" lat="-33.325864" />
+  <node id="-2199" lon="119.888481" lat="-33.373625" />
+  <node id="-2200" lon="119.785256" lat="-33.429507" />
+  <node id="-2201" lon="119.692240" lat="-33.494415" />
+  <node id="-2202" lon="119.610995" lat="-33.567187" />
+  <node id="-2203" lon="119.540398" lat="-33.645305" />
+  <node id="-2204" lon="119.476615" lat="-33.726134" />
+  <node id="-2205" lon="119.414293" lat="-33.808164" />
+  <node id="-2206" lon="119.348626" lat="-33.891746" />
+  <node id="-2207" lon="119.277618" lat="-33.978991" />
+  <node id="-2208" lon="119.203734" lat="-34.072832" />
+  <node id="-2209" lon="119.134261" lat="-34.175542" />
+  <node id="-2210" lon="119.080135" lat="-34.287265" />
+  <node id="-2211" lon="119.053431" lat="-34.405111" />
+  <node id="-2212" lon="119.064228" lat="-34.523215" />
+  <node id="-2213" lon="119.117759" lat="-34.633865" />
+  <node id="-2214" lon="119.212721" lat="-34.729390" />
+  <node id="-2215" lon="119.341306" lat="-34.804277" />
+  <node id="-2216" lon="119.490970" lat="-34.856831" />
+  <node id="-2217" lon="119.647453" lat="-34.889830" />
+  <node id="-2218" lon="119.798179" lat="-34.909917" />
+  <node id="-2219" lon="119.935047" lat="-34.925858" />
+  <node id="-2220" lon="120.055843" lat="-34.946159" />
+  <node id="-2221" lon="120.163942" lat="-34.976733" />
+  <node id="-2222" lon="120.266465" lat="-35.019305" />
+  <node id="-2223" lon="120.371584" lat="-35.071007" />
+  <node id="-2224" lon="120.485815" lat="-35.125261" />
+  <node id="-2225" lon="120.612146" lat="-35.173642" />
+  <node id="-2226" lon="120.749499" lat="-35.208126" />
+  <node id="-2227" lon="120.893554" lat="-35.223054" />
+  <node id="-2228" lon="121.038506" lat="-35.216233" />
+  <node id="-2229" lon="121.179057" lat="-35.188928" />
+  <node id="-2230" lon="121.311880" lat="-35.144849" />
+  <node id="-2231" lon="121.436062" lat="-35.088551" />
+  <node id="-2232" lon="121.552404" lat="-35.023860" />
+  <node id="-2233" lon="121.661937" lat="-34.952840" />
+  <node id="-2234" lon="121.764272" lat="-34.875638" />
+  <node id="-2235" lon="121.856516" lat="-34.791182" />
+  <node id="-2236" lon="121.933270" lat="-34.698401" />
+  <node id="-2237" lon="121.987826" lat="-34.597458" />
+  <node id="-2238" lon="122.014252" lat="-34.490465" />
+  <node id="-2239" lon="122.009666" lat="-34.381370" />
+  <node id="-2240" lon="121.975892" lat="-34.274994" />
+  <way id="-802">
+    <nd ref="-2177" />
+    <nd ref="-2178" />
+    <nd ref="-2179" />
+    <nd ref="-2180" />
+    <nd ref="-2181" />
+    <nd ref="-2182" />
+    <nd ref="-2183" />
+    <nd ref="-2184" />
+    <nd ref="-2185" />
+    <nd ref="-2186" />
+    <nd ref="-2187" />
+    <nd ref="-2188" />
+    <nd ref="-2189" />
+    <nd ref="-2190" />
+    <nd ref="-2191" />
+    <nd ref="-2192" />
+    <nd ref="-2193" />
+    <nd ref="-2194" />
+    <nd ref="-2195" />
+    <nd ref="-2196" />
+    <nd ref="-2197" />
+    <nd ref="-2198" />
+    <nd ref="-2199" />
+    <nd ref="-2200" />
+    <nd ref="-2201" />
+    <nd ref="-2202" />
+    <nd ref="-2203" />
+    <nd ref="-2204" />
+    <nd ref="-2205" />
+    <nd ref="-2206" />
+    <nd ref="-2207" />
+    <nd ref="-2208" />
+    <nd ref="-2209" />
+    <nd ref="-2210" />
+    <nd ref="-2211" />
+    <nd ref="-2212" />
+    <nd ref="-2213" />
+    <nd ref="-2214" />
+    <nd ref="-2215" />
+    <nd ref="-2216" />
+    <nd ref="-2217" />
+    <nd ref="-2218" />
+    <nd ref="-2219" />
+    <nd ref="-2220" />
+    <nd ref="-2221" />
+    <nd ref="-2222" />
+    <nd ref="-2223" />
+    <nd ref="-2224" />
+    <nd ref="-2225" />
+    <nd ref="-2226" />
+    <nd ref="-2227" />
+    <nd ref="-2228" />
+    <nd ref="-2229" />
+    <nd ref="-2230" />
+    <nd ref="-2231" />
+    <nd ref="-2232" />
+    <nd ref="-2233" />
+    <nd ref="-2234" />
+    <nd ref="-2235" />
+    <nd ref="-2236" />
+    <nd ref="-2237" />
+    <nd ref="-2238" />
+    <nd ref="-2239" />
+    <nd ref="-2240" />
+    <nd ref="-2177" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="natural" v="water" />
+    <tag k="openmap:terrain:type" v="lake" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:water_distance" v="0.00" />
+    <tag k="openmap:env:humidity" v="78.57" />
+  </way>
+  <way id="-803">
     <nd ref="-135" />
     <nd ref="-133" />
     <tag k="openmap:generated" v="terrain" />
@@ -43986,7 +45366,7 @@
     <tag k="openmap:continent" v="north_america" />
     <tag k="openmap:env:flow" v="11.0" />
   </way>
-  <way id="-794">
+  <way id="-804">
     <nd ref="-1317" />
     <nd ref="-1345" />
     <tag k="openmap:generated" v="terrain" />
@@ -43996,7 +45376,7 @@
     <tag k="openmap:continent" v="north_america" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-795">
+  <way id="-805">
     <nd ref="-1345" />
     <nd ref="-1346" />
     <tag k="openmap:generated" v="terrain" />
@@ -44006,7 +45386,7 @@
     <tag k="openmap:continent" v="north_america" />
     <tag k="openmap:env:flow" v="10.0" />
   </way>
-  <way id="-796">
+  <way id="-806">
     <nd ref="-357" />
     <nd ref="-355" />
     <tag k="openmap:generated" v="terrain" />
@@ -44016,7 +45396,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="15.0" />
   </way>
-  <way id="-797">
+  <way id="-807">
     <nd ref="-359" />
     <nd ref="-357" />
     <tag k="openmap:generated" v="terrain" />
@@ -44026,7 +45406,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="14.0" />
   </way>
-  <way id="-798">
+  <way id="-808">
     <nd ref="-361" />
     <nd ref="-359" />
     <tag k="openmap:generated" v="terrain" />
@@ -44036,7 +45416,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="13.0" />
   </way>
-  <way id="-799">
+  <way id="-809">
     <nd ref="-363" />
     <nd ref="-361" />
     <tag k="openmap:generated" v="terrain" />
@@ -44046,7 +45426,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-800">
+  <way id="-810">
     <nd ref="-365" />
     <nd ref="-363" />
     <tag k="openmap:generated" v="terrain" />
@@ -44056,7 +45436,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="8.0" />
   </way>
-  <way id="-801">
+  <way id="-811">
     <nd ref="-393" />
     <nd ref="-395" />
     <tag k="openmap:generated" v="terrain" />
@@ -44066,7 +45446,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="8.0" />
   </way>
-  <way id="-802">
+  <way id="-812">
     <nd ref="-395" />
     <nd ref="-397" />
     <tag k="openmap:generated" v="terrain" />
@@ -44076,7 +45456,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-803">
+  <way id="-813">
     <nd ref="-397" />
     <nd ref="-399" />
     <tag k="openmap:generated" v="terrain" />
@@ -44086,7 +45466,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="10.0" />
   </way>
-  <way id="-804">
+  <way id="-814">
     <nd ref="-413" />
     <nd ref="-411" />
     <tag k="openmap:generated" v="terrain" />
@@ -44096,7 +45476,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="16.0" />
   </way>
-  <way id="-805">
+  <way id="-815">
     <nd ref="-415" />
     <nd ref="-413" />
     <tag k="openmap:generated" v="terrain" />
@@ -44106,7 +45486,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="15.0" />
   </way>
-  <way id="-806">
+  <way id="-816">
     <nd ref="-417" />
     <nd ref="-415" />
     <tag k="openmap:generated" v="terrain" />
@@ -44116,7 +45496,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="12.0" />
   </way>
-  <way id="-807">
+  <way id="-817">
     <nd ref="-419" />
     <nd ref="-417" />
     <tag k="openmap:generated" v="terrain" />
@@ -44126,7 +45506,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="11.0" />
   </way>
-  <way id="-808">
+  <way id="-818">
     <nd ref="-421" />
     <nd ref="-419" />
     <tag k="openmap:generated" v="terrain" />
@@ -44136,7 +45516,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-809">
+  <way id="-819">
     <nd ref="-423" />
     <nd ref="-421" />
     <tag k="openmap:generated" v="terrain" />
@@ -44146,7 +45526,7 @@
     <tag k="openmap:continent" v="south_america" />
     <tag k="openmap:env:flow" v="8.0" />
   </way>
-  <way id="-810">
+  <way id="-820">
     <nd ref="-633" />
     <nd ref="-635" />
     <tag k="openmap:generated" v="terrain" />
@@ -44156,7 +45536,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="8.0" />
   </way>
-  <way id="-811">
+  <way id="-821">
     <nd ref="-635" />
     <nd ref="-637" />
     <tag k="openmap:generated" v="terrain" />
@@ -44166,7 +45546,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-812">
+  <way id="-822">
     <nd ref="-637" />
     <nd ref="-639" />
     <tag k="openmap:generated" v="terrain" />
@@ -44176,7 +45556,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="10.0" />
   </way>
-  <way id="-813">
+  <way id="-823">
     <nd ref="-665" />
     <nd ref="-667" />
     <tag k="openmap:generated" v="terrain" />
@@ -44186,7 +45566,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="8.0" />
   </way>
-  <way id="-814">
+  <way id="-824">
     <nd ref="-667" />
     <nd ref="-669" />
     <tag k="openmap:generated" v="terrain" />
@@ -44196,7 +45576,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-815">
+  <way id="-825">
     <nd ref="-669" />
     <nd ref="-671" />
     <tag k="openmap:generated" v="terrain" />
@@ -44206,7 +45586,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="10.0" />
   </way>
-  <way id="-816">
+  <way id="-826">
     <nd ref="-671" />
     <nd ref="-673" />
     <tag k="openmap:generated" v="terrain" />
@@ -44216,7 +45596,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="13.0" />
   </way>
-  <way id="-817">
+  <way id="-827">
     <nd ref="-675" />
     <nd ref="-673" />
     <tag k="openmap:generated" v="terrain" />
@@ -44226,7 +45606,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-818">
+  <way id="-828">
     <nd ref="-677" />
     <nd ref="-675" />
     <tag k="openmap:generated" v="terrain" />
@@ -44236,7 +45616,7 @@
     <tag k="openmap:continent" v="africa" />
     <tag k="openmap:env:flow" v="8.0" />
   </way>
-  <way id="-819">
+  <way id="-829">
     <nd ref="-1485" />
     <nd ref="-827" />
     <tag k="openmap:generated" v="terrain" />
@@ -44246,7 +45626,7 @@
     <tag k="openmap:continent" v="eurasia" />
     <tag k="openmap:env:flow" v="13.0" />
   </way>
-  <way id="-820">
+  <way id="-830">
     <nd ref="-1538" />
     <nd ref="-1485" />
     <tag k="openmap:generated" v="terrain" />
@@ -44256,7 +45636,7 @@
     <tag k="openmap:continent" v="eurasia" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-821">
+  <way id="-831">
     <nd ref="-1111" />
     <nd ref="-1591" />
     <tag k="openmap:generated" v="terrain" />
@@ -44266,7 +45646,7 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="8.0" />
   </way>
-  <way id="-822">
+  <way id="-832">
     <nd ref="-1163" />
     <nd ref="-1165" />
     <tag k="openmap:generated" v="terrain" />
@@ -44276,7 +45656,7 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-823">
+  <way id="-833">
     <nd ref="-1199" />
     <nd ref="-1201" />
     <tag k="openmap:generated" v="terrain" />
@@ -44286,7 +45666,7 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="9.0" />
   </way>
-  <way id="-824">
+  <way id="-834">
     <nd ref="-1201" />
     <nd ref="-1203" />
     <tag k="openmap:generated" v="terrain" />
@@ -44296,7 +45676,7 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="10.0" />
   </way>
-  <way id="-825">
+  <way id="-835">
     <nd ref="-1203" />
     <nd ref="-1205" />
     <tag k="openmap:generated" v="terrain" />
@@ -44306,7 +45686,7 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="11.0" />
   </way>
-  <way id="-826">
+  <way id="-836">
     <nd ref="-1205" />
     <nd ref="-1207" />
     <tag k="openmap:generated" v="terrain" />
@@ -44316,7 +45696,7 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="12.0" />
   </way>
-  <way id="-827">
+  <way id="-837">
     <nd ref="-1207" />
     <nd ref="-1209" />
     <tag k="openmap:generated" v="terrain" />
@@ -44326,7 +45706,7 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="13.0" />
   </way>
-  <way id="-828">
+  <way id="-838">
     <nd ref="-1211" />
     <nd ref="-1209" />
     <tag k="openmap:generated" v="terrain" />
