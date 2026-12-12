@@ -84,7 +84,7 @@ class World:
         "erosion":erosion,"peaks":peaks,"valleys":valleys,"water_distance":cd,"flow":flow,"sunlight":sunlight,
         "aspect":aspect,"latitude":y,"wind_speed":windspeed,"wind_direction":winddir,"soil_fertility":fertility,"bedrock":bedrock}
     def biome(self,e):
-        if e["elevation"]>2600 or e["peaks"]>.78: return "bare_rock"
+        if e["elevation"]>2150 or e["peaks"]>.64: return "bare_rock"
         if e["temperature"]< -5: return "tundra"
         if e["humidity"]<18 or e["temperature"]>27: return "desert"
         if e["humidity"]<34: return "scrub"
@@ -133,7 +133,7 @@ class World:
         # Irregular Delaunay triangles are terrain regions; values are continuous fields sampled at centroids.
         for ci,tri,center in self.triangles:
             name,pts,_=self.samples[ci]; e=self.environment(center,coastdist(center,self.coasts[ci])); biome=self.biome(e)
-            tags={**common,"natural":biome,"openmap:terrain:type":"biome","openmap:continent":name}
+            tags={**common,"natural":biome,"openmap:terrain:type":("mountain" if biome=="bare_rock" else "biome"),"openmap:continent":name}
             tags.update({"openmap:env:"+k:f"{v:.3f}" for k,v in e.items()})
             way([pts[i] for i in tri],tags)
         # Irregular sample nodes preserve the full environment vector for later simulation/rendering.
@@ -141,6 +141,29 @@ class World:
             for p,e in zip(pts,vals):
                 node(p,{"openmap:generated":"terrain_sample","openmap:continent":name,
                          **{"openmap:env:"+k:f"{v:.3f}" for k,v in e.items()}})
+        # Lakes are placed at low, humid interior samples; their outlines are
+        # continuous polar curves, not raster masks or post-smoothed polygons.
+        for ci,(name,pts,vals) in enumerate(self.samples):
+            candidates=sorted(range(len(pts)),key=lambda i:vals[i]["elevation"])
+            chosen=[]
+            for idx in candidates:
+                p=pts[idx]; e=vals[idx]
+                if e["humidity"]<32 or e["valleys"]<.22: continue
+                if any(math.dist(p,pts[j])<5.0 for j in chosen): continue
+                chosen.append(idx)
+                if len(chosen)>=2: break
+            for lake_no,idx in enumerate(chosen):
+                x,y=pts[idx]; e=vals[idx]
+                rx=clamp(.45+e["humidity"]*.012,.55,1.45)
+                ry=rx*clamp(.55+e["valleys"]*.35,.55,.95)
+                ring=[]
+                for k in range(64):
+                    ang=2*math.pi*k/64
+                    ripple=1+.12*math.sin(3*ang+ci)+.055*math.cos(5*ang+lake_no)
+                    ring.append((x+rx*math.cos(ang)*ripple,y+ry*math.sin(ang)*ripple))
+                way(ring,{**common,"natural":"water","openmap:terrain:type":"lake",
+                     "openmap:continent":name,"openmap:env:water_distance":f'{e["water_distance"]:.2f}',
+                     "openmap:env:humidity":f'{e["humidity"]:.2f}'})
         # Flow accumulation on the TIN adjacency graph.
         for ci,(name,pts,vals) in enumerate(self.samples):
             adj=[set() for _ in pts]
