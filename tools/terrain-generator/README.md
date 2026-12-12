@@ -58,3 +58,5 @@ standard library is required.
 
 Tests cover deterministic TIN construction, environmental variable ranges,
 coordinate bounds, and OSM node/way integrity.
+
+Generation trigger: environmental TIN model v6.
