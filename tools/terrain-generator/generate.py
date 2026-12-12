@@ -54,6 +54,10 @@ def delaunay(points):
             if n==1: tris.append((a,b,pi))
     return [t for t in tris if all(i<base for i in t)]
 
+def orient(a,b,c):
+    return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+
+
 def ring_area(ring):
     return 0.5*sum(ring[i][0]*ring[(i+1)%len(ring)][1]-ring[(i+1)%len(ring)][0]*ring[i][1] for i in range(len(ring)))
 
