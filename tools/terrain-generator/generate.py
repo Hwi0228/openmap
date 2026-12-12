@@ -246,9 +246,9 @@ class World:
                 if i in down: accum[down[i]]+=accum[i]
             # Select channel-bearing TIN edges, then join them into connected
             # multi-node reaches. Split only at headwaters and confluences.
-            threshold=max(6.0,len(pts)/45.0)
+            threshold=max(3.0,len(pts)/100.0)
             channels={i:j for i,j in down.items()
-                      if accum[i]>=threshold and vals[i]["flow"]>.07}
+                      if accum[i]>=threshold and vals[i]["flow"]>.005}
             upstream=defaultdict(list)
             for i,j in channels.items():
                 if j in channels: upstream[j].append(i)
