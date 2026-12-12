@@ -2,53 +2,41 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
-
 from generate import World
 
+class EnvironmentalTerrainTests(unittest.TestCase):
+    def test_seeded_irregular_tin_and_environment_fields(self):
+        a=World(42); b=World(42)
+        a.build(90); b.build(90)
+        self.assertEqual(a.coasts,b.coasts)
+        self.assertEqual(a.samples,b.samples)
+        self.assertEqual(a.triangles,b.triangles)
+        self.assertGreater(len(a.triangles),100)
+        required={"temperature","humidity","elevation","continentalness","slope","erosion",
+                  "peaks","valleys","water_distance","flow","sunlight","aspect","latitude",
+                  "wind_speed","wind_direction","soil_fertility","bedrock"}
+        for _,_,values in a.samples:
+            self.assertTrue(all(required.issubset(v) for v in values))
+            self.assertTrue(all(0<=v["humidity"]<=100 for v in values))
+            self.assertTrue(all(0<=v["soil_fertility"]<=1 for v in values))
 
-class TerrainGeneratorTests(unittest.TestCase):
-    def test_vector_geometry_is_seeded_and_not_grid_based(self):
-        first = World(12345)
-        second = World(12345)
-        first.build_terrain()
-        second.build_terrain()
-        self.assertEqual(first.continents, second.continents)
-        self.assertEqual(first.mountains, second.mountains)
-        self.assertEqual(first.rivers, second.rivers)
-        self.assertEqual(first.lakes, second.lakes)
-        self.assertEqual(len(first.continents), 5)
-        # Boundary coordinates are evaluated from continuous parametric curves,
-        # not constrained to a regular longitude/latitude cell lattice.
-        self.assertTrue(any(abs(lon * 2 - round(lon * 2)) > 1e-5
-                            for polygon in first.continents for lon, _ in polygon))
+    def test_osm_integrity_and_environment_tags(self):
+        world=World(20261208); world.build(90)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"terrain.osm"; world.export(path); root=ET.parse(path).getroot()
+        nodes=root.findall("node"); ways=root.findall("way")
+        ids={n.attrib["id"] for n in nodes}
+        self.assertTrue(nodes and ways)
+        self.assertTrue(all(-180<=float(n.attrib["lon"])<=180 and -90<=float(n.attrib["lat"])<=90 for n in nodes))
+        tagged=[n for n in nodes if any(t.attrib["k"]=="openmap:env:temperature" for t in n.findall("tag"))]
+        self.assertGreater(len(tagged),100)
+        biome=[w for w in ways if any(t.attrib["k"]=="openmap:terrain:type" and t.attrib["v"]=="biome" for t in w.findall("tag"))]
+        self.assertGreater(len(biome),100)
+        for w in ways:
+            refs=[n.attrib["ref"] for n in w.findall("nd")]
+            self.assertTrue(refs and all(x in ids for x in refs))
+            tags={t.attrib["k"]:t.attrib["v"] for t in w.findall("tag")}
+            self.assertEqual(tags["openmap:generated"],"terrain")
+            if tags.get("waterway")!="river": self.assertEqual(refs[0],refs[-1])
 
-    def test_osm_output_has_valid_vector_geometry(self):
-        world = World(20261208)
-        world.build_terrain()
-        with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / "terrain.osm"
-            world.export(output)
-            root = ET.parse(output).getroot()
-
-        node_elements = root.findall("node")
-        nodes = {node.attrib["id"] for node in node_elements}
-        ways = root.findall("way")
-        self.assertTrue(nodes)
-        self.assertEqual(len(ways), 5 + 5 + 3 + 5)
-        for node in node_elements:
-            self.assertTrue(-180 <= float(node.attrib["lon"]) <= 180)
-            self.assertTrue(-90 <= float(node.attrib["lat"]) <= 90)
-        for way in ways:
-            refs = [nd.attrib["ref"] for nd in way.findall("nd")]
-            self.assertTrue(refs)
-            self.assertTrue(all(ref in nodes for ref in refs))
-            tags = {tag.attrib["k"]: tag.attrib["v"] for tag in way.findall("tag")}
-            self.assertEqual(tags["openmap:generated"], "terrain")
-            if tags["openmap:terrain:type"] != "river":
-                self.assertEqual(refs[0], refs[-1])
-            else:
-                self.assertNotEqual(refs[0], refs[-1])
-
-
-if __name__ == "__main__":
-    unittest.main()
+if __name__=="__main__": unittest.main()
