@@ -3,13 +3,13 @@
 from __future__ import annotations
 import argparse, math, random, xml.etree.ElementTree as ET
 from pathlib import Path
+from collections import defaultdict
 
 CONTINENTS=[
-("north_america",-103,48,48,29,-.18,1.18,.3),
-("south_america",-62,-16,20,39,-.20,1.12,1.7),
-("africa",20,1,29,38,-.04,1.12,2.3),
-("eurasia",67,49,91,31,-.035,1.16,.9),
-("australia",134,-25,20,13,-.12,1.12,2.8)]
+("americas",-103,17,65,62,-.10,1.12,.8),
+("afro_eurasia",70,20,83,58,-.04,1.12,2.1),
+("australia",135,-27,23,16,-.12,1.12,2.8),
+]
 def clamp(v,a,b): return max(a,min(b,v))
 def wave(x,y,s=0):
     return (.46*math.sin(x*.071+s*1.31)*math.cos(y*.083-s*.73)
@@ -18,7 +18,7 @@ def wave(x,y,s=0):
            +.10*math.sin(x*.73+y*.61-s*.9))
 def coast_point(c,t,phase):
     name,cx,cy,rx,ry,rot,exp,ph=c
-    r=1+.105*math.sin(3*t+ph+phase)+.062*math.sin(5*t-1.4*ph)+.035*math.cos(7*t+.7*ph)+.018*math.sin(11*t-2*ph+phase)
+    r=1+.105*math.sin(3*t+ph+phase)+.062*math.sin(5*t-1.4*ph)+.035*math.cos(7*t+.7*ph)+.025*math.sin(13*t+2*ph)+.014*math.cos(19*t-1.3*ph+phase)+.009*math.sin(27*t+.6*ph)
     x=math.copysign(abs(math.cos(t))**exp,math.cos(t))*rx*r
     y=math.copysign(abs(math.sin(t))**exp,math.sin(t))*ry*r
     cr,sr=math.cos(rot),math.sin(rot)
@@ -53,15 +53,70 @@ def delaunay(points):
         for (a,b),n in edges.items():
             if n==1: tris.append((a,b,pi))
     return [t for t in tris if all(i<base for i in t)]
+
+def ring_area(ring):
+    return 0.5*sum(ring[i][0]*ring[(i+1)%len(ring)][1]-ring[(i+1)%len(ring)][0]*ring[i][1] for i in range(len(ring)))
+
+def dissolve_faces(records,min_area=0.55):
+    grouped=defaultdict(list)
+    for coords,kind,env in records:
+        if orient(*coords)<0: coords=(coords[0],coords[2],coords[1])
+        grouped[kind].append((coords,env))
+    output=[]
+    for kind,items in grouped.items():
+        edges=defaultdict(list)
+        for fi,(tri,_) in enumerate(items):
+            for a,b in ((tri[0],tri[1]),(tri[1],tri[2]),(tri[2],tri[0])):
+                edges[tuple(sorted((a,b)))].append((fi,a,b))
+        boundary=[entry[0][1:] for entry in edges.values() if len(entry)==1]
+        outgoing=defaultdict(set)
+        for a,b in boundary: outgoing[a].add(b)
+        remaining=set(boundary)
+        while remaining:
+            first=min(remaining); start,current=first; previous=start
+            ring=[start,current]; remaining.remove(first); guard=0
+            while current!=start and guard<=len(boundary)+2:
+                guard+=1
+                candidates=[q for q in outgoing[current] if (current,q) in remaining]
+                if not candidates: break
+                vx,vy=current[0]-previous[0],current[1]-previous[1]
+                def turn(q):
+                    wx,wy=q[0]-current[0],q[1]-current[1]
+                    return math.atan2(vx*wy-vy*wx,vx*wx+vy*wy)
+                nxt=max(candidates,key=turn)
+                remaining.remove((current,nxt)); previous,current=current,nxt
+                if current!=start: ring.append(current)
+            if current==start and len(set(ring))>=4 and abs(ring_area(ring))>=min_area:
+                envs=[e for _,e in items]
+                mean={k:sum(e[k] for e in envs)/len(envs) for k in envs[0]}
+                output.append((kind,ring,mean))
+    return output
+
 class World:
     def __init__(self,seed):
         self.seed=seed; self.rng=random.Random(seed); self.phase=self.rng.uniform(-.4,.4)
         self.coasts=[make_coast(c,self.phase) for c in CONTINENTS]; self.samples=[]; self.triangles=[]
     def elev(self,x,y,continental):
-        base=-4200+continental*5900; tect=0
-        for cx,cy,sx,sy,amp in [(-115,42,15,23,2700),(-72,-18,8,28,3100),(78,39,28,9,2600),(34,1,10,20,1700),(137,-25,12,8,900)]:
-            tect+=amp*math.exp(-1.35*(((x-cx)/sx)**2+((y-cy)/sy)**2))
-        return base+tect+wave(x,y,self.seed%997)*620+190*math.sin(math.radians(x*2.1+y*1.3))
+        base=180+continental*1150
+        tect=0.0
+        chains=[
+            ([(-151,62),(-139,56),(-129,51),(-120,45),(-114,38),(-108,31),(-101,24)],4.8,3000),
+            ([(-80,10),(-77,-4),(-75,-19),(-73,-34),(-70,-49)],3.4,3900),
+            ([(-8,44),(7,47),(22,43),(37,39),(52,35),(67,32),(83,31),(98,36),(115,43),(133,48)],5.5,4100),
+            ([(31,14),(35,3),(34,-9),(30,-20),(27,-30)],3.5,2100),
+            ([(146,-13),(150,-22),(149,-31),(145,-39)],2.8,1700),
+        ]
+        for chain,width,amp in chains:
+            d=min(segdist((x,y),chain[i],chain[i+1]) for i in range(len(chain)-1))
+            ridge=0.30+0.70*(1-abs(wave(x*2.3,y*2.3,5)))**1.8
+            tect+=amp*math.exp(-((d/width)**1.55))*ridge
+        broad=430*wave(x*.55,y*.55,2)
+        medium=570*wave(x*2.1,y*2.1,7)
+        fine=360*wave(x*5.4,y*5.4,13)
+        ridges=610*(1-abs(wave(x*3.8,y*3.8,19)))**2
+        incised=-310*(1-abs(wave(x*7.2,y*7.2,23)))
+        fault=420*abs(wave(x*.9+y*.2,y*.9-x*.2,29))
+        return base+tect+broad+medium+fine+ridges+incised+fault
     def environment(self,p,cd):
         x,y=p; cont=clamp(cd/24,0,1); z=self.elev(x,y,cont); eps=.08
         gx=(self.elev(x+eps,y,cont)-self.elev(x-eps,y,cont))/(2*eps)
@@ -90,7 +145,7 @@ class World:
         if e["humidity"]<34: return "scrub"
         if e["humidity"]>66 and e["temperature"]>4: return "wood"
         return "grassland"
-    def build(self,count=190):
+    def build(self,count=420):
         self.samples=[]; self.triangles=[]
         for ci,(c,coast) in enumerate(zip(CONTINENTS,self.coasts)):
             xs=[p[0] for p in coast]; ys=[p[1] for p in coast]; pts=list(coast[::2]); tries=0
@@ -130,12 +185,20 @@ class World:
         common={"openmap:generated":"terrain","source":"OpenMap synthetic environmental model"}
         for c,poly in zip(CONTINENTS,self.coasts):
             way(poly,{**common,"natural":"land","openmap:terrain:type":"continent","openmap:continent":c[0]})
-        # Irregular Delaunay triangles are terrain regions; values are continuous fields sampled at centroids.
-        for ci,tri,center in self.triangles:
-            name,pts,_=self.samples[ci]; e=self.environment(center,coastdist(center,self.coasts[ci])); biome=self.biome(e)
-            tags={**common,"natural":biome,"openmap:terrain:type":("mountain" if biome=="bare_rock" else "biome"),"openmap:continent":name}
-            tags.update({"openmap:env:"+k:f"{v:.3f}" for k,v in e.items()})
-            way([pts[i] for i in tri],tags)
+        # TIN is an internal analysis mesh only. Dissolve adjacent faces of
+        # the same environmental class and export only exterior polygon rings.
+        for ci,(name,pts,vals) in enumerate(self.samples):
+            records=[]
+            for tci,tri,center in self.triangles:
+                if tci!=ci: continue
+                env=self.environment(center,coastdist(center,self.coasts[ci]))
+                records.append((tuple(pts[i] for i in tri),self.biome(env),env))
+            for biome,ring,env in dissolve_faces(records):
+                tags={**common,"natural":biome,
+                      "openmap:terrain:type":"mountain" if biome=="bare_rock" else "biome",
+                      "openmap:continent":name}
+                tags.update({"openmap:env:"+k:f"{v:.2f}" for k,v in env.items()})
+                way(ring,tags)
         # Irregular sample nodes preserve the full environment vector for later simulation/rendering.
         for name,pts,vals in self.samples:
             for p,e in zip(pts,vals):
@@ -183,10 +246,10 @@ class World:
                          "openmap:continent":name,"openmap:env:flow":f"{accum[i]:.1f}"},False)
         ET.indent(root,space="  "); ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
 def main():
-    p=argparse.ArgumentParser(description="Continuous vector + irregular TIN environment generator")
+    p=argparse.ArgumentParser(description="Continuous vector continents with dissolved rugged TIN terrain")
     p.add_argument("--seed",type=int,default=20261208)
     p.add_argument("--resolution",type=int,default=720,help="legacy option; ignored, no raster grid")
-    p.add_argument("--points-per-continent",type=int,default=190)
+    p.add_argument("--points-per-continent",type=int,default=420)
     p.add_argument("--output",type=Path,default=Path("openmap-terrain.osm")); a=p.parse_args()
     if not 80<=a.points_per_continent<=500: p.error("points-per-continent must be 80..500")
     w=World(a.seed); w.build(a.points_per_continent); w.export(a.output)

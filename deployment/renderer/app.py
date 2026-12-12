@@ -83,6 +83,7 @@ def way_sql(geometry_kind):
         tags ->> 'highway' AS highway,
         tags ->> 'landuse' AS landuse,
         tags ->> 'natural' AS natural,
+        NULLIF(tags ->> 'openmap:env:elevation', '')::double precision AS elevation,
         tags ->> 'waterway' AS waterway,
         tags ->> 'building' AS building,
         tags ->> 'leisure' AS leisure
@@ -110,14 +111,17 @@ def make_map():
     map_xml = [
         '<Map srs="EPSG:3857" background-color="#dceaf0">',
         style_xml("terrain", [
-            ("[natural] = 'land'", '<PolygonSymbolizer fill="#e8e3d5"/>'),
-            ("[natural] = 'grassland'", '<PolygonSymbolizer fill="#dfe8c9"/>'),
-            ("[natural] = 'scrub'", '<PolygonSymbolizer fill="#cbd6ae"/>'),
-            ("[natural] = 'wood'", '<PolygonSymbolizer fill="#a9c39b"/>'),
-            ("[natural] = 'bare_rock'", '<PolygonSymbolizer fill="#b9ad9a"/>'),
-            ("[natural] = 'sand'", '<PolygonSymbolizer fill="#ead9ae"/>'),
-            ("[natural] = 'wetland'", '<PolygonSymbolizer fill="#b9d0bd"/>'),
-            ("[natural] = 'water'", '<PolygonSymbolizer fill="#a9d1e3"/>'),
+            ("[natural] = 'land'", '<PolygonSymbolizer fill="#e9e3d4"/>'),
+            ("[natural] = 'grassland'", '<PolygonSymbolizer fill="#cbd7a7"/>'),
+            ("[natural] = 'scrub'", '<PolygonSymbolizer fill="#b9bd88"/>'),
+            ("[natural] = 'desert'", '<PolygonSymbolizer fill="#e3c58c"/>'),
+            ("[natural] = 'tundra'", '<PolygonSymbolizer fill="#d7ddd5"/>'),
+            ("[natural] = 'wood'", '<PolygonSymbolizer fill="#8fac79"/>'),
+            ("[natural] = 'wetland'", '<PolygonSymbolizer fill="#9fbeaa"/>'),
+            ("[natural] = 'bare_rock' and [elevation] >= 4200", '<PolygonSymbolizer fill="#77736f"/>'),
+            ("[natural] = 'bare_rock' and [elevation] >= 2700", '<PolygonSymbolizer fill="#938b7f"/>'),
+            ("[natural] = 'bare_rock'", '<PolygonSymbolizer fill="#b1a596"/>'),
+            ("[natural] = 'water'", '<PolygonSymbolizer fill="#9dc9df"/>'),
         ]),
         style_xml("landuse", [
             ("[landuse] = 'residential'", '<PolygonSymbolizer fill="#e9e5d8"/>'),

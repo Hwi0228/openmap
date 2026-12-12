@@ -50,3 +50,11 @@ The initial stylesheet is deliberately lightweight: land use, water, buildings, 
 - The Neon database is the source of truth. The renderer has read-only application behavior.
 - The Rails database schema has no geometry columns for current objects; the renderer constructs geometry at query time from the Rails latitude/longitude and way-node tables. For large maps, add maintained PostGIS geometry/indexes via a reviewed Rails-compatible migration or a dedicated derived-data pipeline.
 - This first deployment is a direct Mapnik raster endpoint, not the full `mod_tile/renderd` cache topology. It keeps the initial service small and can later be moved behind renderd without changing the tile URL contract.
+
+
+## Environmental terrain style
+
+The terrain layer renders dissolved biome and mountain polygons rather than TIN
+faces. Environmental elevation values drive multiple bare-rock tones; desert,
+tundra, woodland, wetland, scrub, grassland, and water each have distinct fills.
+The analysis mesh itself is never rendered as a polygon boundary layer.

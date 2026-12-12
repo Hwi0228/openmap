@@ -1,62 +1,27 @@
-# OpenMap environmental terrain generator
+# OpenMap terrain generator v8
 
-A deterministic synthetic world generator built from continuous coastline
-functions and an irregular triangulated irregular network (TIN). It does not
-use raster grids, regular cells, heightmap masks, marching squares, or
-post-generation curve smoothing. It does not import OpenStreetMap source data.
+A deterministic fictional terrain generator using continuous-coordinate environmental fields.
+No OpenStreetMap source geometry, regular raster grid, or post-generation curve smoothing is used.
 
-## Environmental model
+## Landmasses and relief
 
-The generator evaluates continuous fields at irregularly distributed TIN
-vertices and triangle centroids. The fields are coupled rather than painted as
-independent decorations:
+- Three dominant vector landmasses: connected Americas, Afro-Eurasia, and Australia.
+- Coast irregularity is introduced in the initial vector construction; no Chaikin or other smoothing pass is applied.
+- TIN is an internal analysis structure only. Adjacent same-biome faces are dissolved by shared-edge cancellation; only exterior multi-vertex polygons are exported.
+- Stronger mountain belts, ridged fractal relief, high-frequency terrain variation, incised valleys, escarpments, and broad basins create more rugged topography.
+- Rivers are generated from downhill flow accumulation; lakes are limited to larger inland lowlands.
 
-- **Temperature** — latitude, elevation and broad climate variation.
-- **Humidity / moisture** — latitude, coastal influence, prevailing wind and
-  approximate orographic rain-shadow variation.
-- **Altitude / elevation** — continental crust, broad tectonic uplift and
-  continuous multi-scale relief fields.
-- **Continentalness** — distance from the generated coastline.
-- **Slope and aspect** — derived from local elevation gradients.
-- **Erosion** — slope, moisture and elevation dependent.
-- **Peaks and valleys** — relief and broad basin variation.
-- **Distance to water** — distance to the coastline.
-- **Flow / drainage** — downhill flow accumulation over the irregular TIN graph.
-- **Sunlight** — latitude and slope aspect approximation.
-- **Latitude** — geographic position.
-- **Wind speed / direction** — prevailing zonal flow with continuous variation.
-- **Soil fertility / bedrock** — derived from moisture, valley position,
-  erosion, elevation and a continuous bedrock field.
+## Environmental fields
 
-The fields determine biome classes, high-relief polygons and drainage edges.
-Values are preserved as `openmap:env:*` tags on terrain ways and sample nodes.
-
-## Geometry
-
-Continental coastlines are continuous parametric functions. Terrain samples
-are seeded and irregularly distributed, then connected with Delaunay
-triangulation. The resulting TIN is not a regular grid. Rivers follow downhill
-edges with accumulated flow. OSM nodes are created only when serializing the
-vector geometry.
-
-This is a stylized fictional environment model, not a physically calibrated
-climate, geology, erosion or hydrology simulator.
+Temperature, humidity, elevation, continentalness, slope, erosion, peaks, valleys, distance to water, flow, sunlight, aspect, latitude, wind speed/direction, soil fertility, and bedrock are coupled in the environmental model and retained as `openmap:env:*` tags.
 
 ## Run
 
-    python3 tools/terrain-generator/generate.py \
-      --seed 20261208 \
-      --points-per-continent 190 \
-      --output data/generated/openmap-terrain.osm
+```sh
+python3 tools/terrain-generator/generate.py --seed 20261212 --points-per-continent 420 --output data/generated/openmap-terrain.osm
+python3 -m unittest discover -s tools/terrain-generator -p 'test_*.py' -v
+```
 
-The legacy `--resolution` option is accepted but ignored. Only the Python
-standard library is required.
+The generator uses only Python's standard library. It is a stylized procedural model, not a physically calibrated climate, geology, erosion, or hydrology simulator.
 
-## Validation
-
-    python3 -m unittest discover -s tools/terrain-generator -p 'test_*.py'
-
-Tests cover deterministic TIN construction, environmental variable ranges,
-coordinate bounds, and OSM node/way integrity.
-
-Generation trigger: environmental TIN model v6.
+Generation trigger: dissolved continental terrain v8.
