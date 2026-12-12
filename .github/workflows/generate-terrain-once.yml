@@ -7,11 +7,11 @@ on:
 permissions:
   contents: write
 
-# Only the uniquely named 'trigger terrain generation v3' commit runs the generator.
+# Only the uniquely named 'trigger terrain generation v4' commit runs the generator.
 # The generated dataset commit and all later normal commits are ignored.
 jobs:
   generate:
-    if: contains(github.event.head_commit.message, 'trigger terrain generation v3')
+    if: contains(github.event.head_commit.message, 'trigger terrain generation v4')
     runs-on: ubuntu-latest
     steps:
       - name: Check out OpenMap
