@@ -31,7 +31,7 @@ jobs:
           mkdir -p ../../data/generated
           node generate-physical.mjs \
             --seed 20261212 \
-            --spacing 25 \
+            --spacing 10 \
             --iterations 48 \
             --output ../../data/generated/openmap-terrain-tin-candidate.osm
       - name: Commit candidate only

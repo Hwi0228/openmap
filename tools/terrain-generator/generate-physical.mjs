@@ -25,7 +25,7 @@ const WIDTH = 2400;
 const HEIGHT = 1200;
 const LAT_MAX = 82;
 const LAT_MIN = -82;
-const M_PER_UNIT = 18_000;
+const M_PER_UNIT = 16_700;
 const CONTINENTS = [
   { id: "americas", x: 0.225, y: 0.37, rx: 0.135, ry: 0.255, rotation: -0.12 },
   { id: "afro_eurasia", x: 0.635, y: 0.37, rx: 0.205, ry: 0.245, rotation: 0.08 },
@@ -408,7 +408,7 @@ function exportOsm(world,outPath){
   // Export a sparse, non-crossing subset of the drainage graph as rivers.
   const {receiver,flow}=world.hydro;
   const sources=[];
-  for(let i=0;i<flow.length;i++)if(world.land[i]&&flow[i]>3.5e7)sources.push(i);
+  for(let i=0;i<flow.length;i++)if(world.land[i]&&flow[i]>8.0e6)sources.push(i);
   sources.sort((a,b)=>flow[b]-flow[a]);
   const occupied=new Set();let riverCount=0;
   for(const source of sources){
