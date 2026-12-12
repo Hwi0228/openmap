@@ -104,16 +104,22 @@ class World:
             self.samples.append((c[0],pts,vals))
     def export(self,path):
         root=ET.Element("osm",version="0.6",generator="OpenMap Environmental Irregular TIN")
-        nid=-1; wid=-1; refs={}
+        nid=-1; wid=-1; refs={}; node_elements={}
         def node(p,tags=None):
             nonlocal nid
             key=(round(p[0],6),round(p[1],6))
-            if key in refs: return refs[key]
+            if key in refs:
+                el=node_elements[key]
+                if tags:
+                    existing={tag.attrib["k"] for tag in el.findall("tag")}
+                    for k,v in tags.items():
+                        if k not in existing: ET.SubElement(el,"tag",k=k,v=str(v))
+                return refs[key]
             if not -180<=p[0]<=180 or not -90<=p[1]<=90: raise ValueError(f"Bad coordinate {p}")
             el=ET.SubElement(root,"node",id=str(nid),lon=f"{p[0]:.6f}",lat=f"{p[1]:.6f}")
             if tags:
                 for k,v in tags.items(): ET.SubElement(el,"tag",k=k,v=str(v))
-            refs[key]=nid; nid-=1; return refs[key]
+            refs[key]=nid; node_elements[key]=el; nid-=1; return refs[key]
         def way(points,tags,closed=True):
             nonlocal wid
             rr=[node(p) for p in points]
