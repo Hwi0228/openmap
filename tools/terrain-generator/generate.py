@@ -257,31 +257,31 @@ class World:
             paths=[]
             for start in starts:
                 current=start
-                path=[start]
+                river_path=[start]
                 while current in channels:
                     nxt=channels[current]
                     edge=(current,nxt)
                     if edge in visited: break
                     visited.add(edge)
-                    path.append(nxt)
+                    river_path.append(nxt)
                     current=nxt
                     if current not in channels or len(upstream[current])!=1: break
-                if len(path)>=3: paths.append(path)
+                if len(river_path)>=3: paths.append(river_path)
             # Drainage is acyclic because every edge descends in elevation, but
             # retain a deterministic fallback for any unvisited channel edge.
             for start in sorted(channels):
                 if (start,channels[start]) in visited: continue
                 current=start
-                path=[start]
+                river_path=[start]
                 while current in channels and (current,channels[current]) not in visited:
                     nxt=channels[current]
                     visited.add((current,nxt))
-                    path.append(nxt)
+                    river_path.append(nxt)
                     current=nxt
-                if len(path)>=3: paths.append(path)
-            for path in paths:
-                flow_value=max(accum[i] for i in path[:-1])
-                way([pts[i] for i in path],
+                if len(river_path)>=3: paths.append(river_path)
+            for river_path in paths:
+                flow_value=max(accum[i] for i in river_path[:-1])
+                way([pts[i] for i in river_path],
                     {**common,"waterway":"river","openmap:terrain:type":"river",
                      "openmap:continent":name,"openmap:env:flow":f"{flow_value:.1f}"},False)
         ET.indent(root,space="  "); ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
