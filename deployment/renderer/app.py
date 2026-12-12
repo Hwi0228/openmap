@@ -27,7 +27,7 @@ STYLE = {
         {
             "id": "background",
             "type": "background",
-            "paint": {"background-color": "#dceaf0"}
+            "paint": {"background-color": "#edf0e8"}
         },
         {
             "id": "landuse",
@@ -57,7 +57,8 @@ STYLE = {
             "paint": {
                 "fill-color": [
                     "match", ["get", "natural"],
-                    "water", "#9dc9df",
+                    "water", "#8ec5e5",
+                    "coastline", "#e5e2d4",
                     "wood", "#8fac79",
                     "forest", "#8fac79",
                     "grassland", "#cbd7a7",
@@ -67,7 +68,9 @@ STYLE = {
                     "wetland", "#9fbeaa",
                     "bare_rock", "#b1a596",
                     "#e9e3d4"
-                ]
+                ],
+                "fill-outline-color": "#a9b9a7",
+                "fill-opacity": 1
             }
         },
         {
@@ -96,11 +99,12 @@ STYLE = {
             "source-layer": "lines",
             "filter": ["has", "waterway"],
             "paint": {
-                "line-color": "#9dc9df",
+                "line-color": "#347fae",
                 "line-width": [
                     "interpolate", ["linear"], ["zoom"],
-                    5, 0.6,
-                    14, 2.2
+                    0, 1.8,
+                    5, 2.4,
+                    14, 3.8
                 ]
             }
         },
