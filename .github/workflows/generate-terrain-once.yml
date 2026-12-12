@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 
-# Only the uniquely named v3 trigger commit runs the generator.
+# Only the uniquely named 'trigger terrain generation v3' commit runs the generator.
 # The generated dataset commit and all later normal commits are ignored.
 jobs:
   generate:
