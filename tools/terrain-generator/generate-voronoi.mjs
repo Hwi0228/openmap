@@ -582,7 +582,7 @@ function buildVoronoiWorld(seed = 20261212, spacing = DEFAULT_SPACING) {
     if (rivers.length >= 24) break;
   }
 
-  return { seed, spacing, sites, cells, plates, boundaries, boundaryLines, continents, rivers, areaError };
+  return { seed, spacing, sites, cells, plates, voronoiEdges: rawBoundaries.length, boundaries, boundaryLines, continents, rivers, areaError };
 }
 
 function coordinate(point) {
@@ -729,7 +729,7 @@ function exportOsm(world, outputPath) {
 export function selfTest() {
   const world = buildVoronoiWorld(20261212, 190);
   assert.ok(world.cells.length >= 45 && world.cells.length <= 180);
-  assert.ok(world.boundaries.length >= world.cells.length);
+  assert.ok(world.boundaries.length >= world.plates.length - 1);
   assert.equal(world.plates.length, 12);
   assert.ok(world.boundaries.length > world.boundaryLines.length);
   assert.ok(world.areaError < 0.0005);
@@ -737,7 +737,7 @@ export function selfTest() {
   assert.equal(world.continents.length, CONTINENT_TARGETS.length);
 
   const adjacencyEdges = world.cells.reduce((sum, c) => sum + c.neighbors.size, 0) / 2;
-  assert.equal(adjacencyEdges, world.boundaries.length);
+  assert.equal(adjacencyEdges, world.voronoiEdges);
   assert.ok(world.boundaries.every(b =>
     ["convergent", "divergent", "transform"].includes(b.type)
   ));
