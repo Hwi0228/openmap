@@ -460,7 +460,7 @@ export function selfTest(){
 function args(argv){
   const a={seed:20261212,spacing:25,iterations:48,output:"openmap-terrain.osm",test:false};
   for(let i=0;i<argv.length;i++){const k=argv[i];if(k==="--seed")a.seed=Number(argv[++i]);else if(k==="--spacing")a.spacing=Number(argv[++i]);else if(k==="--iterations")a.iterations=Number(argv[++i]);else if(k==="--output")a.output=argv[++i];else if(k==="--self-test")a.test=true;else throw Error("Unknown option "+k);}
-  if(!Number.isInteger(a.seed)||!Number.isFinite(a.spacing)||a.spacing<15||a.spacing>80||!Number.isInteger(a.iterations)||a.iterations<1||a.iterations>100)throw Error("Invalid seed, spacing or iteration count");
+  if(!Number.isInteger(a.seed)||!Number.isFinite(a.spacing)||a.spacing<6||a.spacing>80||!Number.isInteger(a.iterations)||a.iterations<1||a.iterations>100)throw Error("Invalid seed, spacing or iteration count");
   return a;
 }
 function main(){
