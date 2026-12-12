@@ -44,3 +44,8 @@ The physical components here are based on established model families:
 - Priority-Flood depression filling: Barnes, Lehman & Mulla (2014), *Priority-Flood: An optimal depression-filling and watershed-labeling algorithm for digital elevation models*, DOI: 10.1016/j.cageo.2013.04.024.
 
 This is a procedural fictional world. It aims for coherent geomorphology, not a scientifically validated reconstruction of Earth.
+
+
+## Explicit Voronoi plate partition
+
+The earlier nearest-random-seed approximation has been replaced by 18 named, fixed plate nuclei. OpenMap constructs the exact bounded Voronoi diagram by clipping each seed-pair bisector against all other plate half-planes. Each shared edge is exported exactly once as a line feature. Relative normal velocity assigns a convergent, divergent or transform label. The plate layout and velocities are a fictional-world design, not measured Earth plate data.

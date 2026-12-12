@@ -31,6 +31,27 @@ const CONTINENTS = [
   { id: "afro_eurasia", x: 0.635, y: 0.37, rx: 0.205, ry: 0.245, rotation: 0.08 },
   { id: "australia", x: 0.845, y: 0.765, rx: 0.072, ry: 0.092, rotation: 0.12 },
 ];
+const PLATE_LAYOUT = [
+  { id: "pacific_west", x: 0.025, y: 0.50, vx: 0.62, vy: 0.02 },
+  { id: "north_american", x: 0.185, y: 0.205, vx: -0.10, vy: 0.025 },
+  { id: "south_american", x: 0.235, y: 0.665, vx: -0.04, vy: -0.08 },
+  { id: "cocos", x: 0.145, y: 0.425, vx: -0.32, vy: -0.06 },
+  { id: "caribbean", x: 0.335, y: 0.405, vx: 0.035, vy: 0.025 },
+  { id: "nazca", x: 0.365, y: 0.555, vx: -0.62, vy: 0.015 },
+  { id: "juan_de_fuca", x: 0.115, y: 0.275, vx: -0.30, vy: 0.015 },
+  { id: "eurasian", x: 0.555, y: 0.205, vx: 0.055, vy: -0.015 },
+  { id: "african", x: 0.525, y: 0.535, vx: 0.025, vy: -0.065 },
+  { id: "arabian", x: 0.625, y: 0.465, vx: 0.19, vy: -0.055 },
+  { id: "indian", x: 0.685, y: 0.645, vx: 0.28, vy: -0.28 },
+  { id: "australian", x: 0.835, y: 0.755, vx: 0.20, vy: 0.035 },
+  { id: "philippine", x: 0.805, y: 0.405, vx: 0.23, vy: -0.025 },
+  { id: "pacific_east", x: 0.975, y: 0.49, vx: 0.60, vy: 0.035 },
+  { id: "antarctic", x: 0.505, y: 0.945, vx: 0.015, vy: 0.025 },
+  { id: "scotia", x: 0.365, y: 0.845, vx: -0.075, vy: 0.025 },
+  { id: "somali", x: 0.695, y: 0.435, vx: 0.16, vy: -0.045 },
+  { id: "okhotsk", x: 0.765, y: 0.19, vx: 0.10, vy: -0.025 },
+];
+
 const BIOME = {
   ice: "glacier", tundra: "tundra", boreal_forest: "wood",
   temperate_forest: "wood", temperate_grassland: "grassland",
@@ -95,37 +116,89 @@ function continentalField(p, noise) {
   return { land, id: land ? id : -1, margin: best - (1.0 + warp) };
 }
 
-function createPlates(points, seed) {
-  const random = rng(seed + 211);
-  const plates = [];
-  const count = 13;
-  for (let i=0;i<count;i++) {
-    const angle = random()*Math.PI*2;
-    const speed = 0.25 + random()*0.75;
-    plates.push({
-      x: 80 + random()*(WIDTH-160), y: 80 + random()*(HEIGHT-160),
-      vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed,
-      strength: 0.75 + random()*0.5,
-    });
+function clipParamRange(range, a, b) {
+  const epsilon = 1e-10;
+  if (Math.abs(a) < epsilon) return b >= -epsilon;
+  const t = b / a;
+  if (a > 0) range.max = Math.min(range.max, t);
+  else range.min = Math.max(range.min, t);
+  return range.min <= range.max + epsilon;
+}
+
+// Exact finite Voronoi edges: each seed-pair bisector is clipped against
+// every other seed's nearer-site half-plane and the map rectangle.
+function buildVoronoiBoundaries(plates) {
+  const segments = [];
+  for (let i = 0; i < plates.length; i++) {
+    for (let j = i + 1; j < plates.length; j++) {
+      const a = plates[i], b = plates[j];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const length = Math.hypot(dx, dy);
+      if (length < 1e-8) continue;
+      const p0 = [(a.x + b.x) * 0.5, (a.y + b.y) * 0.5];
+      const dir = [-dy / length, dx / length];
+      const range = { min: -Infinity, max: Infinity };
+
+      // Clip to the rectangular world extent.
+      if (!clipParamRange(range, -dir[0], p0[0])) continue;
+      if (!clipParamRange(range,  dir[0], WIDTH - p0[0])) continue;
+      if (!clipParamRange(range, -dir[1], p0[1])) continue;
+      if (!clipParamRange(range,  dir[1], HEIGHT - p0[1])) continue;
+
+      // A point on the edge must be no farther from i than from any k.
+      let valid = true;
+      for (let k = 0; k < plates.length; k++) {
+        if (k === i || k === j) continue;
+        const c = plates[k];
+        const vx = c.x - a.x, vy = c.y - a.y;
+        const aa = 2 * (dir[0] * vx + dir[1] * vy);
+        const bb = c.x*c.x + c.y*c.y - a.x*a.x - a.y*a.y
+          - 2 * (p0[0] * vx + p0[1] * vy);
+        if (!clipParamRange(range, aa, bb)) { valid = false; break; }
+      }
+      if (!valid || !Number.isFinite(range.min) || !Number.isFinite(range.max)) continue;
+      const p1 = [p0[0] + dir[0] * range.min, p0[1] + dir[1] * range.min];
+      const p2 = [p0[0] + dir[0] * range.max, p0[1] + dir[1] * range.max];
+      if (distance(p1, p2) < 24) continue;
+
+      // Relative normal velocity: positive = convergent, negative = divergent.
+      const nx = dx / length, ny = dy / length;
+      const relative = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+      const type = relative > 0.11 ? "convergent"
+        : relative < -0.11 ? "divergent" : "transform";
+      segments.push({
+        a: p1, b: p2, left: a.id, right: b.id,
+        type, relative_velocity: relative,
+      });
+    }
   }
+  return segments;
+}
+
+function createPlates(points) {
+  const plates = PLATE_LAYOUT.map(p => ({
+    ...p, x: p.x * WIDTH, y: p.y * HEIGHT,
+  }));
   const first = new Int16Array(points.length), second = new Int16Array(points.length);
   const boundaryDistance = new Float64Array(points.length);
   const convergence = new Float64Array(points.length);
-  for (let i=0;i<points.length;i++) {
-    const p=points[i]; let d1=Infinity,d2=Infinity,a=-1,b=-1;
-    for (let j=0;j<plates.length;j++) {
-      const d=(p[0]-plates[j].x)**2+(p[1]-plates[j].y)**2;
-      if(d<d1){d2=d1;b=a;d1=d;a=j;} else if(d<d2){d2=d;b=j;}
+
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    let d1 = Infinity, d2 = Infinity, a = -1, b = -1;
+    for (let j = 0; j < plates.length; j++) {
+      const d = (p[0]-plates[j].x)**2 + (p[1]-plates[j].y)**2;
+      if (d < d1) { d2=d1; b=a; d1=d; a=j; }
+      else if (d < d2) { d2=d; b=j; }
     }
-    first[i]=a; second[i]=b;
-    const p1=plates[a],p2=plates[b];
-    const dx=p2.x-p1.x,dy=p2.y-p1.y,len=Math.max(1,Math.hypot(dx,dy));
-    const nx=dx/len,ny=dy/len;
-    const closing=(p1.vx-p2.vx)*nx+(p1.vy-p2.vy)*ny;
-    boundaryDistance[i]=Math.max(0,(Math.sqrt(d2)-Math.sqrt(d1))*0.5);
-    convergence[i]=closing;
+    first[i] = a; second[i] = b;
+    const p1 = plates[a], p2 = plates[b];
+    const dx = p2.x-p1.x, dy = p2.y-p1.y, len = Math.max(1,Math.hypot(dx,dy));
+    convergence[i] = (p1.vx-p2.vx)*(dx/len) + (p1.vy-p2.vy)*(dy/len);
+    boundaryDistance[i] = Math.max(0,(Math.sqrt(d2)-Math.sqrt(d1))*0.5);
   }
-  return { plates, first, second, boundaryDistance, convergence };
+  const boundaries = buildVoronoiBoundaries(plates);
+  return { plates, first, second, boundaryDistance, convergence, boundaries };
 }
 
 // Binary min-heap for Priority-Flood.
@@ -174,7 +247,7 @@ function calculateWorld(seed=20261212,spacing=25,iterations=48){
   const mesh=buildMesh(seed,spacing);
   const random=rng(seed+307);
   const noise=new SimplexNoise(rng(seed+401));
-  const plates=createPlates(mesh.points,seed);
+  const plates=createPlates(mesh.points);
   const n=mesh.points.length;
   const z=new Float64Array(n),uplift=new Float64Array(n),erodibility=new Float64Array(n),erosionAmount=new Float64Array(n);
   const land=new Uint8Array(n),continent=new Int8Array(n);
@@ -405,6 +478,22 @@ function exportOsm(world,outPath){
       "openmap:env:bedrock":env.bedrock,
     });
   }
+  // Export each shared Voronoi plate edge exactly once as a line feature.
+  let plateBoundaryCount = 0;
+  for (const boundary of world.plates.boundaries) {
+    way([boundary.a, boundary.b], {
+      geological: "plate_boundary",
+      "openmap:generated": "terrain",
+      "openmap:terrain:algorithm": "tin-lem-v2-voronoi",
+      "openmap:terrain:type": "plate_boundary",
+      "openmap:plate:boundary": boundary.type,
+      "openmap:plate:left": boundary.left,
+      "openmap:plate:right": boundary.right,
+      "openmap:plate:relative_velocity": boundary.relative_velocity.toFixed(3),
+    }, false);
+    plateBoundaryCount++;
+  }
+
   // Export a sparse, non-crossing subset of the drainage graph as rivers.
   const {receiver,flow}=world.hydro;
   const sources=[];
@@ -425,7 +514,7 @@ function exportOsm(world,outPath){
   }
   const xml=['<?xml version="1.0" encoding="UTF-8"?>','<osm version="0.6" generator="OpenMap TIN Landscape Evolution Model">','<bounds minlat="-82" minlon="-180" maxlat="82" maxlon="180"/>',...nodes,...ways,"</osm>",""].join("\n");
   fs.mkdirSync(path.dirname(path.resolve(outPath)),{recursive:true});fs.writeFileSync(outPath,xml);
-  return {nodes:nodes.length,ways:ways.length,polygons:polygons.length,rivers:riverCount,bytes:Buffer.byteLength(xml)};
+  return {nodes:nodes.length,ways:ways.length,polygons:polygons.length,plateBoundaries:plateBoundaryCount,rivers:riverCount,bytes:Buffer.byteLength(xml)};
 }
 
 export function selfTest(){
@@ -436,6 +525,11 @@ export function selfTest(){
   assert.ok(world.mesh.points.some((p,i)=>!world.land[i]));
   assert.ok(world.z.every(Number.isFinite));
   assert.ok(world.hydro.flow.every(Number.isFinite));
+  assert.equal(world.plates.plates.length, PLATE_LAYOUT.length);
+  assert.ok(world.plates.boundaries.length >= 15);
+  assert.ok(world.plates.boundaries.some(b => b.type === "convergent"));
+  assert.ok(world.plates.boundaries.some(b => b.type === "divergent"));
+  assert.ok(world.plates.boundaries.some(b => b.type === "transform"));
   const components=new Int32Array(world.mesh.points.length).fill(-1);let count=0;
   for(let i=0;i<components.length;i++)if(world.land[i]&&components[i]<0){
     const stack=[i];components[i]=count;
@@ -447,6 +541,12 @@ export function selfTest(){
   const file=path.join(dir,"terrain.osm"),stats=exportOsm(world,file),xml=fs.readFileSync(file,"utf8");
   assert.ok(stats.polygons>=3);
   assert.ok(stats.rivers>0);
+  assert.ok(stats.plateBoundaries >= 15);
+  const plateWays = xml.split("<way id=").slice(1).filter(body =>
+    body.includes('<tag k="openmap:terrain:type" v="plate_boundary"/>'));
+  assert.equal(plateWays.length, world.plates.boundaries.length);
+  assert.ok(plateWays.every(body => body.includes('<tag k="openmap:plate:boundary"')));
+  assert.ok(plateWays.every(body => body.split("<nd ref=").length === 3));
   assert.ok(!xml.includes('openmap:terrain:algorithm" v="mapgen2"'));
   assert.ok(stats.polygons < world.mesh.points.length / 8,"mesh-cell polygons were exported instead of merged regions");
   for(const m of xml.matchAll(/<node id="(-?\d+)" lat="([^"]+)" lon="([^"]+)" version="1"\/>/g)){
@@ -468,6 +568,6 @@ function main(){
   if(a.test){selfTest();return;}
   const world=calculateWorld(a.seed,a.spacing,a.iterations);
   const stats=exportOsm(world,a.output);
-  console.log(JSON.stringify({output:a.output,seed:a.seed,spacing:a.spacing,iterations:a.iterations,points:world.mesh.points.length,plates:world.plates.plates.length,stats},null,2));
+  console.log(JSON.stringify({output:a.output,seed:a.seed,spacing:a.spacing,iterations:a.iterations,points:world.mesh.points.length,plates:world.plates.plates.length,plateBoundaries:world.plates.boundaries.length,stats},null,2));
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main();

@@ -83,6 +83,8 @@ def way_sql(geometry_kind):
         tags ->> 'highway' AS highway,
         tags ->> 'landuse' AS landuse,
         tags ->> 'natural' AS natural,
+        tags ->> 'openmap:terrain:type' AS terrain_type,
+        tags ->> 'openmap:plate:boundary' AS plate_boundary,
         NULLIF(tags ->> 'openmap:env:elevation', '')::double precision AS elevation,
         tags ->> 'waterway' AS waterway,
         tags ->> 'building' AS building,
@@ -155,6 +157,11 @@ def make_map():
         style_xml("waterways", [
             ("[waterway] != ''", '<LineSymbolizer stroke="#9dc9df" stroke-width="1.4" stroke-linecap="round"/>'),
         ]),
+        style_xml("tectonic-boundaries", [
+            ("[terrain_type] = 'plate_boundary' and [plate_boundary] = 'convergent'", '<LineSymbolizer stroke="#202a34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><LineSymbolizer stroke="#d95d50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
+            ("[terrain_type] = 'plate_boundary' and [plate_boundary] = 'divergent'", '<LineSymbolizer stroke="#202a34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><LineSymbolizer stroke="#55a9e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
+            ("[terrain_type] = 'plate_boundary' and [plate_boundary] = 'transform'", '<LineSymbolizer stroke="#202a34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><LineSymbolizer stroke="#e5bd58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
+        ]),
     ]
 
     def add_layer(name, style, table):
@@ -193,6 +200,7 @@ def make_map():
     add_layer("road-casing", "roads-casing", way_sql("line"))
     add_layer("roads", "roads", way_sql("line"))
     add_layer("waterways", "waterways", way_sql("line"))
+    add_layer("tectonic-boundaries", "tectonic-boundaries", way_sql("line"))
     map_xml.append("</Map>")
 
     result = mapnik.Map(TILE_SIZE, TILE_SIZE)
