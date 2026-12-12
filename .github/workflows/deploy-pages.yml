@@ -1,4 +1,4 @@
-name: Deploy upstream iD to GitHub Pages
+name: Deploy OpenMap map and upstream iD to GitHub Pages
 
 on:
   push:
@@ -48,19 +48,18 @@ jobs:
       - name: Build upstream iD
         working-directory: upstream-id
         env:
-          # Fail closed: until OpenMap OAuth/API endpoints are configured, iD
-          # must never fall back to the public OpenStreetMap editing API.
           ID_API_CONNECTION_URL: ${{ vars.OPENMAP_OAUTH_URL || 'https://api.openmap.invalid' }}
           ID_API_CONNECTION_API_URL: ${{ vars.OPENMAP_API_URL || 'https://api.openmap.invalid' }}
           ID_API_CONNECTION_CLIENT_ID: ${{ vars.OPENMAP_OAUTH_CLIENT_ID || 'openmap-not-configured' }}
         run: npm run all
 
-      - name: Assemble the upstream static site
+      - name: Assemble the static site
         run: |
           mkdir -p site
           cp upstream-id/index.html upstream-id/land.html site/
           cp -R upstream-id/dist site/dist
           cp upstream-id/LICENSE.md site/ID-LICENSE.md
+          cp frontend/map.html site/map.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

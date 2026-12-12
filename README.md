@@ -5,24 +5,20 @@ OpenMap is a collaborative fictional-world mapping platform built on the **OpenS
 ## Product direction
 
 - Use the upstream `openstreetmap-website` Rails application as the authoritative OSM API v0.6 and website implementation.
-- Use upstream **iD** as the editor, without recreating its interface.
-- Use `cgimap` only for the API endpoints it supports, alongside Rails.
-- Host the upstream iD static build on GitHub Pages where practical.
-- Keep PostgreSQL + PostGIS on Neon as a candidate, initializing the Rails schema only in a new, empty database.
-- Evaluate Render for the Rails/API deployment; the existing FastAPI service is not a drop-in OSM API.
+- Use upstream **iD** as the editor, without recreating its editing interface.
+- Use **MapLibre GL JS** as the browser-side map renderer, consuming vector tiles generated from OpenMap's PostGIS database.
+- Generate MVT tiles with PostGIS `ST_AsMVT`; do not render PNG tiles on the server.
+- Keep the upstream iD editor and the OpenMap vector map viewer as separate Pages entry points.
 
 ## Target architecture
 
 | Component | Responsibility | Target |
 |---|---|---|
-| Website and editing API | Accounts, map browsing, changesets, history, OSM API v0.6 | Upstream `openstreetmap-website` |
+| Website and editing API | Accounts, changesets, history, OSM API v0.6 | Upstream `openstreetmap-website` |
 | Editing UI | OSM-native map editing | Upstream iD |
-| API acceleration | Supported read/download endpoints | `cgimap` alongside Rails |
-| Primary data | OpenMap nodes, ways, relations, tags, versions, changesets | PostgreSQL + PostGIS (Neon candidate) |
-| Static editor hosting | Serve upstream iD assets | GitHub Pages |
-| Rendering | Render OpenMap-owned data | Evaluate upstream OSM renderer stack after API is stable |
-
-No custom React/MapLibre interface is part of the product. The GitHub Pages workflow checks out the pinned upstream iD release and builds its original UI and assets.
+| Map browsing | Interactive vector map rendering | MapLibre GL JS on GitHub Pages |
+| Vector tile API | Tile-bounded geometry extraction and MVT encoding | PostGIS `ST_AsMVT` on Render |
+| Primary data | OpenMap nodes, ways, relations, tags, versions, changesets | PostgreSQL + PostGIS (Neon) |
 
 ## Data policy
 
@@ -33,8 +29,9 @@ No custom React/MapLibre interface is part of the product. The GitHub Pages work
 
 ## Current implementation status
 
-- `.github/workflows/deploy-pages.yml`: builds upstream iD `v2.42.3` and deploys its static files to GitHub Pages.
-- The iD build is fail-closed: until OpenMap OAuth/API variables are configured, it uses the reserved `.invalid` domain instead of public OSM endpoints.
+- `.github/workflows/deploy-pages.yml`: builds upstream iD `v2.42.3` and publishes it with the OpenMap MapLibre viewer.
+- `frontend/map.html`: MapLibre GL JS vector map at `/map.html`.
+- `deployment/renderer/`: PostGIS MVT service for OpenMap-owned data.
 - `backend/`: legacy FastAPI + asyncpg prototype; not the target editing API.
 - `database/migrations/001_initial.sql`: legacy prototype schema; do not migrate it.
 - `docs/osm-architecture.md`: architecture decisions and constraints.
@@ -43,10 +40,12 @@ No custom React/MapLibre interface is part of the product. The GitHub Pages work
 ## Deployment
 
 - GitHub Pages: https://hwi0228.github.io/openmap/
+- Vector map: https://hwi0228.github.io/openmap/map.html
+- Vector tile service: https://openmap-renderer.onrender.com
 - Existing legacy API: https://openmap-api.onrender.com
 - Repository: https://github.com/Hwi0228/openmap
 
-The current Render service and Neon default branch are retained. Do not run schema migrations against the existing Neon default branch or overwrite the legacy database. The replacement editing service must use a fresh database.
+The current Render services and Neon default branch are retained. Do not run schema migrations against the existing Neon default branch or overwrite the legacy database. The renderer reads only the isolated `openmap_osm` database.
 
 ## Development
 

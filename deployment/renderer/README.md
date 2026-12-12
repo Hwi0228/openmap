@@ -1,60 +1,48 @@
-# OpenMap Mapnik tile renderer
+# OpenMap vector tile service
 
-This service uses the upstream Mapnik rendering engine to produce raster PNG tiles from the **OpenMap Rails database**. It is deployed at `https://openmap-renderer.onrender.com` and serves `/tiles/{z}/{x}/{y}.png`.
+This service generates Mapbox Vector Tiles (MVT) from the **OpenMap Rails database** using PostGIS `ST_AsMVT`. It does not rasterize images. The browser renders the returned vector features with MapLibre GL JS.
 
 ## Data boundary
 
-The renderer reads only these tables from the isolated `openmap_osm` database:
+The service reads only these tables from the isolated `openmap_osm` database:
 
 - `current_nodes`
 - `current_ways`
 - `current_way_nodes`
-- `current_node_tags`
 - `current_way_tags`
 
-It does not download, import, replicate, or query OpenStreetMap planet files, regional extracts, public tile servers, or public OSM APIs. Empty OpenMap data therefore produces an intentionally empty base map.
+It does not download, import, replicate, or query OpenStreetMap planet files, regional extracts, public tile servers, or public OSM APIs. The Neon database remains the source of truth.
 
 ## Endpoints
 
 - `GET /health`: process liveness
-- `GET /health/db`: PostGIS connectivity and OpenMap object counts
-- `GET /tiles/{z}/{x}/{y}.png`: Mapnik raster tile
+- `GET /health/db`: PostGIS connectivity and visible OpenMap object counts
+- `GET /tiles/{z}/{x}/{y}.mvt`: MVT tile with `areas` and `lines` source layers
 
-Tiles use Web Mercator (EPSG:3857), 256 × 256 pixels, and zoom levels 0–22. A small in-process LRU cache reduces repeated database work; it is disposable and does not store map data.
+Tiles use Web Mercator (EPSG:3857), vector extent 4096, a 64-unit buffer, and zoom levels 0–22. Tile geometry is assembled from Rails current-object tables for the requested tile bounds. The candidate-way bounding-box filter avoids rebuilding unrelated ways for every request.
 
-## Render deployment
+## Client rendering
 
-Create a Docker web service from this repository:
+GitHub Pages publishes `frontend/map.html` at:
 
-- Name: `openmap-renderer`
-- Region: Singapore
-- Plan: Free for initial smoke testing
+`https://hwi0228.github.io/openmap/map.html`
+
+MapLibre GL JS fetches MVT tiles and renders polygons, roads, waterways, tectonic boundaries, and labels in the browser using WebGL. The existing upstream iD editor remains at the Pages root and is not replaced.
+
+## Deployment
+
+- Render service: `openmap-renderer`
 - Dockerfile: `deployment/renderer/Dockerfile`
 - Docker context: `deployment/renderer`
 - Health check: `/health`
 - Environment: `DATABASE_URL` set to the isolated Neon branch `openmap_osm`
-- Environment: `OPENMAP_WEBSITE_ORIGIN=https://openmap-website-hrzf.onrender.com`
 
-The database URL is a secret and must never be committed.
-
-## Rendering model
-
-Mapnik's PostGIS input plugin reads the upstream Rails current-object tables directly. The SQL assembles way geometries from ordered node references and pivots the current way tags into style attributes. No second copy of map objects or imported OSM dataset is created.
-
-The initial stylesheet is deliberately lightweight: land use, water, buildings, roads, and waterways. It is an OpenMap style, not a copy of the public OSM Carto tile service. More detailed cartography can be added without changing the data boundary.
+The database URL is a secret and must never be committed. The service uses one Gunicorn worker with four threads to keep the free instance's memory footprint controlled. Each tile query has a 45-second statement timeout.
 
 ## Operational notes
 
 - Render Free services can sleep when idle; the first tile request after sleep may be slow.
-- The in-memory cache is lost on restart and is not a durable tile store.
-- The Neon database is the source of truth. The renderer has read-only application behavior.
-- The Rails database schema has no geometry columns for current objects; the renderer constructs geometry at query time from the Rails latitude/longitude and way-node tables. For large maps, add maintained PostGIS geometry/indexes via a reviewed Rails-compatible migration or a dedicated derived-data pipeline.
-- This first deployment is a direct Mapnik raster endpoint, not the full `mod_tile/renderd` cache topology. It keeps the initial service small and can later be moved behind renderd without changing the tile URL contract.
-
-
-## Environmental terrain style
-
-The terrain layer renders dissolved biome and mountain polygons rather than TIN
-faces. Environmental elevation values drive multiple bare-rock tones; desert,
-tundra, woodland, wetland, scrub, grassland, and water each have distinct fills.
-The analysis mesh itself is never rendered as a polygon boundary layer.
+- The renderer returns vector features, not PNG images. CPU-heavy rasterization is moved to the browser GPU.
+- PostGIS still performs candidate selection, geometry construction, clipping, and MVT encoding. This is not zero server work, but it avoids rendering a separate 256 × 256 image for every tile.
+- The short HTTP cache is disposable. The Neon database remains authoritative.
+- This initial implementation builds geometry from Rails node/way tables at request time. For very large datasets, a reviewed derived-geometry/index pipeline may be warranted; do not add geometry columns to the upstream Rails schema casually.

@@ -1,15 +1,16 @@
-# GitHub Pages frontend
+# OpenMap frontend
 
-GitHub Pages serves the **upstream OpenStreetMap iD editor**. The deployment workflow checks out the pinned upstream release, builds it with its own build scripts, and publishes its original HTML, CSS, JavaScript, and assets.
+GitHub Pages publishes two separate entry points:
 
-There is intentionally no OpenMap-authored frontend UI here. Do not add a React/MapLibre viewer, custom toolbars, panels, icons, or styling.
+- `/`: upstream OpenStreetMap iD editor, built from the pinned `v2.42.3` release.
+- `/map.html`: OpenMap-authored MapLibre GL JS viewer using OpenMap's MVT endpoint.
 
-The workflow uses these GitHub Actions variables when configured:
+The viewer requests only `https://openmap-renderer.onrender.com/tiles/{z}/{x}/{y}.mvt`. It does not use public OSM raster/vector tiles or import external map data.
+
+The editor build uses these GitHub Actions variables when configured:
 
 - `OPENMAP_OAUTH_URL`: OpenMap website origin used for OAuth.
 - `OPENMAP_API_URL`: OpenMap API v0.6 base URL.
 - `OPENMAP_OAUTH_CLIENT_ID`: OAuth client ID registered for iD.
 
-Until all three are configured, the build points iD at the reserved `.invalid` domain. This is deliberate: iD must not silently use the public OpenStreetMap API. The editor becomes usable only after the OpenMap Rails application and OAuth client are deployed and these variables are set.
-
-The deployed upstream version is pinned to the `v2.42.3` release tag in the Pages workflow. The workflow is the only frontend build definition; this directory intentionally contains no local UI implementation.
+Until all three are configured, the build points iD at the reserved `.invalid` domain. This is deliberate: iD must not silently use the public OpenStreetMap API.

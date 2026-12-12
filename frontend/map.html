@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <title>OpenMap — Map</title>
+  <link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; font-family: Inter, Pretendard, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body, #map { width: 100%; height: 100%; margin: 0; }
+    body { overflow: hidden; background: #dceaf0; }
+    .topbar {
+      position: absolute; z-index: 2; top: 16px; left: 16px;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border: 1px solid #d9e0e5; border-radius: 12px;
+      background: rgba(255,255,255,.94); box-shadow: 0 3px 16px #20304018;
+    }
+    .brand { color: #18232d; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+    .subtitle { color: #6b7782; font-size: 12px; }
+    .topbar a { color: #315e7a; font-size: 12px; text-decoration: none; }
+    .status {
+      position: absolute; z-index: 2; bottom: 18px; left: 16px;
+      padding: 7px 10px; border-radius: 8px; color: #42515d;
+      background: rgba(255,255,255,.9); font-size: 11px;
+    }
+    .maplibregl-ctrl-group { border-radius: 10px !important; overflow: hidden; }
+    @media (max-width: 600px) {
+      .topbar { top: 10px; left: 10px; right: 10px; justify-content: space-between; }
+      .status { bottom: 10px; left: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map" aria-label="OpenMap interactive vector map"></div>
+  <header class="topbar">
+    <div>
+      <div class="brand">OpenMap</div>
+      <div class="subtitle">Vector map · MapLibre GL</div>
+    </div>
+    <a href="./">iD 편집기로 이동 ↗</a>
+  </header>
+  <div class="status" id="status">벡터 타일 연결 중…</div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+  <script>
+    const RENDERER = "https://openmap-renderer.onrender.com";
+    const statusNode = document.getElementById("status");
+
+    const map = new maplibregl.Map({
+      container: "map",
+      center: [0, 18],
+      zoom: 1.35,
+      minZoom: 0,
+      maxZoom: 20,
+      renderWorldCopies: false,
+      attributionControl: true,
+      style: {
+        version: 8,
+        glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+        sources: {
+          openmap: {
+            type: "vector",
+            tiles: [RENDERER + "/tiles/{z}/{x}/{y}.mvt"],
+            minzoom: 0,
+            maxzoom: 22,
+            bounds: [-180, -85.051129, 180, 85.051129]
+          }
+        },
+        layers: [
+          { id: "background", type: "background", paint: { "background-color": "#dceaf0" } },
+          {
+            id: "natural-land", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "land"], paint: { "fill-color": "#e9e3d4" }
+          },
+          {
+            id: "natural-grassland", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "grassland"], paint: { "fill-color": "#cbd7a7" }
+          },
+          {
+            id: "natural-scrub", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "scrub"], paint: { "fill-color": "#b9bd88" }
+          },
+          {
+            id: "natural-desert", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "desert"], paint: { "fill-color": "#e3c58c" }
+          },
+          {
+            id: "natural-tundra", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "tundra"], paint: { "fill-color": "#d7ddd5" }
+          },
+          {
+            id: "natural-wood", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "wood"], paint: { "fill-color": "#8fac79" }
+          },
+          {
+            id: "natural-wetland", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "wetland"], paint: { "fill-color": "#9fbeaa" }
+          },
+          {
+            id: "natural-water", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "water"], paint: { "fill-color": "#9dc9df" }
+          },
+          {
+            id: "natural-rock", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "natural"], "bare_rock"],
+            paint: { "fill-color": ["step", ["coalesce", ["get", "elevation"], 0],
+              "#b1a596", 2700, "#938b7f", 4200, "#77736f"] }
+          },
+          {
+            id: "landuse", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["has", "landuse"],
+            paint: { "fill-color": ["match", ["get", "landuse"],
+              "residential", "#e9e5d8", "industrial", "#e6e0d8",
+              "commercial", "#eee5d7", "forest", "#dce8d3",
+              "grass", "#e7eddc", "#e9e5d8"], "fill-opacity": 0.85 }
+          },
+          {
+            id: "parks", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["==", ["get", "leisure"], "park"], paint: { "fill-color": "#dcebd4" }
+          },
+          {
+            id: "buildings", type: "fill", source: "openmap", "source-layer": "areas",
+            filter: ["has", "building"],
+            paint: { "fill-color": "#d8d2c8", "fill-outline-color": "#c8c0b5" }
+          },
+          {
+            id: "waterways", type: "line", source: "openmap", "source-layer": "lines",
+            filter: ["has", "waterway"],
+            paint: { "line-color": "#9dc9df", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 14, 2.2] }
+          },
+          {
+            id: "tectonic-boundaries", type: "line", source: "openmap", "source-layer": "lines",
+            filter: ["==", ["get", "terrain_type"], "plate_boundary"],
+            paint: {
+              "line-color": ["match", ["get", "plate_boundary"],
+                "convergent", "#d95d50", "divergent", "#55a9e8",
+                "transform", "#e5bd58", "#56616b"],
+              "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.2, 8, 2.6]
+            }
+          },
+          {
+            id: "road-casing", type: "line", source: "openmap", "source-layer": "lines",
+            filter: ["has", "highway"],
+            paint: {
+              "line-color": "#ffffff",
+              "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.1, 10, 3.2, 15, 7.5],
+              "line-cap": "round", "line-join": "round"
+            }
+          },
+          {
+            id: "roads", type: "line", source: "openmap", "source-layer": "lines",
+            filter: ["has", "highway"],
+            paint: {
+              "line-color": ["match", ["get", "highway"],
+                "motorway", "#e7a47e", "trunk", "#e9c18a",
+                "primary", "#f0c78e", "#ffffff"],
+              "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.45, 10, 1.5, 15, 4.0],
+              "line-cap": "round", "line-join": "round"
+            }
+          },
+          {
+            id: "feature-labels", type: "symbol", source: "openmap", "source-layer": "lines",
+            filter: ["all", ["has", "name"], ["!=", ["get", "name"], ""]],
+            layout: {
+              "symbol-placement": "line", "text-field": ["get", "name"],
+              "text-font": ["Open Sans Regular"],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 16, 13],
+              "text-max-angle": 35
+            },
+            paint: {
+              "text-color": "#59636b", "text-halo-color": "#ffffff", "text-halo-width": 1.2
+            }
+          }
+        ]
+      }
+    });
+
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: "metric" }), "bottom-right");
+
+    map.on("load", () => {
+      statusNode.textContent = "벡터 렌더링 활성화 · OpenMap 데이터";
+    });
+    map.on("error", (event) => {
+      if (event && event.error) {
+        statusNode.textContent = "타일 연결 오류 — 렌더러 상태를 확인하세요.";
+        console.error(event.error);
+      }
+    });
+  </script>
+</body>
+</html>
