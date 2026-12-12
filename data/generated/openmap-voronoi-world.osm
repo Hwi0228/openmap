@@ -201,283 +201,647 @@
 <node id="-292" lat="38.2812990" lon="157.0148470" version="1"/>
 <node id="-294" lat="37.7726000" lon="180.0000000" version="1"/>
 <node id="-296" lat="-85.0000000" lon="180.0000000" version="1"/>
-<node id="-300" lat="-57.8393667" lon="-120.2553821" version="1"/>
-<node id="-301" lat="-59.9757136" lon="-117.7655650" version="1"/>
-<node id="-302" lat="-61.8011820" lon="-115.0460627" version="1"/>
-<node id="-304" lat="-68.9108867" lon="-111.2655100" version="1"/>
-<node id="-305" lat="-74.2827455" lon="-111.0251831" version="1"/>
-<node id="-306" lat="-79.6638955" lon="-111.6376061" version="1"/>
-<node id="-308" lat="-35.5296902" lon="-128.3331986" version="1"/>
-<node id="-309" lat="-36.0411917" lon="-127.4101891" version="1"/>
-<node id="-310" lat="-36.9325285" lon="-126.8256768" version="1"/>
-<node id="-311" lat="-41.9912321" lon="-124.6624640" version="1"/>
-<node id="-312" lat="-46.3023976" lon="-123.1240951" version="1"/>
-<node id="-313" lat="-50.8420564" lon="-122.4409521" version="1"/>
-<node id="-315" lat="-35.0835496" lon="-140.6555949" version="1"/>
-<node id="-316" lat="-34.8490148" lon="-136.8422768" version="1"/>
-<node id="-317" lat="-34.7746523" lon="-133.0251924" version="1"/>
-<node id="-319" lat="-15.7781987" lon="-173.2785500" version="1"/>
-<node id="-320" lat="-13.5249703" lon="-166.8544817" version="1"/>
-<node id="-321" lat="-11.1150598" lon="-160.5119859" version="1"/>
-<node id="-323" lat="-16.2438474" lon="-124.8958023" version="1"/>
-<node id="-324" lat="-22.7529534" lon="-124.8390985" version="1"/>
-<node id="-325" lat="-29.1586035" lon="-126.1606519" version="1"/>
-<node id="-327" lat="-28.7356654" lon="-148.0684699" version="1"/>
-<node id="-328" lat="-22.2108907" lon="-151.0439665" version="1"/>
-<node id="-329" lat="-15.2512097" lon="-152.7378676" version="1"/>
-<node id="-331" lat="-9.6565435" lon="-119.2743156" version="1"/>
-<node id="-332" lat="-8.8201587" lon="-114.9876177" version="1"/>
-<node id="-333" lat="-8.0985394" lon="-110.6597516" version="1"/>
-<node id="-335" lat="-0.3654998" lon="-96.1214143" version="1"/>
-<node id="-336" lat="-0.4228861" lon="-94.7422100" version="1"/>
-<node id="-337" lat="-0.6866180" lon="-93.3945672" version="1"/>
-<node id="-339" lat="-59.2328431" lon="-59.0509058" version="1"/>
-<node id="-340" lat="-59.1031902" lon="-59.0361493" version="1"/>
-<node id="-341" lat="-58.9735476" lon="-59.0458444" version="1"/>
-<node id="-342" lat="-56.1086838" lon="-54.9340043" version="1"/>
-<node id="-343" lat="-54.4046268" lon="-50.3054243" version="1"/>
-<node id="-344" lat="-53.6707044" lon="-45.4481161" version="1"/>
-<node id="-345" lat="-46.1988306" lon="-39.8772040" version="1"/>
-<node id="-346" lat="-40.1233562" lon="-39.8413322" version="1"/>
-<node id="-347" lat="-34.1008959" lon="-40.7300168" version="1"/>
-<node id="-349" lat="-6.5728515" lon="-103.8254895" version="1"/>
-<node id="-350" lat="-4.0747655" lon="-102.0199502" version="1"/>
-<node id="-351" lat="-2.0137606" lon="-99.7736217" version="1"/>
-<node id="-353" lat="-0.1848791" lon="-89.0541753" version="1"/>
-<node id="-354" lat="1.4049640" lon="-86.4175919" version="1"/>
-<node id="-355" lat="2.4357835" lon="-83.5370741" version="1"/>
-<node id="-357" lat="1.4808802" lon="-76.0851696" version="1"/>
-<node id="-358" lat="-0.7020237" lon="-71.0863063" version="1"/>
-<node id="-359" lat="-2.0362064" lon="-65.7875638" version="1"/>
-<node id="-360" lat="-5.3784711" lon="-60.6056908" version="1"/>
-<node id="-361" lat="-6.6201222" lon="-60.2204563" version="1"/>
-<node id="-362" lat="-7.7643351" lon="-59.6101349" version="1"/>
-<node id="-363" lat="-11.1898940" lon="-55.5418578" version="1"/>
-<node id="-364" lat="-13.0782775" lon="-51.7258297" version="1"/>
-<node id="-365" lat="-16.2884798" lon="-48.8755222" version="1"/>
-<node id="-366" lat="-20.5162530" lon="-45.1250293" version="1"/>
-<node id="-367" lat="-22.3674541" lon="-44.7026550" version="1"/>
-<node id="-368" lat="-24.0262513" lon="-43.7730621" version="1"/>
-<node id="-369" lat="-26.3666253" lon="-42.4627759" version="1"/>
-<node id="-370" lat="-27.0820327" lon="-41.9486428" version="1"/>
-<node id="-371" lat="-27.5522977" lon="-41.2143422" version="1"/>
-<node id="-373" lat="-77.8068060" lon="-46.2431054" version="1"/>
-<node id="-374" lat="-71.0745476" lon="-49.6554492" version="1"/>
-<node id="-375" lat="-65.2135071" lon="-54.3719388" version="1"/>
-<node id="-377" lat="27.3550660" lon="-75.1544283" version="1"/>
-<node id="-378" lat="28.7545027" lon="-76.9743898" version="1"/>
-<node id="-379" lat="30.6110049" lon="-78.3227814" version="1"/>
-<node id="-380" lat="38.6135567" lon="-78.1693613" version="1"/>
-<node id="-381" lat="44.2684817" lon="-75.1877400" version="1"/>
-<node id="-382" lat="49.1775935" lon="-71.1490776" version="1"/>
-<node id="-383" lat="56.1404792" lon="-72.4917938" version="1"/>
-<node id="-384" lat="58.9351184" lon="-76.7730321" version="1"/>
-<node id="-385" lat="59.7414159" lon="-81.8226798" version="1"/>
-<node id="-387" lat="62.8511031" lon="-106.0538925" version="1"/>
-<node id="-388" lat="70.1803328" lon="-104.6650962" version="1"/>
-<node id="-389" lat="77.5981627" lon="-105.0245510" version="1"/>
-<node id="-391" lat="20.2470194" lon="-75.3109180" version="1"/>
-<node id="-392" lat="15.4293441" lon="-78.6767131" version="1"/>
-<node id="-393" lat="9.6299962" lon="-79.3294016" version="1"/>
-<node id="-395" lat="55.1499578" lon="-104.2834153" version="1"/>
-<node id="-396" lat="55.2592669" lon="-102.5305202" version="1"/>
-<node id="-397" lat="54.5645592" lon="-100.9215149" version="1"/>
-<node id="-399" lat="25.6455993" lon="-71.1557683" version="1"/>
-<node id="-400" lat="25.2251889" lon="-68.8968084" version="1"/>
-<node id="-401" lat="24.5975002" lon="-66.6703893" version="1"/>
-<node id="-402" lat="28.2609032" lon="-59.8788640" version="1"/>
-<node id="-403" lat="31.5191800" lon="-55.0623798" version="1"/>
-<node id="-404" lat="35.8155915" lon="-51.1389092" version="1"/>
-<node id="-405" lat="39.6533487" lon="-46.3998564" version="1"/>
-<node id="-406" lat="39.6161372" lon="-46.0622811" version="1"/>
-<node id="-407" lat="39.6248491" lon="-45.7243874" version="1"/>
-<node id="-408" lat="42.0086020" lon="-43.3507669" version="1"/>
-<node id="-409" lat="43.6321360" lon="-40.6938866" version="1"/>
-<node id="-410" lat="45.4694911" lon="-38.1889938" version="1"/>
-<node id="-411" lat="45.0785336" lon="-31.1793844" version="1"/>
-<node id="-412" lat="41.2564199" lon="-26.7576301" version="1"/>
-<node id="-413" lat="38.9102557" lon="-21.4287697" version="1"/>
-<node id="-414" lat="40.4058365" lon="-12.6454498" version="1"/>
-<node id="-415" lat="43.9340358" lon="-9.7030841" version="1"/>
-<node id="-416" lat="47.2901960" lon="-6.5251743" version="1"/>
-<node id="-417" lat="51.9664449" lon="-2.6852863" version="1"/>
-<node id="-418" lat="54.1185741" lon="-2.8292128" version="1"/>
-<node id="-419" lat="56.2733402" lon="-2.9192290" version="1"/>
-<node id="-420" lat="60.5558721" lon="-1.3196493" version="1"/>
-<node id="-421" lat="62.6832619" lon="0.2850937" version="1"/>
-<node id="-422" lat="64.4867591" lon="2.2468283" version="1"/>
-<node id="-424" lat="-28.0344166" lon="-35.8442179" version="1"/>
-<node id="-425" lat="-28.3903353" lon="-31.2246672" version="1"/>
-<node id="-426" lat="-29.0930440" lon="-26.6445618" version="1"/>
-<node id="-428" lat="-12.1617448" lon="-6.7506584" version="1"/>
-<node id="-429" lat="-13.5069925" lon="-3.0669182" version="1"/>
-<node id="-430" lat="-15.0211313" lon="0.5280273" version="1"/>
-<node id="-431" lat="-19.6708068" lon="5.4168623" version="1"/>
-<node id="-432" lat="-23.5181331" lon="6.5217682" version="1"/>
-<node id="-433" lat="-27.5394964" lon="6.2696528" version="1"/>
-<node id="-434" lat="-32.1905517" lon="8.1395933" version="1"/>
-<node id="-435" lat="-33.0628742" lon="9.2079429" version="1"/>
-<node id="-436" lat="-33.8861403" lon="10.3092571" version="1"/>
-<node id="-437" lat="-33.3768237" lon="16.2146646" version="1"/>
-<node id="-438" lat="-32.8179047" lon="21.2462142" version="1"/>
-<node id="-439" lat="-31.0131564" lon="25.9619871" version="1"/>
-<node id="-441" lat="-15.1900238" lon="-12.5215192" version="1"/>
-<node id="-442" lat="-19.9702959" lon="-16.0673969" version="1"/>
-<node id="-443" lat="-25.3633081" lon="-18.5945685" version="1"/>
-<node id="-445" lat="56.7333635" lon="-96.5221151" version="1"/>
-<node id="-446" lat="58.7419881" lon="-93.3447557" version="1"/>
-<node id="-447" lat="60.5882944" lon="-90.0733688" version="1"/>
-<node id="-449" lat="-34.5594141" lon="31.9113233" version="1"/>
-<node id="-450" lat="-39.5650286" lon="32.4223113" version="1"/>
-<node id="-451" lat="-44.2047046" lon="34.4181561" version="1"/>
-<node id="-452" lat="-49.5360613" lon="37.9944908" version="1"/>
-<node id="-453" lat="-50.1233572" lon="40.5429896" version="1"/>
-<node id="-454" lat="-51.5238239" lon="42.7707641" version="1"/>
-<node id="-455" lat="-60.6428997" lon="45.1548343" version="1"/>
-<node id="-456" lat="-68.6038826" lon="42.8836643" version="1"/>
-<node id="-457" lat="-76.8160043" lon="42.8332543" version="1"/>
-<node id="-459" lat="28.7304083" lon="13.8566431" version="1"/>
-<node id="-460" lat="31.1573978" lon="13.7077272" version="1"/>
-<node id="-461" lat="33.5537025" lon="13.3959549" version="1"/>
-<node id="-462" lat="40.5171127" lon="16.3962783" version="1"/>
-<node id="-463" lat="44.4686525" lon="20.7142188" version="1"/>
-<node id="-464" lat="48.5521795" lon="24.8786237" version="1"/>
-<node id="-465" lat="54.9255888" lon="28.3571635" version="1"/>
-<node id="-466" lat="57.1204438" lon="27.6023006" version="1"/>
-<node id="-467" lat="59.4372413" lon="27.3904154" version="1"/>
-<node id="-469" lat="19.2331126" lon="37.0364230" version="1"/>
-<node id="-470" lat="16.0367166" lon="37.8521433" version="1"/>
-<node id="-471" lat="13.0992998" lon="39.2938048" version="1"/>
-<node id="-473" lat="5.6397182" lon="37.7139248" version="1"/>
-<node id="-474" lat="1.3118057" lon="34.6975553" version="1"/>
-<node id="-475" lat="-3.3391949" lon="32.2091510" version="1"/>
-<node id="-476" lat="-10.5430144" lon="31.7419800" version="1"/>
-<node id="-477" lat="-13.3897571" lon="33.5822717" version="1"/>
-<node id="-478" lat="-16.5637998" lon="34.7639458" version="1"/>
-<node id="-479" lat="-21.9711859" lon="34.5126361" version="1"/>
-<node id="-480" lat="-24.6812919" lon="33.5739740" version="1"/>
-<node id="-481" lat="-27.2850767" lon="32.4168294" version="1"/>
-<node id="-483" lat="24.5700678" lon="19.6537960" version="1"/>
-<node id="-484" lat="24.3023802" lon="25.0221898" version="1"/>
-<node id="-485" lat="22.7433742" lon="30.1246553" version="1"/>
-<node id="-487" lat="66.3608030" lon="10.2060787" version="1"/>
-<node id="-488" lat="64.9492771" lon="16.0415263" version="1"/>
-<node id="-489" lat="63.1854997" lon="21.7347927" version="1"/>
-<node id="-491" lat="80.3469004" lon="2.9222020" version="1"/>
-<node id="-492" lat="75.6195446" lon="2.7094376" version="1"/>
-<node id="-493" lat="70.9295606" lon="3.2779611" version="1"/>
-<node id="-495" lat="8.8063733" lon="45.2316602" version="1"/>
-<node id="-496" lat="7.3910818" lon="49.8634681" version="1"/>
-<node id="-497" lat="6.8376433" lon="54.6972918" version="1"/>
-<node id="-498" lat="11.6821440" lon="61.6328355" version="1"/>
-<node id="-499" lat="15.6332141" lon="64.5680778" version="1"/>
-<node id="-500" lat="19.7781415" lon="67.2533068" version="1"/>
-<node id="-501" lat="23.2346049" lon="72.0517547" version="1"/>
-<node id="-502" lat="23.4757603" lon="73.1734115" version="1"/>
-<node id="-503" lat="23.4560790" lon="74.3196250" version="1"/>
-<node id="-504" lat="30.2315139" lon="78.7754382" version="1"/>
-<node id="-505" lat="37.4672136" lon="80.8111552" version="1"/>
-<node id="-506" lat="43.5640953" lon="85.1593186" version="1"/>
-<node id="-508" lat="-55.9498161" lon="72.6118875" version="1"/>
-<node id="-509" lat="-51.4734010" lon="75.3225603" version="1"/>
-<node id="-510" lat="-47.2457739" lon="78.4540259" version="1"/>
-<node id="-511" lat="-42.0731705" lon="80.5997203" version="1"/>
-<node id="-512" lat="-41.9841592" lon="81.0641441" version="1"/>
-<node id="-513" lat="-41.9005513" lon="81.5304094" version="1"/>
-<node id="-514" lat="-45.0300322" lon="88.1317142" version="1"/>
-<node id="-515" lat="-49.8585557" lon="93.2249976" version="1"/>
-<node id="-516" lat="-52.5963096" lon="99.6214159" version="1"/>
-<node id="-517" lat="-55.1320940" lon="106.2919339" version="1"/>
-<node id="-518" lat="-54.9721767" lon="106.4904316" version="1"/>
-<node id="-519" lat="-54.8848330" lon="106.7285254" version="1"/>
-<node id="-520" lat="-52.4244927" lon="107.8937719" version="1"/>
-<node id="-521" lat="-50.0182751" lon="108.8275636" version="1"/>
-<node id="-522" lat="-48.1143122" lon="110.5989768" version="1"/>
-<node id="-524" lat="-67.1694421" lon="68.8586885" version="1"/>
-<node id="-525" lat="-73.5367717" lon="68.5346428" version="1"/>
-<node id="-526" lat="-79.2604831" lon="65.8901467" version="1"/>
-<node id="-528" lat="-60.9844003" lon="70.9846154" version="1"/>
-<node id="-529" lat="-61.0515081" lon="70.9893769" version="1"/>
-<node id="-530" lat="-61.1131513" lon="71.0160926" version="1"/>
-<node id="-532" lat="-42.4572157" lon="110.7500547" version="1"/>
-<node id="-533" lat="-39.1868699" lon="109.3536759" version="1"/>
-<node id="-534" lat="-35.6832267" lon="108.7459518" version="1"/>
-<node id="-535" lat="-27.9628399" lon="112.7895378" version="1"/>
-<node id="-536" lat="-24.6452238" lon="117.8204109" version="1"/>
-<node id="-537" lat="-19.7371916" lon="121.3279254" version="1"/>
-<node id="-538" lat="-13.4077135" lon="122.0072017" version="1"/>
-<node id="-539" lat="-10.4433036" lon="118.8022895" version="1"/>
-<node id="-540" lat="-8.4371552" lon="114.9453524" version="1"/>
-<node id="-541" lat="-2.9316859" lon="110.0360500" version="1"/>
-<node id="-542" lat="0.8654545" lon="108.7865356" version="1"/>
-<node id="-543" lat="4.8364968" lon="108.3725979" version="1"/>
-<node id="-545" lat="31.0595160" lon="101.1342600" version="1"/>
-<node id="-546" lat="25.8220394" lon="98.7325794" version="1"/>
-<node id="-547" lat="20.3044742" lon="97.1042869" version="1"/>
-<node id="-549" lat="13.5619201" lon="98.0432865" version="1"/>
-<node id="-550" lat="12.2513188" lon="101.4777879" version="1"/>
-<node id="-551" lat="10.0732487" lon="104.4818061" version="1"/>
-<node id="-553" lat="40.7773616" lon="102.7057469" version="1"/>
-<node id="-554" lat="39.0565093" lon="103.1310742" version="1"/>
-<node id="-555" lat="37.3902843" lon="103.7319331" version="1"/>
-<node id="-557" lat="47.5340017" lon="92.1933879" version="1"/>
-<node id="-558" lat="46.1712764" lon="95.7886110" version="1"/>
-<node id="-559" lat="44.5988001" lon="99.2614827" version="1"/>
-<node id="-561" lat="81.8777312" lon="105.0011386" version="1"/>
-<node id="-562" lat="78.7726824" lon="105.4805104" version="1"/>
-<node id="-563" lat="75.7154664" lon="104.8762687" version="1"/>
-<node id="-564" lat="68.0270494" lon="108.3246605" version="1"/>
-<node id="-565" lat="64.0791400" lon="112.8199855" version="1"/>
-<node id="-566" lat="59.7106702" lon="116.9370633" version="1"/>
-<node id="-567" lat="53.2150479" lon="116.8131718" version="1"/>
-<node id="-568" lat="50.4942289" lon="111.4554768" version="1"/>
-<node id="-569" lat="47.1970933" lon="106.3558052" version="1"/>
-<node id="-571" lat="-53.6838906" lon="138.3784178" version="1"/>
-<node id="-572" lat="-56.5674384" lon="138.0965370" version="1"/>
-<node id="-573" lat="-59.0879159" lon="136.6885910" version="1"/>
-<node id="-575" lat="-81.6930667" lon="149.8809900" version="1"/>
-<node id="-576" lat="-82.7960196" lon="149.9648288" version="1"/>
-<node id="-577" lat="-83.8983042" lon="149.9839059" version="1"/>
-<node id="-579" lat="-44.5877391" lon="116.3581166" version="1"/>
-<node id="-580" lat="-43.2829646" lon="120.8455018" version="1"/>
-<node id="-581" lat="-42.3670947" lon="125.4520871" version="1"/>
-<node id="-582" lat="-44.0692921" lon="132.7845049" version="1"/>
-<node id="-583" lat="-46.1592724" lon="135.1098426" version="1"/>
-<node id="-584" lat="-48.3282628" lon="137.3677731" version="1"/>
-<node id="-586" lat="33.6146871" lon="110.6911449" version="1"/>
-<node id="-587" lat="30.7999634" lon="116.6638802" version="1"/>
-<node id="-588" lat="27.5604386" lon="122.4134944" version="1"/>
-<node id="-590" lat="22.1720705" lon="150.2669045" version="1"/>
-<node id="-591" lat="19.1748635" lon="152.6056756" version="1"/>
-<node id="-592" lat="16.2158299" lon="154.9301719" version="1"/>
-<node id="-594" lat="-50.5892714" lon="142.4490166" version="1"/>
-<node id="-595" lat="-49.9708934" lon="145.6922209" version="1"/>
-<node id="-596" lat="-48.9689594" lon="148.8579000" version="1"/>
-<node id="-597" lat="-41.6603162" lon="151.7761495" version="1"/>
-<node id="-598" lat="-36.2904983" lon="150.1809446" version="1"/>
-<node id="-599" lat="-30.7450132" lon="150.4689063" version="1"/>
-<node id="-600" lat="-24.3795113" lon="152.5319461" version="1"/>
-<node id="-601" lat="-23.5290737" lon="153.5681610" version="1"/>
-<node id="-602" lat="-22.7594459" lon="154.6677001" version="1"/>
-<node id="-603" lat="-25.1759959" lon="161.9078798" version="1"/>
-<node id="-604" lat="-27.1594989" lon="168.3917549" version="1"/>
-<node id="-605" lat="-30.6526446" lon="174.1749267" version="1"/>
-<node id="-607" lat="26.6088850" lon="130.1707918" version="1"/>
-<node id="-608" lat="26.0174454" lon="129.5861599" version="1"/>
-<node id="-609" lat="25.3888834" lon="129.0418004" version="1"/>
-<node id="-611" lat="-66.0753826" lon="139.4185395" version="1"/>
-<node id="-612" lat="-71.1517175" lon="142.5132191" version="1"/>
-<node id="-613" lat="-76.0796804" lon="145.8063292" version="1"/>
-<node id="-615" lat="26.6840117" lon="135.3648090" version="1"/>
-<node id="-616" lat="26.8792863" lon="139.9194600" version="1"/>
-<node id="-617" lat="26.9613596" lon="144.5141167" version="1"/>
-<node id="-619" lat="12.5783672" lon="163.1485843" version="1"/>
-<node id="-620" lat="12.9360440" lon="168.7979135" version="1"/>
-<node id="-621" lat="12.5980885" lon="174.4711551" version="1"/>
-<node id="-623" lat="23.1477816" lon="52.4641667" version="1"/>
-<node id="-624" lat="40.4862163" lon="72.5196664" version="1"/>
-<node id="-625" lat="56.7314339" lon="103.2361145" version="1"/>
-<node id="-627" lat="6.1104721" lon="75.5186834" version="1"/>
+<node id="-300" lat="-56.7105663" lon="-121.4405160" version="1"/>
+<node id="-301" lat="-57.9970558" lon="-120.4066764" version="1"/>
+<node id="-302" lat="-59.1107192" lon="-119.1882981" version="1"/>
+<node id="-303" lat="-60.1804442" lon="-117.9311666" version="1"/>
+<node id="-304" lat="-61.2236823" lon="-116.6478229" version="1"/>
+<node id="-305" lat="-62.1982926" lon="-115.3116150" version="1"/>
+<node id="-306" lat="-62.6989299" lon="-113.7169090" version="1"/>
+<node id="-308" lat="-66.4030334" lon="-112.2143154" version="1"/>
+<node id="-309" lat="-68.8649325" lon="-110.9570771" version="1"/>
+<node id="-310" lat="-71.5815210" lon="-111.4170929" version="1"/>
+<node id="-311" lat="-74.2650353" lon="-110.7924179" version="1"/>
+<node id="-312" lat="-76.9511923" lon="-110.4353319" version="1"/>
+<node id="-313" lat="-79.6268960" lon="-110.0068931" version="1"/>
+<node id="-314" lat="-82.2947340" lon="-110.5018789" version="1"/>
+<node id="-316" lat="-35.3210553" lon="-128.8135337" version="1"/>
+<node id="-317" lat="-35.4933076" lon="-128.2934987" version="1"/>
+<node id="-318" lat="-35.6163796" lon="-127.7628316" version="1"/>
+<node id="-319" lat="-35.9297073" lon="-127.3172084" version="1"/>
+<node id="-320" lat="-36.3242641" lon="-126.9517196" version="1"/>
+<node id="-321" lat="-36.7938536" lon="-126.6895311" version="1"/>
+<node id="-322" lat="-37.2550758" lon="-126.4091165" version="1"/>
+<node id="-323" lat="-39.7745708" lon="-125.1746414" version="1"/>
+<node id="-324" lat="-42.0850745" lon="-125.0513708" version="1"/>
+<node id="-325" lat="-44.3582306" lon="-124.6602533" version="1"/>
+<node id="-326" lat="-46.6527234" lon="-124.8958674" version="1"/>
+<node id="-327" lat="-48.8375137" lon="-124.0641535" version="1"/>
+<node id="-328" lat="-51.1730724" lon="-124.1652572" version="1"/>
+<node id="-329" lat="-53.4500257" lon="-123.6981635" version="1"/>
+<node id="-331" lat="-34.9523441" lon="-142.5581144" version="1"/>
+<node id="-332" lat="-35.1497899" lon="-140.6529513" version="1"/>
+<node id="-333" lat="-35.3738612" lon="-138.7117988" version="1"/>
+<node id="-334" lat="-34.8054153" lon="-136.8422667" version="1"/>
+<node id="-335" lat="-34.4841181" lon="-134.9257887" version="1"/>
+<node id="-336" lat="-34.1396633" lon="-133.0133373" version="1"/>
+<node id="-337" lat="-34.3569580" lon="-131.0731015" version="1"/>
+<node id="-339" lat="-16.7491096" lon="-176.5670234" version="1"/>
+<node id="-340" lat="-16.2826761" lon="-173.1641113" version="1"/>
+<node id="-341" lat="-15.5556697" lon="-169.7813000" version="1"/>
+<node id="-342" lat="-13.9726584" lon="-166.7046092" version="1"/>
+<node id="-343" lat="-12.5403998" lon="-163.6065166" version="1"/>
+<node id="-344" lat="-11.4853389" lon="-160.3605361" version="1"/>
+<node id="-345" lat="-9.7174312" lon="-157.4422273" version="1"/>
+<node id="-347" lat="-13.2323478" lon="-123.5480440" version="1"/>
+<node id="-348" lat="-16.3530561" lon="-124.8364200" version="1"/>
+<node id="-349" lat="-19.5625724" lon="-123.8212294" version="1"/>
+<node id="-350" lat="-22.9173055" lon="-124.0993894" version="1"/>
+<node id="-351" lat="-25.5017069" lon="-126.2039614" version="1"/>
+<node id="-352" lat="-28.5922725" lon="-127.4516626" version="1"/>
+<node id="-353" lat="-31.7602261" lon="-128.3603530" version="1"/>
+<node id="-355" lat="-31.9763610" lon="-146.5526796" version="1"/>
+<node id="-356" lat="-28.9762725" lon="-148.5799444" version="1"/>
+<node id="-357" lat="-25.5909971" lon="-149.9040226" version="1"/>
+<node id="-358" lat="-22.4929168" lon="-151.8053829" version="1"/>
+<node id="-359" lat="-18.9634888" lon="-152.6039857" version="1"/>
+<node id="-360" lat="-15.4596382" lon="-153.5082306" version="1"/>
+<node id="-361" lat="-11.8674879" lon="-153.9421508" version="1"/>
+<node id="-363" lat="-9.3906132" lon="-121.4577865" version="1"/>
+<node id="-364" lat="-9.7282157" lon="-119.2546501" version="1"/>
+<node id="-365" lat="-8.9840074" lon="-117.1807721" version="1"/>
+<node id="-366" lat="-8.6689728" lon="-115.0000453" version="1"/>
+<node id="-367" lat="-8.7021990" lon="-112.8048901" version="1"/>
+<node id="-368" lat="-8.2841369" lon="-110.6496559" version="1"/>
+<node id="-369" lat="-8.7858743" lon="-108.4816063" version="1"/>
+<node id="-371" lat="-0.2324050" lon="-96.7960793" version="1"/>
+<node id="-372" lat="-0.4182933" lon="-96.1268491" version="1"/>
+<node id="-373" lat="-0.3018298" lon="-95.4340139" version="1"/>
+<node id="-374" lat="-0.3974622" lon="-94.7379975" version="1"/>
+<node id="-375" lat="-0.6714573" lon="-94.0998202" version="1"/>
+<node id="-376" lat="-0.8104935" lon="-93.4193699" version="1"/>
+<node id="-377" lat="-0.9206849" lon="-92.7352940" version="1"/>
+<node id="-379" lat="-59.2934769" lon="-59.0714015" version="1"/>
+<node id="-380" lat="-59.2360916" lon="-59.0378243" version="1"/>
+<node id="-381" lat="-59.1689068" lon="-59.0425215" version="1"/>
+<node id="-382" lat="-59.1046684" lon="-59.0222907" version="1"/>
+<node id="-383" lat="-59.0384008" lon="-59.0302321" version="1"/>
+<node id="-384" lat="-58.9756040" lon="-59.0528379" version="1"/>
+<node id="-385" lat="-58.9103856" lon="-59.0391533" version="1"/>
+<node id="-386" lat="-58.1211680" lon="-56.6703337" version="1"/>
+<node id="-387" lat="-56.9839492" lon="-54.4709879" version="1"/>
+<node id="-388" lat="-56.6392902" lon="-52.0284254" version="1"/>
+<node id="-389" lat="-56.4297126" lon="-49.5705851" version="1"/>
+<node id="-390" lat="-54.7276300" lon="-47.7245954" version="1"/>
+<node id="-391" lat="-53.3321914" lon="-45.6371295" version="1"/>
+<node id="-392" lat="-52.9861437" lon="-43.1480411" version="1"/>
+<node id="-393" lat="-49.1243900" lon="-41.1416448" version="1"/>
+<node id="-394" lat="-46.1739604" lon="-42.1239313" version="1"/>
+<node id="-395" lat="-43.0287873" lon="-42.0567634" version="1"/>
+<node id="-396" lat="-40.1113204" lon="-40.8798978" version="1"/>
+<node id="-397" lat="-37.0258595" lon="-40.4789342" version="1"/>
+<node id="-398" lat="-34.1074407" lon="-39.4001976" version="1"/>
+<node id="-399" lat="-31.1651781" lon="-40.5166401" version="1"/>
+<node id="-401" lat="-7.5225523" lon="-105.0139398" version="1"/>
+<node id="-402" lat="-6.6781224" lon="-103.6997707" version="1"/>
+<node id="-403" lat="-5.4750852" lon="-102.6703973" version="1"/>
+<node id="-404" lat="-4.0024476" lon="-102.0888075" version="1"/>
+<node id="-405" lat="-3.0090183" lon="-100.8814563" version="1"/>
+<node id="-406" lat="-2.4066033" lon="-99.4386484" version="1"/>
+<node id="-407" lat="-1.2603509" lon="-98.3979297" version="1"/>
+<node id="-409" lat="-0.9000976" lon="-90.4660923" version="1"/>
+<node id="-410" lat="-0.4182301" lon="-88.9649927" version="1"/>
+<node id="-411" lat="0.6300490" lon="-87.7923158" version="1"/>
+<node id="-412" lat="1.3401577" lon="-86.3888181" version="1"/>
+<node id="-413" lat="2.1621162" lon="-85.0468753" version="1"/>
+<node id="-414" lat="2.3281015" lon="-83.4819872" version="1"/>
+<node id="-415" lat="3.1405843" lon="-82.1790599" version="1"/>
+<node id="-417" lat="2.8774731" lon="-78.4107053" version="1"/>
+<node id="-418" lat="1.2474161" lon="-76.1945826" version="1"/>
+<node id="-419" lat="-0.3089792" lon="-73.8961249" version="1"/>
+<node id="-420" lat="-1.0133638" lon="-71.2111451" version="1"/>
+<node id="-421" lat="-1.8910771" lon="-68.5679558" version="1"/>
+<node id="-422" lat="-3.3664801" lon="-66.2057499" version="1"/>
+<node id="-423" lat="-3.2770909" lon="-63.4050564" version="1"/>
+<node id="-424" lat="-4.7457908" lon="-60.8285308" version="1"/>
+<node id="-425" lat="-5.3950673" lon="-60.6600413" version="1"/>
+<node id="-426" lat="-6.0196450" lon="-60.4453554" version="1"/>
+<node id="-427" lat="-6.5823167" lon="-60.0995405" version="1"/>
+<node id="-428" lat="-7.2115577" lon="-59.8976588" version="1"/>
+<node id="-429" lat="-7.7250153" lon="-59.4816519" version="1"/>
+<node id="-430" lat="-8.3254242" lon="-59.1959148" version="1"/>
+<node id="-431" lat="-10.3002743" lon="-57.4591160" version="1"/>
+<node id="-432" lat="-12.0275742" lon="-56.1478684" version="1"/>
+<node id="-433" lat="-12.8971369" lon="-54.1828833" version="1"/>
+<node id="-434" lat="-13.8343116" lon="-52.2492314" version="1"/>
+<node id="-435" lat="-15.2713874" lon="-50.6230781" version="1"/>
+<node id="-436" lat="-16.9655724" lon="-49.2668706" version="1"/>
+<node id="-437" lat="-18.1525153" lon="-47.4185432" version="1"/>
+<node id="-438" lat="-19.5755342" lon="-45.1641505" version="1"/>
+<node id="-439" lat="-20.5317984" lon="-45.0990068" version="1"/>
+<node id="-440" lat="-21.4637046" lon="-44.8065088" version="1"/>
+<node id="-441" lat="-22.2144941" lon="-44.1817535" version="1"/>
+<node id="-442" lat="-23.1730942" lon="-44.1548188" version="1"/>
+<node id="-443" lat="-24.1253401" lon="-44.0413841" version="1"/>
+<node id="-444" lat="-24.8977720" lon="-43.4502048" version="1"/>
+<node id="-445" lat="-26.0201304" lon="-42.7556835" version="1"/>
+<node id="-446" lat="-26.1355746" lon="-42.3239223" version="1"/>
+<node id="-447" lat="-26.3541050" lon="-41.9294336" version="1"/>
+<node id="-448" lat="-26.6879993" lon="-41.6262975" version="1"/>
+<node id="-449" lat="-27.0324983" lon="-41.3513542" version="1"/>
+<node id="-450" lat="-27.3936116" lon="-41.0986281" version="1"/>
+<node id="-451" lat="-27.7722959" lon="-40.8546785" version="1"/>
+<node id="-453" lat="-81.2479630" lon="-44.7380877" version="1"/>
+<node id="-454" lat="-77.4968773" lon="-45.5235303" version="1"/>
+<node id="-455" lat="-74.0185979" lon="-47.1327667" version="1"/>
+<node id="-456" lat="-70.5595344" lon="-48.7829026" version="1"/>
+<node id="-457" lat="-68.2592866" lon="-51.8599564" version="1"/>
+<node id="-458" lat="-65.5735271" lon="-54.6069721" version="1"/>
+<node id="-459" lat="-62.2316713" lon="-56.5268407" version="1"/>
+<node id="-461" lat="26.5880153" lon="-74.3139592" version="1"/>
+<node id="-462" lat="27.3058908" lon="-75.2225825" version="1"/>
+<node id="-463" lat="27.7416381" lon="-76.3224437" version="1"/>
+<node id="-464" lat="28.5846597" lon="-77.1524346" version="1"/>
+<node id="-465" lat="29.4948276" lon="-77.8983602" version="1"/>
+<node id="-466" lat="30.2757016" lon="-78.7787273" version="1"/>
+<node id="-467" lat="31.4088535" lon="-79.1187749" version="1"/>
+<node id="-468" lat="35.6754336" lon="-79.5823208" version="1"/>
+<node id="-469" lat="38.8447529" lon="-78.8068992" version="1"/>
+<node id="-470" lat="41.6015291" lon="-77.0815578" version="1"/>
+<node id="-471" lat="44.5223681" lon="-75.6514119" version="1"/>
+<node id="-472" lat="47.0707840" lon="-73.7059591" version="1"/>
+<node id="-473" lat="49.3157604" lon="-71.4170092" version="1"/>
+<node id="-474" lat="52.0115939" lon="-69.6866452" version="1"/>
+<node id="-475" lat="55.5763544" lon="-69.9731742" version="1"/>
+<node id="-476" lat="57.1190778" lon="-72.0190090" version="1"/>
+<node id="-477" lat="58.5264349" lon="-74.1792638" version="1"/>
+<node id="-478" lat="59.2234034" lon="-76.6615188" version="1"/>
+<node id="-479" lat="59.2988119" lon="-79.2589284" version="1"/>
+<node id="-480" lat="60.3969272" lon="-81.6140008" version="1"/>
+<node id="-481" lat="61.4920936" lon="-83.9489144" version="1"/>
+<node id="-483" lat="59.1546455" lon="-105.9726433" version="1"/>
+<node id="-484" lat="62.9156016" lon="-106.1100346" version="1"/>
+<node id="-485" lat="66.7082585" lon="-105.7152559" version="1"/>
+<node id="-486" lat="70.1731339" lon="-104.1231706" version="1"/>
+<node id="-487" lat="73.9141440" lon="-104.3790934" version="1"/>
+<node id="-488" lat="77.5399509" lon="-105.3352199" version="1"/>
+<node id="-489" lat="81.2397985" lon="-106.2469151" version="1"/>
+<node id="-491" lat="22.8568785" lon="-74.0520935" version="1"/>
+<node id="-492" lat="20.1227829" lon="-75.3459890" version="1"/>
+<node id="-493" lat="18.1039167" lon="-77.5906217" version="1"/>
+<node id="-494" lat="15.6683493" lon="-79.3744962" version="1"/>
+<node id="-495" lat="12.7163291" lon="-79.4084712" version="1"/>
+<node id="-496" lat="9.8177375" lon="-79.9685997" version="1"/>
+<node id="-497" lat="6.8427152" lon="-79.9946339" version="1"/>
+<node id="-499" lat="55.1874767" lon="-105.1469438" version="1"/>
+<node id="-500" lat="55.1852878" lon="-104.2474191" version="1"/>
+<node id="-501" lat="55.4878591" lon="-103.3930501" version="1"/>
+<node id="-502" lat="55.4938194" lon="-102.4867056" version="1"/>
+<node id="-503" lat="55.1376732" lon="-101.6452009" version="1"/>
+<node id="-504" lat="55.1028808" lon="-100.7320963" version="1"/>
+<node id="-505" lat="54.5154644" lon="-100.0420393" version="1"/>
+<node id="-507" lat="25.5420756" lon="-72.3078642" version="1"/>
+<node id="-508" lat="25.7120530" lon="-71.1477259" version="1"/>
+<node id="-509" lat="25.3629156" lon="-70.0448747" version="1"/>
+<node id="-510" lat="25.2433453" lon="-68.8942745" version="1"/>
+<node id="-511" lat="25.2543136" lon="-67.7395335" version="1"/>
+<node id="-512" lat="25.0592861" lon="-66.6013282" version="1"/>
+<node id="-513" lat="24.7494822" lon="-65.4921799" version="1"/>
+<node id="-514" lat="26.5611038" lon="-62.2178571" version="1"/>
+<node id="-515" lat="28.7887793" lon="-60.3067417" version="1"/>
+<node id="-516" lat="31.5052413" lon="-59.0083192" version="1"/>
+<node id="-517" lat="33.3581490" lon="-56.6351777" version="1"/>
+<node id="-518" lat="33.8829671" lon="-53.6378048" version="1"/>
+<node id="-519" lat="35.4838982" lon="-51.0500068" version="1"/>
+<node id="-520" lat="37.8822479" lon="-49.2102294" version="1"/>
+<node id="-521" lat="39.6193275" lon="-46.5673637" version="1"/>
+<node id="-522" lat="39.6394414" lon="-46.3979289" version="1"/>
+<node id="-523" lat="39.6431392" lon="-46.2249758" version="1"/>
+<node id="-524" lat="39.5863433" lon="-46.0615724" version="1"/>
+<node id="-525" lat="39.5991101" lon="-45.8925829" version="1"/>
+<node id="-526" lat="39.6248176" lon="-45.7250730" version="1"/>
+<node id="-527" lat="39.6441274" lon="-45.5567588" version="1"/>
+<node id="-528" lat="40.8340066" lon="-44.3821185" version="1"/>
+<node id="-529" lat="42.0193948" lon="-43.3824765" version="1"/>
+<node id="-530" lat="43.0258140" lon="-42.1710955" version="1"/>
+<node id="-531" lat="44.3879359" lon="-41.3805595" version="1"/>
+<node id="-532" lat="45.5390155" lon="-40.3016538" version="1"/>
+<node id="-533" lat="46.2267011" lon="-38.8817558" version="1"/>
+<node id="-534" lat="46.9950292" lon="-37.5307799" version="1"/>
+<node id="-535" lat="47.1413940" lon="-33.4719558" version="1"/>
+<node id="-536" lat="45.5775997" lon="-31.0065015" version="1"/>
+<node id="-537" lat="44.3175401" lon="-28.4072794" version="1"/>
+<node id="-538" lat="42.9673981" lon="-25.8536893" version="1"/>
+<node id="-539" lat="41.7773116" lon="-23.1866402" version="1"/>
+<node id="-540" lat="39.8676016" lon="-20.9770102" version="1"/>
+<node id="-541" lat="38.2373919" lon="-18.5722782" version="1"/>
+<node id="-542" lat="38.5602701" lon="-13.9755236" version="1"/>
+<node id="-543" lat="40.5779682" lon="-12.7249074" version="1"/>
+<node id="-544" lat="41.3929457" lon="-10.5126619" version="1"/>
+<node id="-545" lat="42.8171988" lon="-8.6339064" version="1"/>
+<node id="-546" lat="44.5388537" lon="-6.9902181" version="1"/>
+<node id="-547" lat="46.7793699" lon="-6.1865430" version="1"/>
+<node id="-548" lat="48.4474214" lon="-4.5494062" version="1"/>
+<node id="-549" lat="50.9327540" lon="-2.8026777" version="1"/>
+<node id="-550" lat="52.0327374" lon="-2.5301061" version="1"/>
+<node id="-551" lat="53.1221723" lon="-2.2810758" version="1"/>
+<node id="-552" lat="54.1501645" lon="-1.8427646" version="1"/>
+<node id="-553" lat="55.1820545" lon="-2.3050738" version="1"/>
+<node id="-554" lat="56.3127298" lon="-2.2950661" version="1"/>
+<node id="-555" lat="57.3466367" lon="-2.6936061" version="1"/>
+<node id="-556" lat="59.5226499" lon="-2.1665382" version="1"/>
+<node id="-557" lat="60.5288789" lon="-1.2954554" version="1"/>
+<node id="-558" lat="61.6172757" lon="-0.5206830" version="1"/>
+<node id="-559" lat="62.5258466" lon="0.4587958" version="1"/>
+<node id="-560" lat="63.4005642" lon="1.4663094" version="1"/>
+<node id="-561" lat="64.2390215" lon="2.5041938" version="1"/>
+<node id="-562" lat="65.3170516" lon="3.2938050" version="1"/>
+<node id="-564" lat="-27.7667688" lon="-38.1609064" version="1"/>
+<node id="-565" lat="-27.7925885" lon="-35.8308904" version="1"/>
+<node id="-566" lat="-27.3864531" lon="-33.4769698" version="1"/>
+<node id="-567" lat="-28.0657256" lon="-31.1868874" version="1"/>
+<node id="-568" lat="-29.1647599" lon="-29.0960219" version="1"/>
+<node id="-569" lat="-29.6238287" lon="-26.7789439" version="1"/>
+<node id="-570" lat="-29.9542827" lon="-24.4638669" version="1"/>
+<node id="-572" lat="-11.3984301" lon="-8.6354593" version="1"/>
+<node id="-573" lat="-12.5305295" lon="-6.9700543" version="1"/>
+<node id="-574" lat="-12.8527540" lon="-4.9735332" version="1"/>
+<node id="-575" lat="-13.8242561" lon="-3.1998058" version="1"/>
+<node id="-576" lat="-14.6640126" lon="-1.4056179" version="1"/>
+<node id="-577" lat="-14.8443066" lon="0.5671455" version="1"/>
+<node id="-578" lat="-15.2143129" lon="2.4866998" version="1"/>
+<node id="-579" lat="-17.7726124" lon="4.8206869" version="1"/>
+<node id="-580" lat="-19.6036461" lon="5.6630290" version="1"/>
+<node id="-581" lat="-21.4946647" lon="6.3812625" version="1"/>
+<node id="-582" lat="-23.5063692" lon="6.5930537" version="1"/>
+<node id="-583" lat="-25.5327302" lon="6.5364147" version="1"/>
+<node id="-584" lat="-27.4980967" lon="7.0330848" version="1"/>
+<node id="-585" lat="-29.5094402" lon="7.1529718" version="1"/>
+<node id="-586" lat="-32.0852930" lon="7.3513248" version="1"/>
+<node id="-587" lat="-32.6748027" lon="7.7395401" version="1"/>
+<node id="-588" lat="-33.1346983" lon="8.2756655" version="1"/>
+<node id="-589" lat="-33.5466692" lon="8.8494374" version="1"/>
+<node id="-590" lat="-33.8304228" lon="9.4943502" version="1"/>
+<node id="-591" lat="-34.2577867" lon="10.0545187" version="1"/>
+<node id="-592" lat="-34.4060503" lon="10.7493068" version="1"/>
+<node id="-593" lat="-33.5281999" lon="13.5910246" version="1"/>
+<node id="-594" lat="-33.1418423" lon="16.1290179" version="1"/>
+<node id="-595" lat="-32.6199640" lon="18.6025647" version="1"/>
+<node id="-596" lat="-32.3046283" lon="21.1108219" version="1"/>
+<node id="-597" lat="-32.5625313" lon="23.7019336" version="1"/>
+<node id="-598" lat="-31.8280211" lon="26.2001065" version="1"/>
+<node id="-599" lat="-30.7832485" lon="28.5331317" version="1"/>
+<node id="-601" lat="-12.7598343" lon="-10.7016872" version="1"/>
+<node id="-602" lat="-15.3179177" lon="-12.3143306" version="1"/>
+<node id="-603" lat="-17.6424145" lon="-14.1956509" version="1"/>
+<node id="-604" lat="-19.9577804" lon="-16.0881974" version="1"/>
+<node id="-605" lat="-22.5602125" lon="-17.5382195" version="1"/>
+<node id="-606" lat="-24.8793994" lon="-19.4081363" version="1"/>
+<node id="-607" lat="-27.3596185" lon="-21.0743287" version="1"/>
+<node id="-609" lat="55.7554873" lon="-98.2053346" version="1"/>
+<node id="-610" lat="57.0380465" lon="-96.7682053" version="1"/>
+<node id="-611" lat="58.4026718" lon="-95.3801091" version="1"/>
+<node id="-612" lat="59.1107402" lon="-93.5669206" version="1"/>
+<node id="-613" lat="60.3950921" lon="-92.1024777" version="1"/>
+<node id="-614" lat="61.0611357" lon="-90.2720300" version="1"/>
+<node id="-615" lat="61.1770167" lon="-88.3449561" version="1"/>
+<node id="-617" lat="-32.0336341" lon="31.7479891" version="1"/>
+<node id="-618" lat="-34.5896046" lon="31.8864740" version="1"/>
+<node id="-619" lat="-37.0936388" lon="32.5068166" version="1"/>
+<node id="-620" lat="-39.6409530" lon="32.0991371" version="1"/>
+<node id="-621" lat="-42.1460108" lon="32.6469804" version="1"/>
+<node id="-622" lat="-44.3003729" lon="34.0377250" version="1"/>
+<node id="-623" lat="-46.7835424" lon="34.5289243" version="1"/>
+<node id="-624" lat="-49.0540437" lon="36.7383528" version="1"/>
+<node id="-625" lat="-49.3511553" lon="38.0405723" version="1"/>
+<node id="-626" lat="-49.8268223" lon="39.2951563" version="1"/>
+<node id="-627" lat="-49.8348409" lon="40.6368625" version="1"/>
+<node id="-628" lat="-50.3243515" lon="41.8860964" version="1"/>
+<node id="-629" lat="-51.2208126" lon="42.8843767" version="1"/>
+<node id="-630" lat="-51.6674115" lon="44.1345765" version="1"/>
+<node id="-631" lat="-56.3918295" lon="44.1557082" version="1"/>
+<node id="-632" lat="-60.5667669" lon="44.0385487" version="1"/>
+<node id="-633" lat="-64.3365411" lon="42.2052843" version="1"/>
+<node id="-634" lat="-68.4764223" lon="41.5469230" version="1"/>
+<node id="-635" lat="-72.5223826" lon="42.6939885" version="1"/>
+<node id="-636" lat="-76.6854691" lon="43.2891907" version="1"/>
+<node id="-637" lat="-80.9026646" lon="43.1590364" version="1"/>
+<node id="-639" lat="27.6001607" lon="14.2632299" version="1"/>
+<node id="-640" lat="28.7041118" lon="13.7171860" version="1"/>
+<node id="-641" lat="29.9307506" lon="13.6718727" version="1"/>
+<node id="-642" lat="31.1576611" lon="13.7091119" version="1"/>
+<node id="-643" lat="32.3180872" lon="13.3475444" version="1"/>
+<node id="-644" lat="33.4708547" lon="12.9622565" version="1"/>
+<node id="-645" lat="34.6656554" lon="12.6081314" version="1"/>
+<node id="-646" lat="37.7647134" lon="15.1437453" version="1"/>
+<node id="-647" lat="40.3949306" lon="16.5753627" version="1"/>
+<node id="-648" lat="41.7585565" lon="19.2289916" version="1"/>
+<node id="-649" lat="43.9694792" lon="21.2322498" version="1"/>
+<node id="-650" lat="45.5392731" lon="23.7775982" version="1"/>
+<node id="-651" lat="47.5345344" lon="26.0051492" version="1"/>
+<node id="-652" lat="50.1045646" lon="27.5110658" version="1"/>
+<node id="-653" lat="53.6958705" lon="28.3656542" version="1"/>
+<node id="-654" lat="54.8274070" lon="28.0274298" version="1"/>
+<node id="-655" lat="56.0124718" lon="28.1986429" version="1"/>
+<node id="-656" lat="57.1634981" lon="27.8687477" version="1"/>
+<node id="-657" lat="58.2895267" lon="27.5828153" version="1"/>
+<node id="-658" lat="59.4508601" lon="27.5511511" version="1"/>
+<node id="-659" lat="60.6065504" lon="27.6261337" version="1"/>
+<node id="-661" lat="20.7379776" lon="36.3700249" version="1"/>
+<node id="-662" lat="19.2875204" lon="37.1928512" version="1"/>
+<node id="-663" lat="17.6381397" lon="37.4341277" version="1"/>
+<node id="-664" lat="16.0090739" lon="37.7874203" version="1"/>
+<node id="-665" lat="14.6175359" lon="38.6633210" version="1"/>
+<node id="-666" lat="13.0825526" lon="39.2527327" version="1"/>
+<node id="-667" lat="11.7216527" lon="40.2263206" version="1"/>
+<node id="-669" lat="7.8430044" lon="39.1575654" version="1"/>
+<node id="-670" lat="5.6645393" lon="37.6636169" version="1"/>
+<node id="-671" lat="3.2475473" lon="36.4898626" version="1"/>
+<node id="-672" lat="1.4196310" lon="34.5205298" version="1"/>
+<node id="-673" lat="-0.9572679" lon="33.3413117" version="1"/>
+<node id="-674" lat="-3.4543628" lon="32.4442497" version="1"/>
+<node id="-675" lat="-5.7193857" lon="31.0695110" version="1"/>
+<node id="-676" lat="-9.5460251" lon="30.1989716" version="1"/>
+<node id="-677" lat="-11.0544927" lon="31.0550720" version="1"/>
+<node id="-678" lat="-12.7698351" lon="31.2878086" version="1"/>
+<node id="-679" lat="-14.4535171" lon="31.6900282" version="1"/>
+<node id="-680" lat="-15.8082403" lon="32.8313943" version="1"/>
+<node id="-681" lat="-16.6561683" lon="34.3867109" version="1"/>
+<node id="-682" lat="-18.0979394" lon="35.3673052" version="1"/>
+<node id="-683" lat="-20.8212463" lon="35.3405886" version="1"/>
+<node id="-684" lat="-21.8284179" lon="34.2959703" version="1"/>
+<node id="-685" lat="-23.1188311" lon="33.6100364" version="1"/>
+<node id="-686" lat="-24.5545523" lon="33.3373167" version="1"/>
+<node id="-687" lat="-25.7463259" lon="32.5540491" version="1"/>
+<node id="-688" lat="-26.9910166" lon="31.8579333" version="1"/>
+<node id="-689" lat="-28.2854097" lon="31.2543457" version="1"/>
+<node id="-691" lat="24.9839150" lon="16.9482227" version="1"/>
+<node id="-692" lat="24.2101541" lon="19.5828498" version="1"/>
+<node id="-693" lat="24.2227971" lon="22.3052513" version="1"/>
+<node id="-694" lat="24.3204563" lon="25.0259300" version="1"/>
+<node id="-695" lat="23.3065216" lon="27.5258771" version="1"/>
+<node id="-696" lat="23.2038212" lon="30.2216612" version="1"/>
+<node id="-697" lat="22.2234057" lon="32.7307794" version="1"/>
+<node id="-699" lat="66.4770552" lon="7.2389024" version="1"/>
+<node id="-700" lat="66.9238008" lon="10.2474882" version="1"/>
+<node id="-701" lat="66.4121818" lon="13.2548426" version="1"/>
+<node id="-702" lat="65.3790638" lon="16.1251389" version="1"/>
+<node id="-703" lat="64.7225377" lon="19.0658814" version="1"/>
+<node id="-704" lat="63.3800242" lon="21.7634082" version="1"/>
+<node id="-705" lat="63.0852186" lon="24.7876609" version="1"/>
+<node id="-707" lat="82.7310195" lon="2.9972355" version="1"/>
+<node id="-708" lat="80.3869963" lon="2.4756688" version="1"/>
+<node id="-709" lat="77.9602717" lon="2.7679661" version="1"/>
+<node id="-710" lat="75.6061186" lon="2.1103998" version="1"/>
+<node id="-711" lat="73.3748383" lon="3.0116104" version="1"/>
+<node id="-712" lat="71.0852905" lon="3.7523960" version="1"/>
+<node id="-713" lat="68.6415770" lon="3.4523725" version="1"/>
+<node id="-715" lat="8.9721034" lon="42.7684194" version="1"/>
+<node id="-716" lat="8.5426225" lon="45.2029149" version="1"/>
+<node id="-717" lat="7.9693813" lon="47.6019060" version="1"/>
+<node id="-718" lat="6.8022832" lon="49.7748409" version="1"/>
+<node id="-719" lat="7.7356827" lon="52.1128810" version="1"/>
+<node id="-720" lat="7.7262653" lon="54.6303356" version="1"/>
+<node id="-721" lat="7.7865189" lon="57.1206805" version="1"/>
+<node id="-722" lat="9.3601200" lon="60.8171874" version="1"/>
+<node id="-723" lat="10.9200449" lon="62.7519312" version="1"/>
+<node id="-724" lat="12.6522938" lon="64.5122646" version="1"/>
+<node id="-725" lat="14.8002109" lon="65.7312445" version="1"/>
+<node id="-726" lat="16.7171310" lon="67.2631359" version="1"/>
+<node id="-727" lat="18.8402134" lon="68.4934997" version="1"/>
+<node id="-728" lat="20.8659886" lon="69.8813448" version="1"/>
+<node id="-729" lat="23.1059998" lon="71.4870635" version="1"/>
+<node id="-730" lat="23.0553574" lon="72.0589311" version="1"/>
+<node id="-731" lat="22.9828477" lon="72.6435450" version="1"/>
+<node id="-732" lat="23.1800680" lon="73.1986442" version="1"/>
+<node id="-733" lat="23.1188139" lon="73.7754114" version="1"/>
+<node id="-734" lat="23.1926150" lon="74.3507078" version="1"/>
+<node id="-735" lat="23.2242112" lon="74.9377409" version="1"/>
+<node id="-736" lat="26.3541955" lon="77.9071930" version="1"/>
+<node id="-737" lat="29.2048444" lon="80.3728782" version="1"/>
+<node id="-738" lat="32.5410943" lon="82.1269911" version="1"/>
+<node id="-739" lat="35.8355917" lon="83.9583189" version="1"/>
+<node id="-740" lat="39.2398665" lon="85.5629192" version="1"/>
+<node id="-741" lat="42.6263394" lon="87.2047568" version="1"/>
+<node id="-742" lat="46.4718147" lon="87.3966484" version="1"/>
+<node id="-744" lat="-58.5212210" lon="72.2250791" version="1"/>
+<node id="-745" lat="-55.8160939" lon="72.3002391" version="1"/>
+<node id="-746" lat="-53.6178068" lon="73.7559799" version="1"/>
+<node id="-747" lat="-51.4163041" lon="75.2068533" version="1"/>
+<node id="-748" lat="-49.0754625" lon="76.5505081" version="1"/>
+<node id="-749" lat="-46.3941236" lon="76.8593274" version="1"/>
+<node id="-750" lat="-44.6320883" lon="78.8868355" version="1"/>
+<node id="-751" lat="-42.1146870" lon="80.3574470" version="1"/>
+<node id="-752" lat="-42.0488435" lon="80.5928285" version="1"/>
+<node id="-753" lat="-41.9733800" lon="80.8242237" version="1"/>
+<node id="-754" lat="-41.8155961" lon="81.0095415" version="1"/>
+<node id="-755" lat="-41.7097300" lon="81.2308673" version="1"/>
+<node id="-756" lat="-41.6983255" lon="81.4759442" version="1"/>
+<node id="-757" lat="-41.6949811" lon="81.7163844" version="1"/>
+<node id="-758" lat="-44.5638883" lon="84.0748251" version="1"/>
+<node id="-759" lat="-46.6599711" lon="86.9604576" version="1"/>
+<node id="-760" lat="-49.2362031" lon="89.4779949" version="1"/>
+<node id="-761" lat="-50.5777485" lon="92.8209309" version="1"/>
+<node id="-762" lat="-52.8149430" lon="95.6507264" version="1"/>
+<node id="-763" lat="-53.8870574" lon="99.0950482" version="1"/>
+<node id="-764" lat="-55.2081141" lon="102.4517988" version="1"/>
+<node id="-765" lat="-55.2155045" lon="106.1844711" version="1"/>
+<node id="-766" lat="-55.1715827" lon="106.3036836" version="1"/>
+<node id="-767" lat="-55.0923902" lon="106.4035929" version="1"/>
+<node id="-768" lat="-55.0409651" lon="106.5202496" version="1"/>
+<node id="-769" lat="-54.9921320" lon="106.6398764" version="1"/>
+<node id="-770" lat="-54.9018945" lon="106.7323557" version="1"/>
+<node id="-771" lat="-54.8825941" lon="106.8584019" version="1"/>
+<node id="-772" lat="-53.5520294" lon="107.2829034" version="1"/>
+<node id="-773" lat="-52.4597700" lon="108.0262582" version="1"/>
+<node id="-774" lat="-51.1793116" lon="108.2684066" version="1"/>
+<node id="-775" lat="-49.9507361" lon="108.7029312" version="1"/>
+<node id="-776" lat="-49.1145466" lon="109.7148126" version="1"/>
+<node id="-777" lat="-48.0474430" lon="110.4792775" version="1"/>
+<node id="-778" lat="-46.9984027" lon="111.2572658" version="1"/>
+<node id="-780" lat="-64.2128330" lon="69.8719521" version="1"/>
+<node id="-781" lat="-67.2586511" lon="68.7347564" version="1"/>
+<node id="-782" lat="-70.5298986" lon="68.5507166" version="1"/>
+<node id="-783" lat="-73.7459059" lon="69.1769977" version="1"/>
+<node id="-784" lat="-76.6939039" lon="67.8440747" version="1"/>
+<node id="-785" lat="-79.8525621" lon="67.1438929" version="1"/>
+<node id="-786" lat="-82.0500760" lon="64.7108189" version="1"/>
+<node id="-788" lat="-60.9516159" lon="70.9786569" version="1"/>
+<node id="-789" lat="-60.9852369" lon="70.9837634" version="1"/>
+<node id="-790" lat="-61.0191555" lon="70.9801959" version="1"/>
+<node id="-791" lat="-61.0531475" lon="70.9829774" version="1"/>
+<node id="-792" lat="-61.0844631" lon="70.9963901" version="1"/>
+<node id="-793" lat="-61.1177464" lon="71.0036551" version="1"/>
+<node id="-794" lat="-61.1495827" lon="71.0161222" version="1"/>
+<node id="-796" lat="-44.1923858" lon="111.1301691" version="1"/>
+<node id="-797" lat="-42.4666640" lon="110.6275740" version="1"/>
+<node id="-798" lat="-40.7611615" lon="110.0213922" version="1"/>
+<node id="-799" lat="-39.2794122" lon="108.9818664" version="1"/>
+<node id="-800" lat="-37.5693153" lon="108.3395535" version="1"/>
+<node id="-801" lat="-35.7453473" lon="108.2388642" version="1"/>
+<node id="-802" lat="-33.9598143" lon="108.6413323" version="1"/>
+<node id="-803" lat="-29.6289312" lon="110.1877829" version="1"/>
+<node id="-804" lat="-27.6476466" lon="112.5146316" version="1"/>
+<node id="-805" lat="-25.2507708" lon="114.3828759" version="1"/>
+<node id="-806" lat="-22.6027861" lon="115.8740256" version="1"/>
+<node id="-807" lat="-21.2919515" lon="118.6486568" version="1"/>
+<node id="-808" lat="-19.1120313" lon="120.8084750" version="1"/>
+<node id="-809" lat="-17.8796443" lon="123.6353809" version="1"/>
+<node id="-810" lat="-15.0169539" lon="123.6574921" version="1"/>
+<node id="-811" lat="-13.7781463" lon="121.8499714" version="1"/>
+<node id="-812" lat="-12.8661631" lon="119.8844097" version="1"/>
+<node id="-813" lat="-11.7867502" lon="118.0055766" version="1"/>
+<node id="-814" lat="-10.7034713" lon="116.1233959" version="1"/>
+<node id="-815" lat="-9.5988033" lon="114.2536885" version="1"/>
+<node id="-816" lat="-8.2345696" lon="112.5639030" version="1"/>
+<node id="-817" lat="-4.8691015" lon="110.3614670" version="1"/>
+<node id="-818" lat="-2.8400887" lon="110.1679897" version="1"/>
+<node id="-819" lat="-0.9230653" lon="109.4581371" version="1"/>
+<node id="-820" lat="0.7790833" lon="108.3260770" version="1"/>
+<node id="-821" lat="2.7885419" lon="107.9141789" version="1"/>
+<node id="-822" lat="4.8011059" lon="108.3106261" version="1"/>
+<node id="-823" lat="6.7668010" lon="107.6916731" version="1"/>
+<node id="-825" lat="33.3323746" lon="102.8398204" version="1"/>
+<node id="-826" lat="31.2995106" lon="100.7396888" version="1"/>
+<node id="-827" lat="28.3735312" lon="100.1570132" version="1"/>
+<node id="-828" lat="26.0069448" lon="98.3403856" version="1"/>
+<node id="-829" lat="23.1683763" lon="97.3642746" version="1"/>
+<node id="-830" lat="20.9275011" lon="95.3670911" version="1"/>
+<node id="-831" lat="17.9363750" lon="95.6189933" version="1"/>
+<node id="-833" lat="13.9717068" lon="96.2175639" version="1"/>
+<node id="-834" lat="13.5837057" lon="98.0601802" version="1"/>
+<node id="-835" lat="12.7088623" lon="99.7071855" version="1"/>
+<node id="-836" lat="12.3945014" lon="101.5454331" version="1"/>
+<node id="-837" lat="11.7668368" lon="103.2901631" version="1"/>
+<node id="-838" lat="10.7497139" lon="104.8404879" version="1"/>
+<node id="-839" lat="9.5464300" lon="106.2609880" version="1"/>
+<node id="-841" lat="41.6400042" lon="102.4772521" version="1"/>
+<node id="-842" lat="40.7527562" lon="102.5850750" version="1"/>
+<node id="-843" lat="39.9222046" lon="102.9586970" version="1"/>
+<node id="-844" lat="39.0116982" lon="102.9783808" version="1"/>
+<node id="-845" lat="38.2005474" lon="103.3728414" version="1"/>
+<node id="-846" lat="37.4869699" lon="103.9245406" version="1"/>
+<node id="-847" lat="36.6739164" lon="104.3335100" version="1"/>
+<node id="-849" lat="48.7527586" lon="90.7498488" version="1"/>
+<node id="-850" lat="47.2922340" lon="92.0547621" version="1"/>
+<node id="-851" lat="46.3355071" lon="93.7977468" version="1"/>
+<node id="-852" lat="46.1511513" lon="95.7774779" version="1"/>
+<node id="-853" lat="45.6047549" lon="97.6211434" version="1"/>
+<node id="-854" lat="44.7772969" lon="99.3569328" version="1"/>
+<node id="-855" lat="43.8824649" lon="101.0752474" version="1"/>
+<node id="-857" lat="83.4308092" lon="105.0600425" version="1"/>
+<node id="-858" lat="81.8394400" lon="104.9388295" version="1"/>
+<node id="-859" lat="80.2673342" lon="105.2255817" version="1"/>
+<node id="-860" lat="78.7546490" lon="105.7408749" version="1"/>
+<node id="-861" lat="77.3395324" lon="105.0007009" version="1"/>
+<node id="-862" lat="75.7592508" lon="104.7702181" version="1"/>
+<node id="-863" lat="74.2140517" lon="104.3698116" version="1"/>
+<node id="-864" lat="70.1675905" lon="106.3181573" version="1"/>
+<node id="-865" lat="67.7886120" lon="108.2405344" version="1"/>
+<node id="-866" lat="66.6637071" lon="111.0993782" version="1"/>
+<node id="-867" lat="65.0126056" lon="113.6901816" version="1"/>
+<node id="-868" lat="63.2103566" lon="116.0945587" version="1"/>
+<node id="-869" lat="61.0351997" lon="118.1676779" version="1"/>
+<node id="-870" lat="58.9611127" lon="120.3661668" version="1"/>
+<node id="-871" lat="54.3164200" lon="119.7037244" version="1"/>
+<node id="-872" lat="52.3372903" lon="117.4129982" version="1"/>
+<node id="-873" lat="50.4096498" lon="115.0382541" version="1"/>
+<node id="-874" lat="47.8858266" lon="113.3103871" version="1"/>
+<node id="-875" lat="46.8162414" lon="110.4279379" version="1"/>
+<node id="-876" lat="46.1413181" lon="107.4284371" version="1"/>
+<node id="-877" lat="43.9831438" lon="105.2048383" version="1"/>
+<node id="-879" lat="-52.3092622" lon="138.7473231" version="1"/>
+<node id="-880" lat="-53.7523762" lon="138.4461365" version="1"/>
+<node id="-881" lat="-55.2238475" lon="138.6236490" version="1"/>
+<node id="-882" lat="-56.6983640" lon="138.4735181" version="1"/>
+<node id="-883" lat="-57.8847473" lon="137.5711006" version="1"/>
+<node id="-884" lat="-59.3143992" lon="137.1492496" version="1"/>
+<node id="-885" lat="-60.5627779" lon="136.3725164" version="1"/>
+<node id="-887" lat="-81.1515188" lon="149.7788031" version="1"/>
+<node id="-888" lat="-81.6792861" lon="149.9556846" version="1"/>
+<node id="-889" lat="-82.2361908" lon="149.9697008" version="1"/>
+<node id="-890" lat="-82.7897925" lon="150.0318654" version="1"/>
+<node id="-891" lat="-83.3523802" lon="150.0118096" version="1"/>
+<node id="-892" lat="-83.8953267" lon="150.1605251" version="1"/>
+<node id="-893" lat="-84.4484493" lon="150.0989889" version="1"/>
+<node id="-895" lat="-44.7802404" lon="113.9817007" version="1"/>
+<node id="-896" lat="-44.4066078" lon="116.3269775" version="1"/>
+<node id="-897" lat="-43.2776299" lon="118.4227788" version="1"/>
+<node id="-898" lat="-42.8959106" lon="120.7725160" version="1"/>
+<node id="-899" lat="-42.1421246" lon="123.0407426" version="1"/>
+<node id="-900" lat="-42.0776536" lon="125.4300708" version="1"/>
+<node id="-901" lat="-42.3871972" lon="127.7792780" version="1"/>
+<node id="-902" lat="-43.3369403" lon="131.4275196" version="1"/>
+<node id="-903" lat="-44.6815515" lon="132.2810375" version="1"/>
+<node id="-904" lat="-45.9027458" lon="133.2659829" version="1"/>
+<node id="-905" lat="-47.2350955" lon="134.0944015" version="1"/>
+<node id="-906" lat="-48.0181140" lon="135.4624967" version="1"/>
+<node id="-907" lat="-49.1263488" lon="136.5834866" version="1"/>
+<node id="-908" lat="-50.2743608" lon="137.6914659" version="1"/>
+<node id="-910" lat="34.6196402" lon="107.5615733" version="1"/>
+<node id="-911" lat="33.8880494" lon="110.7972628" version="1"/>
+<node id="-912" lat="31.8658395" lon="113.4993881" version="1"/>
+<node id="-913" lat="31.0321857" lon="116.7698369" version="1"/>
+<node id="-914" lat="29.1143438" lon="119.5010169" version="1"/>
+<node id="-915" lat="27.0646650" lon="122.1346984" version="1"/>
+<node id="-916" lat="26.0679679" lon="125.3211181" version="1"/>
+<node id="-918" lat="23.8149270" lon="149.2458128" version="1"/>
+<node id="-919" lat="21.9694585" lon="149.8589015" version="1"/>
+<node id="-920" lat="20.7242914" lon="151.4000247" version="1"/>
+<node id="-921" lat="18.9602976" lon="152.3021489" version="1"/>
+<node id="-922" lat="17.7074730" lon="153.7223026" version="1"/>
+<node id="-923" lat="16.3150291" lon="155.0058549" version="1"/>
+<node id="-924" lat="14.7363654" lon="156.0836050" version="1"/>
+<node id="-926" lat="-51.1783946" lon="140.8351277" version="1"/>
+<node id="-927" lat="-50.8723037" lon="142.5048303" version="1"/>
+<node id="-928" lat="-50.2914656" lon="144.1092623" version="1"/>
+<node id="-929" lat="-50.3875625" lon="145.8128881" version="1"/>
+<node id="-930" lat="-49.7537697" lon="147.4089101" version="1"/>
+<node id="-931" lat="-49.4723841" lon="149.1029590" version="1"/>
+<node id="-932" lat="-48.1975375" lon="150.2604277" version="1"/>
+<node id="-933" lat="-44.5796244" lon="150.9735510" version="1"/>
+<node id="-934" lat="-41.8001095" lon="150.9136686" version="1"/>
+<node id="-935" lat="-39.0537556" lon="151.3595080" version="1"/>
+<node id="-936" lat="-36.2843338" lon="151.0920480" version="1"/>
+<node id="-937" lat="-33.5262794" lon="150.9803370" version="1"/>
+<node id="-938" lat="-30.7941083" lon="151.3735100" version="1"/>
+<node id="-939" lat="-28.0636074" lon="151.9643751" version="1"/>
+<node id="-940" lat="-24.7787753" lon="151.9958872" version="1"/>
+<node id="-941" lat="-24.2489545" lon="152.4238552" version="1"/>
+<node id="-942" lat="-23.7124222" lon="152.8511209" version="1"/>
+<node id="-943" lat="-23.2914953" lon="153.3926406" version="1"/>
+<node id="-944" lat="-22.9520951" lon="153.9942984" version="1"/>
+<node id="-945" lat="-22.5175517" lon="154.5312869" version="1"/>
+<node id="-946" lat="-22.3699823" lon="155.2055036" version="1"/>
+<node id="-947" lat="-23.9186048" lon="158.7681741" version="1"/>
+<node id="-948" lat="-26.2876749" lon="161.2387392" version="1"/>
+<node id="-949" lat="-27.6481153" lon="164.3777347" version="1"/>
+<node id="-950" lat="-29.6155661" lon="167.1765251" version="1"/>
+<node id="-951" lat="-30.5155453" lon="170.4564055" version="1"/>
+<node id="-952" lat="-31.8241727" lon="173.5956845" version="1"/>
+<node id="-953" lat="-32.1957448" lon="177.0629185" version="1"/>
+<node id="-955" lat="26.8465298" lon="130.5093874" version="1"/>
+<node id="-956" lat="26.6379889" lon="130.1460025" version="1"/>
+<node id="-957" lat="26.3343277" lon="129.8600534" version="1"/>
+<node id="-958" lat="26.0364925" lon="129.5680411" version="1"/>
+<node id="-959" lat="25.8061741" lon="129.2145129" version="1"/>
+<node id="-960" lat="25.4733141" lon="128.9552196" version="1"/>
+<node id="-961" lat="25.2086117" lon="128.6226667" version="1"/>
+<node id="-963" lat="-63.9725739" lon="137.3475653" version="1"/>
+<node id="-964" lat="-65.9173949" lon="139.6296433" version="1"/>
+<node id="-965" lat="-68.8571890" lon="140.4856045" version="1"/>
+<node id="-966" lat="-71.1529722" lon="142.5115459" version="1"/>
+<node id="-967" lat="-74.0651927" lon="143.4173240" version="1"/>
+<node id="-968" lat="-76.5995942" lon="145.1138710" version="1"/>
+<node id="-969" lat="-78.5168559" lon="147.4481503" version="1"/>
+<node id="-971" lat="27.3807739" lon="133.1557569" version="1"/>
+<node id="-972" lat="26.6418986" lon="135.3796836" version="1"/>
+<node id="-973" lat="27.2467154" lon="137.6201698" version="1"/>
+<node id="-974" lat="27.0899356" lon="139.9355535" version="1"/>
+<node id="-975" lat="27.2730045" lon="142.2641401" version="1"/>
+<node id="-976" lat="26.4275061" lon="144.4415152" version="1"/>
+<node id="-977" lat="25.7080999" lon="146.6349007" version="1"/>
+<node id="-979" lat="12.1993197" lon="160.1768994" version="1"/>
+<node id="-980" lat="12.0904391" lon="163.1041250" version="1"/>
+<node id="-981" lat="12.5964939" lon="165.9317429" version="1"/>
+<node id="-982" lat="12.5684514" lon="168.8041510" version="1"/>
+<node id="-983" lat="13.2867140" lon="171.5798253" version="1"/>
+<node id="-984" lat="12.9933128" lon="174.4318745" version="1"/>
+<node id="-985" lat="13.2027084" lon="177.2574379" version="1"/>
+<node id="-987" lat="23.1477816" lon="52.4641667" version="1"/>
+<node id="-988" lat="40.4862163" lon="72.5196664" version="1"/>
+<node id="-989" lat="56.7314339" lon="103.2361145" version="1"/>
+<node id="-991" lat="6.1104721" lon="75.5186834" version="1"/>
 <way id="-6" version="1"><nd ref="-1"/><nd ref="-2"/><nd ref="-3"/><nd ref="-4"/><nd ref="-5"/><nd ref="-1"/><tag k="natural" v="water"/><tag k="water" v="sea"/><tag k="geological" v="tectonic_plate"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_cell"/><tag k="openmap:plate:id" v="plate-06"/><tag k="openmap:plate:crust" v="oceanic"/><tag k="openmap:continent" v="ocean"/><tag k="openmap:terrain:biome" v="ocean"/><tag k="openmap:env:elevation" v="-2878.8"/><tag k="openmap:env:temperature" v="-12.73"/><tag k="openmap:env:humidity" v="0.450"/><tag k="openmap:env:continentalness" v="0.000"/><tag k="openmap:env:slope" v="14.57"/><tag k="openmap:env:erosion" v="0.179"/><tag k="openmap:env:peaks" v="295.0"/><tag k="openmap:env:valleys" v="0.0"/><tag k="openmap:env:water_distance" v="0.0"/><tag k="openmap:env:flow" v="57.35"/><tag k="openmap:env:sunlight" v="0.310"/><tag k="openmap:env:aspect" v="261.5"/><tag k="openmap:env:latitude" v="-71.943"/><tag k="openmap:env:wind_speed" v="13.56"/><tag k="openmap:env:wind_direction" v="90.0"/><tag k="openmap:env:soil_fertility" v="0.450"/><tag k="openmap:env:bedrock" v="sedimentary"/></way>
 <way id="-12" version="1"><nd ref="-7"/><nd ref="-8"/><nd ref="-9"/><nd ref="-10"/><nd ref="-2"/><nd ref="-1"/><nd ref="-11"/><nd ref="-7"/><tag k="natural" v="water"/><tag k="water" v="sea"/><tag k="geological" v="tectonic_plate"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_cell"/><tag k="openmap:plate:id" v="plate-06"/><tag k="openmap:plate:crust" v="oceanic"/><tag k="openmap:continent" v="ocean"/><tag k="openmap:terrain:biome" v="ocean"/><tag k="openmap:env:elevation" v="-2532.5"/><tag k="openmap:env:temperature" v="0.84"/><tag k="openmap:env:humidity" v="0.672"/><tag k="openmap:env:continentalness" v="0.000"/><tag k="openmap:env:slope" v="35.28"/><tag k="openmap:env:erosion" v="0.403"/><tag k="openmap:env:peaks" v="325.8"/><tag k="openmap:env:valleys" v="0.0"/><tag k="openmap:env:water_distance" v="0.0"/><tag k="openmap:env:flow" v="84.11"/><tag k="openmap:env:sunlight" v="0.662"/><tag k="openmap:env:aspect" v="41.3"/><tag k="openmap:env:latitude" v="-48.549"/><tag k="openmap:env:wind_speed" v="11.75"/><tag k="openmap:env:wind_direction" v="270.0"/><tag k="openmap:env:soil_fertility" v="0.672"/><tag k="openmap:env:bedrock" v="sedimentary"/></way>
 <way id="-16" version="1"><nd ref="-13"/><nd ref="-14"/><nd ref="-3"/><nd ref="-2"/><nd ref="-10"/><nd ref="-15"/><nd ref="-13"/><tag k="natural" v="water"/><tag k="water" v="sea"/><tag k="geological" v="tectonic_plate"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_cell"/><tag k="openmap:plate:id" v="plate-09"/><tag k="openmap:plate:crust" v="oceanic"/><tag k="openmap:continent" v="ocean"/><tag k="openmap:terrain:biome" v="ocean"/><tag k="openmap:env:elevation" v="-3018.9"/><tag k="openmap:env:temperature" v="1.79"/><tag k="openmap:env:humidity" v="0.677"/><tag k="openmap:env:continentalness" v="0.000"/><tag k="openmap:env:slope" v="47.86"/><tag k="openmap:env:erosion" v="0.489"/><tag k="openmap:env:peaks" v="0.0"/><tag k="openmap:env:valleys" v="1300.3"/><tag k="openmap:env:water_distance" v="0.0"/><tag k="openmap:env:flow" v="83.68"/><tag k="openmap:env:sunlight" v="0.683"/><tag k="openmap:env:aspect" v="348.1"/><tag k="openmap:env:latitude" v="-46.913"/><tag k="openmap:env:wind_speed" v="11.57"/><tag k="openmap:env:wind_direction" v="270.0"/><tag k="openmap:env:soil_fertility" v="0.677"/><tag k="openmap:env:bedrock" v="sedimentary"/></way>
@@ -577,56 +941,56 @@
 <way id="-297" version="1"><nd ref="-273"/><nd ref="-277"/><nd ref="-284"/><nd ref="-296"/><nd ref="-274"/><nd ref="-273"/><tag k="natural" v="water"/><tag k="water" v="sea"/><tag k="geological" v="tectonic_plate"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_cell"/><tag k="openmap:plate:id" v="plate-02"/><tag k="openmap:plate:crust" v="oceanic"/><tag k="openmap:continent" v="ocean"/><tag k="openmap:terrain:biome" v="ocean"/><tag k="openmap:env:elevation" v="-3227.4"/><tag k="openmap:env:temperature" v="-12.07"/><tag k="openmap:env:humidity" v="0.450"/><tag k="openmap:env:continentalness" v="0.000"/><tag k="openmap:env:slope" v="19.09"/><tag k="openmap:env:erosion" v="0.199"/><tag k="openmap:env:peaks" v="0.0"/><tag k="openmap:env:valleys" v="757.7"/><tag k="openmap:env:water_distance" v="0.0"/><tag k="openmap:env:flow" v="65.22"/><tag k="openmap:env:sunlight" v="0.329"/><tag k="openmap:env:aspect" v="355.3"/><tag k="openmap:env:latitude" v="-70.818"/><tag k="openmap:env:wind_speed" v="13.50"/><tag k="openmap:env:wind_direction" v="90.0"/><tag k="openmap:env:soil_fertility" v="0.450"/><tag k="openmap:env:bedrock" v="sedimentary"/></way>
 <way id="-298" version="1"><nd ref="-259"/><nd ref="-258"/><nd ref="-287"/><nd ref="-283"/><nd ref="-259"/><tag k="natural" v="water"/><tag k="water" v="sea"/><tag k="geological" v="tectonic_plate"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_cell"/><tag k="openmap:plate:id" v="plate-11"/><tag k="openmap:plate:crust" v="oceanic"/><tag k="openmap:continent" v="ocean"/><tag k="openmap:terrain:biome" v="ocean"/><tag k="openmap:env:elevation" v="-3148.0"/><tag k="openmap:env:temperature" v="18.25"/><tag k="openmap:env:humidity" v="0.704"/><tag k="openmap:env:continentalness" v="0.000"/><tag k="openmap:env:slope" v="25.75"/><tag k="openmap:env:erosion" v="0.357"/><tag k="openmap:env:peaks" v="0.0"/><tag k="openmap:env:valleys" v="297.6"/><tag k="openmap:env:water_distance" v="0.0"/><tag k="openmap:env:flow" v="61.29"/><tag k="openmap:env:sunlight" v="0.948"/><tag k="openmap:env:aspect" v="194.6"/><tag k="openmap:env:latitude" v="-18.539"/><tag k="openmap:env:wind_speed" v="7.86"/><tag k="openmap:env:wind_direction" v="90.0"/><tag k="openmap:env:soil_fertility" v="0.704"/><tag k="openmap:env:bedrock" v="sedimentary"/></way>
 <way id="-299" version="1"><nd ref="-292"/><nd ref="-270"/><nd ref="-269"/><nd ref="-290"/><nd ref="-294"/><nd ref="-292"/><tag k="natural" v="water"/><tag k="water" v="sea"/><tag k="geological" v="tectonic_plate"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_cell"/><tag k="openmap:plate:id" v="plate-05"/><tag k="openmap:plate:crust" v="oceanic"/><tag k="openmap:continent" v="ocean"/><tag k="openmap:terrain:biome" v="ocean"/><tag k="openmap:env:elevation" v="-4018.9"/><tag k="openmap:env:temperature" v="0.97"/><tag k="openmap:env:humidity" v="0.666"/><tag k="openmap:env:continentalness" v="0.000"/><tag k="openmap:env:slope" v="10.52"/><tag k="openmap:env:erosion" v="0.238"/><tag k="openmap:env:peaks" v="0.0"/><tag k="openmap:env:valleys" v="121.1"/><tag k="openmap:env:water_distance" v="0.0"/><tag k="openmap:env:flow" v="67.88"/><tag k="openmap:env:sunlight" v="0.665"/><tag k="openmap:env:aspect" v="178.6"/><tag k="openmap:env:latitude" v="48.324"/><tag k="openmap:env:wind_speed" v="11.72"/><tag k="openmap:env:wind_direction" v="270.0"/><tag k="openmap:env:soil_fertility" v="0.666"/><tag k="openmap:env:bedrock" v="sedimentary"/></way>
-<way id="-303" version="1"><nd ref="-2"/><nd ref="-300"/><nd ref="-301"/><nd ref="-302"/><nd ref="-3"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.017"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-307" version="1"><nd ref="-3"/><nd ref="-304"/><nd ref="-305"/><nd ref="-306"/><nd ref="-4"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.499"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-314" version="1"><nd ref="-9"/><nd ref="-308"/><nd ref="-309"/><nd ref="-310"/><nd ref="-10"/><nd ref="-311"/><nd ref="-312"/><nd ref="-313"/><nd ref="-2"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.132"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
-<way id="-318" version="1"><nd ref="-8"/><nd ref="-315"/><nd ref="-316"/><nd ref="-317"/><nd ref="-9"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.149"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-322" version="1"><nd ref="-27"/><nd ref="-319"/><nd ref="-320"/><nd ref="-321"/><nd ref="-23"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.261"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-326" version="1"><nd ref="-22"/><nd ref="-323"/><nd ref="-324"/><nd ref="-325"/><nd ref="-9"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="0.119"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-330" version="1"><nd ref="-8"/><nd ref="-327"/><nd ref="-328"/><nd ref="-329"/><nd ref="-23"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-06"/><tag k="openmap:plate:relative_velocity" v="-0.576"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-334" version="1"><nd ref="-22"/><nd ref="-331"/><nd ref="-332"/><nd ref="-333"/><nd ref="-29"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="-0.127"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-338" version="1"><nd ref="-44"/><nd ref="-335"/><nd ref="-336"/><nd ref="-337"/><nd ref="-42"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="-0.151"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-348" version="1"><nd ref="-40"/><nd ref="-339"/><nd ref="-340"/><nd ref="-341"/><nd ref="-39"/><nd ref="-342"/><nd ref="-343"/><nd ref="-344"/><nd ref="-63"/><nd ref="-345"/><nd ref="-346"/><nd ref="-347"/><nd ref="-62"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-04"/><tag k="openmap:plate:relative_velocity" v="0.101"/><tag k="openmap:plate:boundary_segments" v="12"/></way>
-<way id="-352" version="1"><nd ref="-29"/><nd ref="-349"/><nd ref="-350"/><nd ref="-351"/><nd ref="-44"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.006"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-356" version="1"><nd ref="-42"/><nd ref="-353"/><nd ref="-354"/><nd ref="-355"/><nd ref="-59"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="-0.045"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-372" version="1"><nd ref="-59"/><nd ref="-357"/><nd ref="-358"/><nd ref="-359"/><nd ref="-60"/><nd ref="-360"/><nd ref="-361"/><nd ref="-362"/><nd ref="-57"/><nd ref="-363"/><nd ref="-364"/><nd ref="-365"/><nd ref="-55"/><nd ref="-366"/><nd ref="-367"/><nd ref="-368"/><nd ref="-56"/><nd ref="-369"/><nd ref="-370"/><nd ref="-371"/><nd ref="-62"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.099"/><tag k="openmap:plate:boundary_segments" v="20"/></way>
-<way id="-376" version="1"><nd ref="-67"/><nd ref="-373"/><nd ref="-374"/><nd ref="-375"/><nd ref="-40"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.074"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-386" version="1"><nd ref="-71"/><nd ref="-377"/><nd ref="-378"/><nd ref="-379"/><nd ref="-70"/><nd ref="-380"/><nd ref="-381"/><nd ref="-382"/><nd ref="-107"/><nd ref="-383"/><nd ref="-384"/><nd ref="-385"/><nd ref="-109"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="0.356"/><tag k="openmap:plate:boundary_segments" v="12"/></way>
-<way id="-390" version="1"><nd ref="-79"/><nd ref="-387"/><nd ref="-388"/><nd ref="-389"/><nd ref="-147"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-08"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.579"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-394" version="1"><nd ref="-71"/><nd ref="-391"/><nd ref="-392"/><nd ref="-393"/><nd ref="-59"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.303"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-398" version="1"><nd ref="-79"/><nd ref="-395"/><nd ref="-396"/><nd ref="-397"/><nd ref="-80"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="0.043"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-423" version="1"><nd ref="-71"/><nd ref="-399"/><nd ref="-400"/><nd ref="-401"/><nd ref="-90"/><nd ref="-402"/><nd ref="-403"/><nd ref="-404"/><nd ref="-106"/><nd ref="-405"/><nd ref="-406"/><nd ref="-407"/><nd ref="-121"/><nd ref="-408"/><nd ref="-409"/><nd ref="-410"/><nd ref="-124"/><nd ref="-411"/><nd ref="-412"/><nd ref="-413"/><nd ref="-123"/><nd ref="-414"/><nd ref="-415"/><nd ref="-416"/><nd ref="-156"/><nd ref="-417"/><nd ref="-418"/><nd ref="-419"/><nd ref="-155"/><nd ref="-420"/><nd ref="-421"/><nd ref="-422"/><nd ref="-180"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="-0.236"/><tag k="openmap:plate:boundary_segments" v="32"/></way>
-<way id="-427" version="1"><nd ref="-62"/><nd ref="-424"/><nd ref="-425"/><nd ref="-426"/><nd ref="-95"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.290"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-440" version="1"><nd ref="-98"/><nd ref="-428"/><nd ref="-429"/><nd ref="-430"/><nd ref="-130"/><nd ref="-431"/><nd ref="-432"/><nd ref="-433"/><nd ref="-128"/><nd ref="-434"/><nd ref="-435"/><nd ref="-436"/><nd ref="-126"/><nd ref="-437"/><nd ref="-438"/><nd ref="-439"/><nd ref="-137"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.318"/><tag k="openmap:plate:boundary_segments" v="16"/></way>
-<way id="-444" version="1"><nd ref="-98"/><nd ref="-441"/><nd ref="-442"/><nd ref="-443"/><nd ref="-95"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-04"/><tag k="openmap:plate:relative_velocity" v="0.012"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-448" version="1"><nd ref="-80"/><nd ref="-445"/><nd ref="-446"/><nd ref="-447"/><nd ref="-109"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="-0.378"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-458" version="1"><nd ref="-137"/><nd ref="-449"/><nd ref="-450"/><nd ref="-451"/><nd ref="-135"/><nd ref="-452"/><nd ref="-453"/><nd ref="-454"/><nd ref="-168"/><nd ref="-455"/><nd ref="-456"/><nd ref="-457"/><nd ref="-169"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-07"/><tag k="openmap:plate:relative_velocity" v="0.366"/><tag k="openmap:plate:boundary_segments" v="12"/></way>
-<way id="-468" version="1"><nd ref="-160"/><nd ref="-459"/><nd ref="-460"/><nd ref="-461"/><nd ref="-159"/><nd ref="-462"/><nd ref="-463"/><nd ref="-464"/><nd ref="-179"/><nd ref="-465"/><nd ref="-466"/><nd ref="-467"/><nd ref="-178"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="0.316"/><tag k="openmap:plate:boundary_segments" v="12"/></way>
-<way id="-472" version="1"><nd ref="-162"/><nd ref="-469"/><nd ref="-470"/><nd ref="-471"/><nd ref="-163"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="0.253"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-482" version="1"><nd ref="-163"/><nd ref="-473"/><nd ref="-474"/><nd ref="-475"/><nd ref="-164"/><nd ref="-476"/><nd ref="-477"/><nd ref="-478"/><nd ref="-166"/><nd ref="-479"/><nd ref="-480"/><nd ref="-481"/><nd ref="-137"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-07"/><tag k="openmap:plate:relative_velocity" v="0.098"/><tag k="openmap:plate:boundary_segments" v="12"/></way>
-<way id="-486" version="1"><nd ref="-160"/><nd ref="-483"/><nd ref="-484"/><nd ref="-485"/><nd ref="-162"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.068"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-490" version="1"><nd ref="-180"/><nd ref="-487"/><nd ref="-488"/><nd ref="-489"/><nd ref="-178"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.018"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-494" version="1"><nd ref="-182"/><nd ref="-491"/><nd ref="-492"/><nd ref="-493"/><nd ref="-180"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-08"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="0.111"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-507" version="1"><nd ref="-163"/><nd ref="-495"/><nd ref="-496"/><nd ref="-497"/><nd ref="-187"/><nd ref="-498"/><nd ref="-499"/><nd ref="-500"/><nd ref="-189"/><nd ref="-501"/><nd ref="-502"/><nd ref="-503"/><nd ref="-210"/><nd ref="-504"/><nd ref="-505"/><nd ref="-506"/><nd ref="-212"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.127"/><tag k="openmap:plate:boundary_segments" v="16"/></way>
-<way id="-523" version="1"><nd ref="-192"/><nd ref="-508"/><nd ref="-509"/><nd ref="-510"/><nd ref="-193"/><nd ref="-511"/><nd ref="-512"/><nd ref="-513"/><nd ref="-200"/><nd ref="-514"/><nd ref="-515"/><nd ref="-516"/><nd ref="-216"/><nd ref="-517"/><nd ref="-518"/><nd ref="-519"/><nd ref="-219"/><nd ref="-520"/><nd ref="-521"/><nd ref="-522"/><nd ref="-218"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-12"/><tag k="openmap:plate:relative_velocity" v="0.209"/><tag k="openmap:plate:boundary_segments" v="20"/></way>
-<way id="-527" version="1"><nd ref="-195"/><nd ref="-524"/><nd ref="-525"/><nd ref="-526"/><nd ref="-196"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-12"/><tag k="openmap:plate:relative_velocity" v="0.165"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-531" version="1"><nd ref="-192"/><nd ref="-528"/><nd ref="-529"/><nd ref="-530"/><nd ref="-195"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-12"/><tag k="openmap:plate:relative_velocity" v="0.018"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-544" version="1"><nd ref="-218"/><nd ref="-532"/><nd ref="-533"/><nd ref="-534"/><nd ref="-220"/><nd ref="-535"/><nd ref="-536"/><nd ref="-537"/><nd ref="-228"/><nd ref="-538"/><nd ref="-539"/><nd ref="-540"/><nd ref="-225"/><nd ref="-541"/><nd ref="-542"/><nd ref="-543"/><nd ref="-224"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.101"/><tag k="openmap:plate:boundary_segments" v="16"/></way>
-<way id="-548" version="1"><nd ref="-236"/><nd ref="-545"/><nd ref="-546"/><nd ref="-547"/><nd ref="-226"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.099"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-552" version="1"><nd ref="-226"/><nd ref="-549"/><nd ref="-550"/><nd ref="-551"/><nd ref="-224"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.051"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-556" version="1"><nd ref="-235"/><nd ref="-553"/><nd ref="-554"/><nd ref="-555"/><nd ref="-236"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.288"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-560" version="1"><nd ref="-212"/><nd ref="-557"/><nd ref="-558"/><nd ref="-559"/><nd ref="-235"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.050"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-570" version="1"><nd ref="-239"/><nd ref="-561"/><nd ref="-562"/><nd ref="-563"/><nd ref="-238"/><nd ref="-564"/><nd ref="-565"/><nd ref="-566"/><nd ref="-241"/><nd ref="-567"/><nd ref="-568"/><nd ref="-569"/><nd ref="-235"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-03"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.502"/><tag k="openmap:plate:boundary_segments" v="12"/></way>
-<way id="-574" version="1"><nd ref="-246"/><nd ref="-571"/><nd ref="-572"/><nd ref="-573"/><nd ref="-247"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-02"/><tag k="openmap:plate:relative_velocity" v="-0.486"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-578" version="1"><nd ref="-273"/><nd ref="-575"/><nd ref="-576"/><nd ref="-577"/><nd ref="-274"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-02"/><tag k="openmap:plate:relative_velocity" v="-0.285"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-585" version="1"><nd ref="-218"/><nd ref="-579"/><nd ref="-580"/><nd ref="-581"/><nd ref="-248"/><nd ref="-582"/><nd ref="-583"/><nd ref="-584"/><nd ref="-246"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.233"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
-<way id="-589" version="1"><nd ref="-236"/><nd ref="-586"/><nd ref="-587"/><nd ref="-588"/><nd ref="-256"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.170"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-593" version="1"><nd ref="-280"/><nd ref="-590"/><nd ref="-591"/><nd ref="-592"/><nd ref="-281"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.370"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-606" version="1"><nd ref="-246"/><nd ref="-594"/><nd ref="-595"/><nd ref="-596"/><nd ref="-276"/><nd ref="-597"/><nd ref="-598"/><nd ref="-599"/><nd ref="-260"/><nd ref="-600"/><nd ref="-601"/><nd ref="-602"/><nd ref="-259"/><nd ref="-603"/><nd ref="-604"/><nd ref="-605"/><nd ref="-283"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-02"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="-0.361"/><tag k="openmap:plate:boundary_segments" v="16"/></way>
-<way id="-610" version="1"><nd ref="-264"/><nd ref="-607"/><nd ref="-608"/><nd ref="-609"/><nd ref="-256"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-05"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.262"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-614" version="1"><nd ref="-247"/><nd ref="-611"/><nd ref="-612"/><nd ref="-613"/><nd ref="-273"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-02"/><tag k="openmap:plate:relative_velocity" v="0.088"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-618" version="1"><nd ref="-264"/><nd ref="-615"/><nd ref="-616"/><nd ref="-617"/><nd ref="-280"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.022"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-622" version="1"><nd ref="-281"/><nd ref="-619"/><nd ref="-620"/><nd ref="-621"/><nd ref="-286"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.012"/><tag k="openmap:plate:boundary_segments" v="4"/></way>
-<way id="-626" version="1"><nd ref="-623"/><nd ref="-624"/><nd ref="-625"/><tag k="waterway" v="river"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="river"/><tag k="openmap:env:flow" v="252.87"/></way>
-<way id="-628" version="1"><nd ref="-627"/><nd ref="-624"/><nd ref="-625"/><tag k="waterway" v="river"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="river"/><tag k="openmap:env:flow" v="234.41"/></way>
+<way id="-307" version="1"><nd ref="-2"/><nd ref="-300"/><nd ref="-301"/><nd ref="-302"/><nd ref="-303"/><nd ref="-304"/><nd ref="-305"/><nd ref="-306"/><nd ref="-3"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.017"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-315" version="1"><nd ref="-3"/><nd ref="-308"/><nd ref="-309"/><nd ref="-310"/><nd ref="-311"/><nd ref="-312"/><nd ref="-313"/><nd ref="-314"/><nd ref="-4"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.499"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-330" version="1"><nd ref="-9"/><nd ref="-316"/><nd ref="-317"/><nd ref="-318"/><nd ref="-319"/><nd ref="-320"/><nd ref="-321"/><nd ref="-322"/><nd ref="-10"/><nd ref="-323"/><nd ref="-324"/><nd ref="-325"/><nd ref="-326"/><nd ref="-327"/><nd ref="-328"/><nd ref="-329"/><nd ref="-2"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.132"/><tag k="openmap:plate:boundary_segments" v="16"/></way>
+<way id="-338" version="1"><nd ref="-8"/><nd ref="-331"/><nd ref="-332"/><nd ref="-333"/><nd ref="-334"/><nd ref="-335"/><nd ref="-336"/><nd ref="-337"/><nd ref="-9"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.149"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-346" version="1"><nd ref="-27"/><nd ref="-339"/><nd ref="-340"/><nd ref="-341"/><nd ref="-342"/><nd ref="-343"/><nd ref="-344"/><nd ref="-345"/><nd ref="-23"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-06"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.261"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-354" version="1"><nd ref="-22"/><nd ref="-347"/><nd ref="-348"/><nd ref="-349"/><nd ref="-350"/><nd ref="-351"/><nd ref="-352"/><nd ref="-353"/><nd ref="-9"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="0.119"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-362" version="1"><nd ref="-8"/><nd ref="-355"/><nd ref="-356"/><nd ref="-357"/><nd ref="-358"/><nd ref="-359"/><nd ref="-360"/><nd ref="-361"/><nd ref="-23"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-06"/><tag k="openmap:plate:relative_velocity" v="-0.576"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-370" version="1"><nd ref="-22"/><nd ref="-363"/><nd ref="-364"/><nd ref="-365"/><nd ref="-366"/><nd ref="-367"/><nd ref="-368"/><nd ref="-369"/><nd ref="-29"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="-0.127"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-378" version="1"><nd ref="-44"/><nd ref="-371"/><nd ref="-372"/><nd ref="-373"/><nd ref="-374"/><nd ref="-375"/><nd ref="-376"/><nd ref="-377"/><nd ref="-42"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="-0.151"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-400" version="1"><nd ref="-40"/><nd ref="-379"/><nd ref="-380"/><nd ref="-381"/><nd ref="-382"/><nd ref="-383"/><nd ref="-384"/><nd ref="-385"/><nd ref="-39"/><nd ref="-386"/><nd ref="-387"/><nd ref="-388"/><nd ref="-389"/><nd ref="-390"/><nd ref="-391"/><nd ref="-392"/><nd ref="-63"/><nd ref="-393"/><nd ref="-394"/><nd ref="-395"/><nd ref="-396"/><nd ref="-397"/><nd ref="-398"/><nd ref="-399"/><nd ref="-62"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-04"/><tag k="openmap:plate:relative_velocity" v="0.101"/><tag k="openmap:plate:boundary_segments" v="24"/></way>
+<way id="-408" version="1"><nd ref="-29"/><nd ref="-401"/><nd ref="-402"/><nd ref="-403"/><nd ref="-404"/><nd ref="-405"/><nd ref="-406"/><nd ref="-407"/><nd ref="-44"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.006"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-416" version="1"><nd ref="-42"/><nd ref="-409"/><nd ref="-410"/><nd ref="-411"/><nd ref="-412"/><nd ref="-413"/><nd ref="-414"/><nd ref="-415"/><nd ref="-59"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="-0.045"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-452" version="1"><nd ref="-59"/><nd ref="-417"/><nd ref="-418"/><nd ref="-419"/><nd ref="-420"/><nd ref="-421"/><nd ref="-422"/><nd ref="-423"/><nd ref="-60"/><nd ref="-424"/><nd ref="-425"/><nd ref="-426"/><nd ref="-427"/><nd ref="-428"/><nd ref="-429"/><nd ref="-430"/><nd ref="-57"/><nd ref="-431"/><nd ref="-432"/><nd ref="-433"/><nd ref="-434"/><nd ref="-435"/><nd ref="-436"/><nd ref="-437"/><nd ref="-55"/><nd ref="-438"/><nd ref="-439"/><nd ref="-440"/><nd ref="-441"/><nd ref="-442"/><nd ref="-443"/><nd ref="-444"/><nd ref="-56"/><nd ref="-445"/><nd ref="-446"/><nd ref="-447"/><nd ref="-448"/><nd ref="-449"/><nd ref="-450"/><nd ref="-451"/><nd ref="-62"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-09"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.099"/><tag k="openmap:plate:boundary_segments" v="40"/></way>
+<way id="-460" version="1"><nd ref="-67"/><nd ref="-453"/><nd ref="-454"/><nd ref="-455"/><nd ref="-456"/><nd ref="-457"/><nd ref="-458"/><nd ref="-459"/><nd ref="-40"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-09"/><tag k="openmap:plate:relative_velocity" v="-0.074"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-482" version="1"><nd ref="-71"/><nd ref="-461"/><nd ref="-462"/><nd ref="-463"/><nd ref="-464"/><nd ref="-465"/><nd ref="-466"/><nd ref="-467"/><nd ref="-70"/><nd ref="-468"/><nd ref="-469"/><nd ref="-470"/><nd ref="-471"/><nd ref="-472"/><nd ref="-473"/><nd ref="-474"/><nd ref="-107"/><nd ref="-475"/><nd ref="-476"/><nd ref="-477"/><nd ref="-478"/><nd ref="-479"/><nd ref="-480"/><nd ref="-481"/><nd ref="-109"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="0.356"/><tag k="openmap:plate:boundary_segments" v="24"/></way>
+<way id="-490" version="1"><nd ref="-79"/><nd ref="-483"/><nd ref="-484"/><nd ref="-485"/><nd ref="-486"/><nd ref="-487"/><nd ref="-488"/><nd ref="-489"/><nd ref="-147"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-08"/><tag k="openmap:plate:right" v="plate-01"/><tag k="openmap:plate:relative_velocity" v="0.579"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-498" version="1"><nd ref="-71"/><nd ref="-491"/><nd ref="-492"/><nd ref="-493"/><nd ref="-494"/><nd ref="-495"/><nd ref="-496"/><nd ref="-497"/><nd ref="-59"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.303"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-506" version="1"><nd ref="-79"/><nd ref="-499"/><nd ref="-500"/><nd ref="-501"/><nd ref="-502"/><nd ref="-503"/><nd ref="-504"/><nd ref="-505"/><nd ref="-80"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="0.043"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-563" version="1"><nd ref="-71"/><nd ref="-507"/><nd ref="-508"/><nd ref="-509"/><nd ref="-510"/><nd ref="-511"/><nd ref="-512"/><nd ref="-513"/><nd ref="-90"/><nd ref="-514"/><nd ref="-515"/><nd ref="-516"/><nd ref="-517"/><nd ref="-518"/><nd ref="-519"/><nd ref="-520"/><nd ref="-106"/><nd ref="-521"/><nd ref="-522"/><nd ref="-523"/><nd ref="-524"/><nd ref="-525"/><nd ref="-526"/><nd ref="-527"/><nd ref="-121"/><nd ref="-528"/><nd ref="-529"/><nd ref="-530"/><nd ref="-531"/><nd ref="-532"/><nd ref="-533"/><nd ref="-534"/><nd ref="-124"/><nd ref="-535"/><nd ref="-536"/><nd ref="-537"/><nd ref="-538"/><nd ref="-539"/><nd ref="-540"/><nd ref="-541"/><nd ref="-123"/><nd ref="-542"/><nd ref="-543"/><nd ref="-544"/><nd ref="-545"/><nd ref="-546"/><nd ref="-547"/><nd ref="-548"/><nd ref="-156"/><nd ref="-549"/><nd ref="-550"/><nd ref="-551"/><nd ref="-552"/><nd ref="-553"/><nd ref="-554"/><nd ref="-555"/><nd ref="-155"/><nd ref="-556"/><nd ref="-557"/><nd ref="-558"/><nd ref="-559"/><nd ref="-560"/><nd ref="-561"/><nd ref="-562"/><nd ref="-180"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="-0.236"/><tag k="openmap:plate:boundary_segments" v="64"/></way>
+<way id="-571" version="1"><nd ref="-62"/><nd ref="-564"/><nd ref="-565"/><nd ref="-566"/><nd ref="-567"/><nd ref="-568"/><nd ref="-569"/><nd ref="-570"/><nd ref="-95"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.290"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-600" version="1"><nd ref="-98"/><nd ref="-572"/><nd ref="-573"/><nd ref="-574"/><nd ref="-575"/><nd ref="-576"/><nd ref="-577"/><nd ref="-578"/><nd ref="-130"/><nd ref="-579"/><nd ref="-580"/><nd ref="-581"/><nd ref="-582"/><nd ref="-583"/><nd ref="-584"/><nd ref="-585"/><nd ref="-128"/><nd ref="-586"/><nd ref="-587"/><nd ref="-588"/><nd ref="-589"/><nd ref="-590"/><nd ref="-591"/><nd ref="-592"/><nd ref="-126"/><nd ref="-593"/><nd ref="-594"/><nd ref="-595"/><nd ref="-596"/><nd ref="-597"/><nd ref="-598"/><nd ref="-599"/><nd ref="-137"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-10"/><tag k="openmap:plate:relative_velocity" v="0.318"/><tag k="openmap:plate:boundary_segments" v="32"/></way>
+<way id="-608" version="1"><nd ref="-98"/><nd ref="-601"/><nd ref="-602"/><nd ref="-603"/><nd ref="-604"/><nd ref="-605"/><nd ref="-606"/><nd ref="-607"/><nd ref="-95"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-04"/><tag k="openmap:plate:relative_velocity" v="0.012"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-616" version="1"><nd ref="-80"/><nd ref="-609"/><nd ref="-610"/><nd ref="-611"/><nd ref="-612"/><nd ref="-613"/><nd ref="-614"/><nd ref="-615"/><nd ref="-109"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-01"/><tag k="openmap:plate:right" v="plate-08"/><tag k="openmap:plate:relative_velocity" v="-0.378"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-638" version="1"><nd ref="-137"/><nd ref="-617"/><nd ref="-618"/><nd ref="-619"/><nd ref="-620"/><nd ref="-621"/><nd ref="-622"/><nd ref="-623"/><nd ref="-135"/><nd ref="-624"/><nd ref="-625"/><nd ref="-626"/><nd ref="-627"/><nd ref="-628"/><nd ref="-629"/><nd ref="-630"/><nd ref="-168"/><nd ref="-631"/><nd ref="-632"/><nd ref="-633"/><nd ref="-634"/><nd ref="-635"/><nd ref="-636"/><nd ref="-637"/><nd ref="-169"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-04"/><tag k="openmap:plate:right" v="plate-07"/><tag k="openmap:plate:relative_velocity" v="0.366"/><tag k="openmap:plate:boundary_segments" v="24"/></way>
+<way id="-660" version="1"><nd ref="-160"/><nd ref="-639"/><nd ref="-640"/><nd ref="-641"/><nd ref="-642"/><nd ref="-643"/><nd ref="-644"/><nd ref="-645"/><nd ref="-159"/><nd ref="-646"/><nd ref="-647"/><nd ref="-648"/><nd ref="-649"/><nd ref="-650"/><nd ref="-651"/><nd ref="-652"/><nd ref="-179"/><nd ref="-653"/><nd ref="-654"/><nd ref="-655"/><nd ref="-656"/><nd ref="-657"/><nd ref="-658"/><nd ref="-659"/><nd ref="-178"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="0.316"/><tag k="openmap:plate:boundary_segments" v="24"/></way>
+<way id="-668" version="1"><nd ref="-162"/><nd ref="-661"/><nd ref="-662"/><nd ref="-663"/><nd ref="-664"/><nd ref="-665"/><nd ref="-666"/><nd ref="-667"/><nd ref="-163"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="0.253"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-690" version="1"><nd ref="-163"/><nd ref="-669"/><nd ref="-670"/><nd ref="-671"/><nd ref="-672"/><nd ref="-673"/><nd ref="-674"/><nd ref="-675"/><nd ref="-164"/><nd ref="-676"/><nd ref="-677"/><nd ref="-678"/><nd ref="-679"/><nd ref="-680"/><nd ref="-681"/><nd ref="-682"/><nd ref="-166"/><nd ref="-683"/><nd ref="-684"/><nd ref="-685"/><nd ref="-686"/><nd ref="-687"/><nd ref="-688"/><nd ref="-689"/><nd ref="-137"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-07"/><tag k="openmap:plate:relative_velocity" v="0.098"/><tag k="openmap:plate:boundary_segments" v="24"/></way>
+<way id="-698" version="1"><nd ref="-160"/><nd ref="-691"/><nd ref="-692"/><nd ref="-693"/><nd ref="-694"/><nd ref="-695"/><nd ref="-696"/><nd ref="-697"/><nd ref="-162"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.068"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-706" version="1"><nd ref="-180"/><nd ref="-699"/><nd ref="-700"/><nd ref="-701"/><nd ref="-702"/><nd ref="-703"/><nd ref="-704"/><nd ref="-705"/><nd ref="-178"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-10"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.018"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-714" version="1"><nd ref="-182"/><nd ref="-707"/><nd ref="-708"/><nd ref="-709"/><nd ref="-710"/><nd ref="-711"/><nd ref="-712"/><nd ref="-713"/><nd ref="-180"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-08"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="0.111"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-743" version="1"><nd ref="-163"/><nd ref="-715"/><nd ref="-716"/><nd ref="-717"/><nd ref="-718"/><nd ref="-719"/><nd ref="-720"/><nd ref="-721"/><nd ref="-187"/><nd ref="-722"/><nd ref="-723"/><nd ref="-724"/><nd ref="-725"/><nd ref="-726"/><nd ref="-727"/><nd ref="-728"/><nd ref="-189"/><nd ref="-729"/><nd ref="-730"/><nd ref="-731"/><nd ref="-732"/><nd ref="-733"/><nd ref="-734"/><nd ref="-735"/><nd ref="-210"/><nd ref="-736"/><nd ref="-737"/><nd ref="-738"/><nd ref="-739"/><nd ref="-740"/><nd ref="-741"/><nd ref="-742"/><nd ref="-212"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.127"/><tag k="openmap:plate:boundary_segments" v="32"/></way>
+<way id="-779" version="1"><nd ref="-192"/><nd ref="-744"/><nd ref="-745"/><nd ref="-746"/><nd ref="-747"/><nd ref="-748"/><nd ref="-749"/><nd ref="-750"/><nd ref="-193"/><nd ref="-751"/><nd ref="-752"/><nd ref="-753"/><nd ref="-754"/><nd ref="-755"/><nd ref="-756"/><nd ref="-757"/><nd ref="-200"/><nd ref="-758"/><nd ref="-759"/><nd ref="-760"/><nd ref="-761"/><nd ref="-762"/><nd ref="-763"/><nd ref="-764"/><nd ref="-216"/><nd ref="-765"/><nd ref="-766"/><nd ref="-767"/><nd ref="-768"/><nd ref="-769"/><nd ref="-770"/><nd ref="-771"/><nd ref="-219"/><nd ref="-772"/><nd ref="-773"/><nd ref="-774"/><nd ref="-775"/><nd ref="-776"/><nd ref="-777"/><nd ref="-778"/><nd ref="-218"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-12"/><tag k="openmap:plate:relative_velocity" v="0.209"/><tag k="openmap:plate:boundary_segments" v="40"/></way>
+<way id="-787" version="1"><nd ref="-195"/><nd ref="-780"/><nd ref="-781"/><nd ref="-782"/><nd ref="-783"/><nd ref="-784"/><nd ref="-785"/><nd ref="-786"/><nd ref="-196"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-12"/><tag k="openmap:plate:relative_velocity" v="0.165"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-795" version="1"><nd ref="-192"/><nd ref="-788"/><nd ref="-789"/><nd ref="-790"/><nd ref="-791"/><nd ref="-792"/><nd ref="-793"/><nd ref="-794"/><nd ref="-195"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-12"/><tag k="openmap:plate:relative_velocity" v="0.018"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-824" version="1"><nd ref="-218"/><nd ref="-796"/><nd ref="-797"/><nd ref="-798"/><nd ref="-799"/><nd ref="-800"/><nd ref="-801"/><nd ref="-802"/><nd ref="-220"/><nd ref="-803"/><nd ref="-804"/><nd ref="-805"/><nd ref="-806"/><nd ref="-807"/><nd ref="-808"/><nd ref="-809"/><nd ref="-228"/><nd ref="-810"/><nd ref="-811"/><nd ref="-812"/><nd ref="-813"/><nd ref="-814"/><nd ref="-815"/><nd ref="-816"/><nd ref="-225"/><nd ref="-817"/><nd ref="-818"/><nd ref="-819"/><nd ref="-820"/><nd ref="-821"/><nd ref="-822"/><nd ref="-823"/><nd ref="-224"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.101"/><tag k="openmap:plate:boundary_segments" v="32"/></way>
+<way id="-832" version="1"><nd ref="-236"/><nd ref="-825"/><nd ref="-826"/><nd ref="-827"/><nd ref="-828"/><nd ref="-829"/><nd ref="-830"/><nd ref="-831"/><nd ref="-226"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.099"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-840" version="1"><nd ref="-226"/><nd ref="-833"/><nd ref="-834"/><nd ref="-835"/><nd ref="-836"/><nd ref="-837"/><nd ref="-838"/><nd ref="-839"/><nd ref="-224"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.051"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-848" version="1"><nd ref="-235"/><nd ref="-841"/><nd ref="-842"/><nd ref="-843"/><nd ref="-844"/><nd ref="-845"/><nd ref="-846"/><nd ref="-847"/><nd ref="-236"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.288"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-856" version="1"><nd ref="-212"/><nd ref="-849"/><nd ref="-850"/><nd ref="-851"/><nd ref="-852"/><nd ref="-853"/><nd ref="-854"/><nd ref="-855"/><nd ref="-235"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-07"/><tag k="openmap:plate:right" v="plate-03"/><tag k="openmap:plate:relative_velocity" v="-0.050"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-878" version="1"><nd ref="-239"/><nd ref="-857"/><nd ref="-858"/><nd ref="-859"/><nd ref="-860"/><nd ref="-861"/><nd ref="-862"/><nd ref="-863"/><nd ref="-238"/><nd ref="-864"/><nd ref="-865"/><nd ref="-866"/><nd ref="-867"/><nd ref="-868"/><nd ref="-869"/><nd ref="-870"/><nd ref="-241"/><nd ref="-871"/><nd ref="-872"/><nd ref="-873"/><nd ref="-874"/><nd ref="-875"/><nd ref="-876"/><nd ref="-877"/><nd ref="-235"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-03"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.502"/><tag k="openmap:plate:boundary_segments" v="24"/></way>
+<way id="-886" version="1"><nd ref="-246"/><nd ref="-879"/><nd ref="-880"/><nd ref="-881"/><nd ref="-882"/><nd ref="-883"/><nd ref="-884"/><nd ref="-885"/><nd ref="-247"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-02"/><tag k="openmap:plate:relative_velocity" v="-0.486"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-894" version="1"><nd ref="-273"/><nd ref="-887"/><nd ref="-888"/><nd ref="-889"/><nd ref="-890"/><nd ref="-891"/><nd ref="-892"/><nd ref="-893"/><nd ref="-274"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-02"/><tag k="openmap:plate:relative_velocity" v="-0.285"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-909" version="1"><nd ref="-218"/><nd ref="-895"/><nd ref="-896"/><nd ref="-897"/><nd ref="-898"/><nd ref="-899"/><nd ref="-900"/><nd ref="-901"/><nd ref="-248"/><nd ref="-902"/><nd ref="-903"/><nd ref="-904"/><nd ref="-905"/><nd ref="-906"/><nd ref="-907"/><nd ref="-908"/><nd ref="-246"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.233"/><tag k="openmap:plate:boundary_segments" v="16"/></way>
+<way id="-917" version="1"><nd ref="-236"/><nd ref="-910"/><nd ref="-911"/><nd ref="-912"/><nd ref="-913"/><nd ref="-914"/><nd ref="-915"/><nd ref="-916"/><nd ref="-256"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.170"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-925" version="1"><nd ref="-280"/><nd ref="-918"/><nd ref="-919"/><nd ref="-920"/><nd ref="-921"/><nd ref="-922"/><nd ref="-923"/><nd ref="-924"/><nd ref="-281"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.370"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-954" version="1"><nd ref="-246"/><nd ref="-926"/><nd ref="-927"/><nd ref="-928"/><nd ref="-929"/><nd ref="-930"/><nd ref="-931"/><nd ref="-932"/><nd ref="-276"/><nd ref="-933"/><nd ref="-934"/><nd ref="-935"/><nd ref="-936"/><nd ref="-937"/><nd ref="-938"/><nd ref="-939"/><nd ref="-260"/><nd ref="-940"/><nd ref="-941"/><nd ref="-942"/><nd ref="-943"/><nd ref="-944"/><nd ref="-945"/><nd ref="-946"/><nd ref="-259"/><nd ref="-947"/><nd ref="-948"/><nd ref="-949"/><nd ref="-950"/><nd ref="-951"/><nd ref="-952"/><nd ref="-953"/><nd ref="-283"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="divergent"/><tag k="openmap:plate:left" v="plate-02"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="-0.361"/><tag k="openmap:plate:boundary_segments" v="32"/></way>
+<way id="-962" version="1"><nd ref="-264"/><nd ref="-955"/><nd ref="-956"/><nd ref="-957"/><nd ref="-958"/><nd ref="-959"/><nd ref="-960"/><nd ref="-961"/><nd ref="-256"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-05"/><tag k="openmap:plate:right" v="plate-11"/><tag k="openmap:plate:relative_velocity" v="0.262"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-970" version="1"><nd ref="-247"/><nd ref="-963"/><nd ref="-964"/><nd ref="-965"/><nd ref="-966"/><nd ref="-967"/><nd ref="-968"/><nd ref="-969"/><nd ref="-273"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="convergent"/><tag k="openmap:plate:left" v="plate-12"/><tag k="openmap:plate:right" v="plate-02"/><tag k="openmap:plate:relative_velocity" v="0.088"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-978" version="1"><nd ref="-264"/><nd ref="-971"/><nd ref="-972"/><nd ref="-973"/><nd ref="-974"/><nd ref="-975"/><nd ref="-976"/><nd ref="-977"/><nd ref="-280"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.022"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-986" version="1"><nd ref="-281"/><nd ref="-979"/><nd ref="-980"/><nd ref="-981"/><nd ref="-982"/><nd ref="-983"/><nd ref="-984"/><nd ref="-985"/><nd ref="-286"/><tag k="geological" v="plate_boundary"/><tag k="boundary" v="tectonic"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="plate_boundary"/><tag k="openmap:plate:boundary" v="transform"/><tag k="openmap:plate:left" v="plate-11"/><tag k="openmap:plate:right" v="plate-05"/><tag k="openmap:plate:relative_velocity" v="-0.012"/><tag k="openmap:plate:boundary_segments" v="8"/></way>
+<way id="-990" version="1"><nd ref="-987"/><nd ref="-988"/><nd ref="-989"/><tag k="waterway" v="river"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="river"/><tag k="openmap:env:flow" v="252.87"/></way>
+<way id="-992" version="1"><nd ref="-991"/><nd ref="-988"/><nd ref="-989"/><tag k="waterway" v="river"/><tag k="openmap:generated" v="terrain"/><tag k="openmap:terrain:algorithm" v="voronoi-tectonic-plates-v2"/><tag k="openmap:terrain:type" v="river"/><tag k="openmap:env:flow" v="234.41"/></way>
 </osm>
