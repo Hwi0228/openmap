@@ -178,6 +178,7 @@ def make_map():
             "geometry_field": "geom",
             "srid": "3857",
             "estimate_extent": "false",
+            "extent": f"{-WORLD},{-WORLD},{WORLD},{WORLD}",
             "persist_connection": "false",
             "max_size": "2",
             "table": table,
