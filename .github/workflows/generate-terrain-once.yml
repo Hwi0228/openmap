@@ -7,15 +7,15 @@ on:
 permissions:
   contents: write
 
-# Only the uniquely named 'trigger terrain generation v4' commit runs the generator.
+# Only the uniquely named 'trigger terrain generation v6' commit runs the generator.
 # The generated dataset commit and all later normal commits are ignored.
 jobs:
   generate:
-    if: contains(github.event.head_commit.message, 'trigger terrain generation v4')
+    if: contains(github.event.head_commit.message, 'trigger terrain generation v6')
     runs-on: ubuntu-latest
     steps:
       - name: Check out OpenMap
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 0
@@ -33,7 +33,7 @@ jobs:
           mkdir -p data/generated
           python tools/terrain-generator/generate.py \
             --seed 20261208 \
-            --resolution 720 \
+            --points-per-continent 190 \
             --output data/generated/openmap-terrain.osm
 
       - name: Commit generated dataset
@@ -45,6 +45,6 @@ jobs:
             echo "Generated terrain is unchanged; nothing to commit."
             exit 0
           fi
-          git commit -m "chore: replace initial terrain with elevation-field dataset [skip ci]" \
+          git commit -m "chore: replace initial terrain with environmental TIN dataset [skip ci]" \
             -m "Co-authored-by: Hwi0228 & ChatGPT <ai.team@openai.com>"
           git push origin HEAD:main
