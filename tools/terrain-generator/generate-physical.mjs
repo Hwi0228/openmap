@@ -258,13 +258,12 @@ function calculateWorld(seed=20261212,spacing=25,iterations=48){
     const cf=continentalField(p,noise);
     land[i]=cf.land?1:0;continent[i]=cf.id;
     const lat=LAT_MAX-y*(LAT_MAX-LAT_MIN);
-    const plate=plates.plates[plates.first[i]];
     const bd=plates.boundaryDistance[i];
     const conv=plates.convergence[i];
     const belt=Math.exp(-((bd/105)**2));
     const collision=Math.max(0,conv);
     const rift=Math.max(0,-conv);
-    const broadUplift=collision*belt*1700*plate.strength;
+    const broadUplift=collision*belt*1700;
     const volcanic=collision*belt*450;
     uplift[i]=broadUplift;
     const craton=noise.noise2D(x*2.0+17,y*2.0-8);
