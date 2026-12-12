@@ -1,7 +1,7 @@
 diff --git a/app/controllers/site_controller.rb b/app/controllers/site_controller.rb
 --- a/app/controllers/site_controller.rb
 +++ b/app/controllers/site_controller.rb
-@@
+@@ -28,3 +28,9 @@
    def index
 -    session[:location] ||= OSM.ip_location(request.env["REMOTE_ADDR"]) unless %w[database_readonly database_offline].include?(Settings.status)
 +    # Show the full extent of OpenMap's synthetic dataset on a fresh visit.
