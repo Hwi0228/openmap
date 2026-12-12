@@ -32,7 +32,6 @@ CRATONS = [
     [(-9,34),(2,38),(14,36),(25,31),(35,22),(39,9),(34,-5),(28,-19),(17,-33),(7,-29),(0,-16),(-5,-2),(-11,14)],
     [(34,36),(43,48),(56,57),(70,64),(85,72),(103,75),(121,68),(139,60),(153,49),(148,40),(134,33),(119,25),(104,28),(91,22),(78,27),(64,24),(51,29),(41,31)],
     [(113,-14),(124,-10),(137,-13),(151,-22),(151,-32),(140,-42),(127,-45),(117,-36),(111,-24)],
-    [(-54,59),(-42,60),(-31,66),(-28,74),(-38,81),(-51,78),(-59,69)],
 ]
 
 def smoothstep(a: float, b: float, x: float) -> float:
@@ -140,9 +139,9 @@ class World:
             for x in range(self.width):
                 lon=-180+(x+.5)*self.dx
                 continental=self._continent_field(lon,lat)
-                coast_detail=(self.noise.fbm(lon*.075+4,lat*.075-7,4)*.075
-                              +self.noise.fbm(lon*.21-19,lat*.21+11,3)*.035
-                              +self.noise.fbm(lon*.48+7,lat*.48-23,2)*.012)
+                coast_detail=(self.noise.fbm(lon*.075+4,lat*.075-7,4)*.060
+                              +self.noise.fbm(lon*.21-19,lat*.21+11,3)*.020
+                              +self.noise.fbm(lon*.48+7,lat*.48-23,2)*.004)
                 landness=continental+coast_detail
                 oceanic,convergence,boundary=self._plate_signal(lon,lat)
                 # Continents sit above sea level; oceanic crust is deep except
@@ -292,10 +291,24 @@ class World:
                     return math.atan2(vx*wy-vy*wx,vx*wx+vy*wy)
                 nxt=max(choices,key=turn); edges.remove((current,nxt)); ring.append(nxt); current=nxt
             if len(ring)>=5 and ring[-1]==start:
-                points=[(-180+p[0]*self.dx,-90+p[1]*self.dy) for p in ring[:-1]]
-                points=self._simplify(points,max(self.dx,self.dy)*.38)
+                smooth_ring=self._chaikin_closed(ring[:-1],iterations=2)
+                points=[(-180+p[0]*self.dx,-90+p[1]*self.dy) for p in smooth_ring]
+                points=self._simplify(points,max(self.dx,self.dy)*.16)
                 if len(points)>=4: rings.append(points)
         return rings
+
+    @staticmethod
+    def _chaikin_closed(points,iterations=2):
+        # Round raster-derived corners before projection to geographic coordinates.
+        result=list(points)
+        for _ in range(iterations):
+            refined=[]
+            for i,p in enumerate(result):
+                q=result[(i+1)%len(result)]
+                refined.append((.75*p[0]+.25*q[0],.75*p[1]+.25*q[1]))
+                refined.append((.25*p[0]+.75*q[0],.25*p[1]+.75*q[1]))
+            result=refined
+        return result
 
     @staticmethod
     def _simplify(points,tolerance):
