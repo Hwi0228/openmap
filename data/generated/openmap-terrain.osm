@@ -30847,16 +30847,144 @@
     <tag k="openmap:env:humidity" v="72.59" />
   </way>
   <way id="-68">
-    <nd ref="-1464" />
-    <nd ref="-1550" />
+    <nd ref="-1205" />
+    <nd ref="-1333" />
+    <nd ref="-853" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="americas" />
+    <tag k="openmap:env:flow" v="9.0" />
+  </way>
+  <way id="-69">
+    <nd ref="-1229" />
+    <nd ref="-813" />
+    <nd ref="-111" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="americas" />
+    <tag k="openmap:env:flow" v="7.0" />
+  </way>
+  <way id="-70">
+    <nd ref="-783" />
+    <nd ref="-133" />
+    <nd ref="-131" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="americas" />
+    <tag k="openmap:env:flow" v="9.0" />
+  </way>
+  <way id="-71">
+    <nd ref="-1279" />
+    <nd ref="-1250" />
+    <nd ref="-861" />
+    <nd ref="-862" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="americas" />
+    <tag k="openmap:env:flow" v="10.0" />
+  </way>
+  <way id="-72">
+    <nd ref="-1314" />
+    <nd ref="-1225" />
+    <nd ref="-1253" />
+    <nd ref="-829" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="americas" />
+    <tag k="openmap:env:flow" v="8.0" />
+  </way>
+  <way id="-73">
+    <nd ref="-1322" />
+    <nd ref="-902" />
+    <nd ref="-901" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="americas" />
+    <tag k="openmap:env:flow" v="9.0" />
+  </way>
+  <way id="-74">
+    <nd ref="-1341" />
+    <nd ref="-421" />
+    <nd ref="-423" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="afro_eurasia" />
+    <tag k="openmap:env:flow" v="14.0" />
+  </way>
+  <way id="-75">
+    <nd ref="-1062" />
+    <nd ref="-1426" />
+    <nd ref="-943" />
+    <nd ref="-445" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="afro_eurasia" />
+    <tag k="openmap:env:flow" v="9.0" />
+  </way>
+  <way id="-76">
+    <nd ref="-1378" />
+    <nd ref="-973" />
+    <nd ref="-976" />
+    <nd ref="-977" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="afro_eurasia" />
+    <tag k="openmap:env:flow" v="11.0" />
+  </way>
+  <way id="-77">
+    <nd ref="-1383" />
+    <nd ref="-995" />
+    <nd ref="-1381" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="afro_eurasia" />
+    <tag k="openmap:env:flow" v="8.0" />
+  </way>
+  <way id="-78">
+    <nd ref="-1435" />
+    <nd ref="-997" />
+    <nd ref="-1408" />
+    <nd ref="-1381" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="afro_eurasia" />
+    <tag k="openmap:env:flow" v="11.0" />
+  </way>
+  <way id="-79">
+    <nd ref="-677" />
+    <nd ref="-675" />
+    <nd ref="-673" />
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="waterway" v="river" />
     <tag k="openmap:terrain:type" v="river" />
     <tag k="openmap:continent" v="australia" />
-    <tag k="openmap:env:flow" v="21.0" />
+    <tag k="openmap:env:flow" v="6.0" />
   </way>
-  <way id="-69">
+  <way id="-80">
+    <nd ref="-1464" />
     <nd ref="-1550" />
     <nd ref="-1499" />
     <tag k="openmap:generated" v="terrain" />
@@ -30866,14 +30994,104 @@
     <tag k="openmap:continent" v="australia" />
     <tag k="openmap:env:flow" v="23.0" />
   </way>
-  <way id="-70">
-    <nd ref="-1174" />
-    <nd ref="-1185" />
+  <way id="-81">
+    <nd ref="-1505" />
+    <nd ref="-1134" />
+    <nd ref="-1135" />
     <tag k="openmap:generated" v="terrain" />
     <tag k="source" v="OpenMap synthetic environmental model" />
     <tag k="waterway" v="river" />
     <tag k="openmap:terrain:type" v="river" />
     <tag k="openmap:continent" v="australia" />
-    <tag k="openmap:env:flow" v="20.0" />
+    <tag k="openmap:env:flow" v="10.0" />
+  </way>
+  <way id="-82">
+    <nd ref="-1543" />
+    <nd ref="-1123" />
+    <nd ref="-1121" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="8.0" />
+  </way>
+  <way id="-83">
+    <nd ref="-1572" />
+    <nd ref="-1151" />
+    <nd ref="-1174" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="8.0" />
+  </way>
+  <way id="-84">
+    <nd ref="-1574" />
+    <nd ref="-1168" />
+    <nd ref="-1169" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="17.0" />
+  </way>
+  <way id="-85">
+    <nd ref="-1580" />
+    <nd ref="-629" />
+    <nd ref="-631" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="7.0" />
+  </way>
+  <way id="-86">
+    <nd ref="-1581" />
+    <nd ref="-1452" />
+    <nd ref="-1166" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="7.0" />
+  </way>
+  <way id="-87">
+    <nd ref="-1112" />
+    <nd ref="-1620" />
+    <nd ref="-1602" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="11.0" />
+  </way>
+  <way id="-88">
+    <nd ref="-1647" />
+    <nd ref="-1598" />
+    <nd ref="-1175" />
+    <nd ref="-1174" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="11.0" />
+  </way>
+  <way id="-89">
+    <nd ref="-1649" />
+    <nd ref="-1548" />
+    <nd ref="-1146" />
+    <tag k="openmap:generated" v="terrain" />
+    <tag k="source" v="OpenMap synthetic environmental model" />
+    <tag k="waterway" v="river" />
+    <tag k="openmap:terrain:type" v="river" />
+    <tag k="openmap:continent" v="australia" />
+    <tag k="openmap:env:flow" v="6.0" />
   </way>
 </osm>
