@@ -25,7 +25,7 @@ const EDGE_MARGIN = 80;
 const DEFAULT_SPACING = 190;
 
 const BIOME_NATURAL = {
-  ice: "glacier",
+  ice: "tundra",
   tundra: "tundra",
   boreal_forest: "wood",
   temperate_forest: "wood",
@@ -351,7 +351,27 @@ function createHydrology(cells, seed) {
     );
     cell.humidity = clamp(cell.precipitation / 1900, 0.03, 1);
     cell.sunlight = clamp(Math.cos(latitude * Math.PI / 180), 0, 1);
-    cell.aspect = (random() * 360);
+    let maxSlope = 0, aspect = 0, neighborElevation = 0;
+    for (const id of cell.neighbors) {
+      const neighbor = cells[id];
+      neighborElevation += neighbor.elevation;
+      const run = Math.max(0.1, distance(cell.center, neighbor.center) * 16.7);
+      const rise = cell.elevation - neighbor.elevation;
+      const slope = Math.abs(rise) / run;
+      if (slope > maxSlope) {
+        maxSlope = slope;
+        aspect = (Math.atan2(
+          neighbor.center[0] - cell.center[0],
+          cell.center[1] - neighbor.center[1]
+        ) * 180 / Math.PI + 360) % 360;
+      }
+    }
+    neighborElevation /= Math.max(1, cell.neighbors.size);
+    cell.slope = Math.atan(maxSlope) * 180 / Math.PI;
+    cell.aspect = aspect;
+    const topographicPosition = cell.elevation - neighborElevation;
+    cell.peaks = Math.max(0, topographicPosition);
+    cell.valleys = Math.max(0, -topographicPosition);
     cell.windSpeed = 5 + 9 * Math.abs(Math.sin(latitude * Math.PI / 180));
     cell.windDirection = absLat < 28 ? 90 : absLat < 60 ? 270 : 90;
     cell.soilFertility = clamp(
@@ -380,9 +400,10 @@ function createHydrology(cells, seed) {
       cell.biome = "mediterranean";
     }
     cell.flow = 0;
-    cell.erosion = clamp(cell.precipitation / 2600, 0, 1);
-    cell.peaks = Math.max(0, cell.elevation - 1200);
-    cell.valleys = Math.max(0, 900 - cell.elevation);
+    cell.erosion = clamp(
+      cell.precipitation / 2600 * (0.35 + cell.slope / 75),
+      0, 1
+    );
     cell.bedrock = cell.elevation > 2800 ? "igneous"
       : cell.elevation < 200 ? "sedimentary" : "metamorphic";
   }
@@ -547,7 +568,7 @@ function exportOsm(world, outputPath) {
       "openmap:env:temperature": cell.temperature.toFixed(2),
       "openmap:env:humidity": cell.humidity.toFixed(3),
       "openmap:env:continentalness": clamp(cell.waterDistance / 4500, 0, 1).toFixed(3),
-      "openmap:env:slope": "cell-average",
+      "openmap:env:slope": cell.slope.toFixed(2),
       "openmap:env:erosion": cell.erosion.toFixed(3),
       "openmap:env:peaks": cell.peaks.toFixed(1),
       "openmap:env:valleys": cell.valleys.toFixed(1),
