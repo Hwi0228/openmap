@@ -18,7 +18,7 @@ ARG OSM_WEBSITE_COMMIT=d6dda62f79c81856e6f429b302bbe75c5c9ea00b
 WORKDIR /app
 RUN git init /app \
  && git -C /app remote add origin https://github.com/openstreetmap/openstreetmap-website.git \
- && git -C /app fetch --depth 1 origin ${OSM_WEBSITE_COMMIT} \
+ && git -C /app fetch --depth 1 origin $OSM_WEBSITE_COMMIT \
  && git -C /app checkout --detach FETCH_HEAD
 
 # Apply the sole OpenMap policy deviation: new accounts become active
@@ -27,16 +27,18 @@ COPY deployment/openstreetmap-website/patches/disable-signup-email-confirmation.
 RUN git -C /app apply --check /tmp/disable-signup-email-confirmation.patch \
  && git -C /app apply /tmp/disable-signup-email-confirmation.patch
 
-# Replace upstream's public and third-party tile providers with the OpenMap
-# tile endpoint. The layer points only to the OpenMap-owned Mapnik renderer.
+# Use the upstream Rails layer switcher and its MapLibre-Leaflet adapter.
+# The only base layer is the OpenMap-owned vector style; no public OSM or
+# third-party tile providers are configured as fallbacks.
 RUN cat > config/layers.yml <<'YAML'
-- leafletOsmId: "OpenMap"
+- leafletOsmId: "MaplibreGL"
   code: "O"
   layerId: "openmap"
   nameId: "standard"
   canEmbed: true
   maxZoom: 22
-  tileUrl: "https://openmap-renderer.onrender.com/tiles/{z}/{x}/{y}.png"
+  isVectorStyle: true
+  styleUrl: "https://openmap-renderer.onrender.com/style.json"
 YAML
 
 # Puma is added as the production HTTP server.
@@ -96,9 +98,9 @@ RUN cat > /entrypoint.sh <<'SH'
 #!/bin/sh
 set -eu
 
-: "${DATABASE_URL:?DATABASE_URL must point to the isolated OpenMap OSM database}"
-: "${SECRET_KEY_BASE:?SECRET_KEY_BASE must be configured}"
-: "${OPENMAP_PUBLIC_HOST:?Set OPENMAP_PUBLIC_HOST to the public website hostname}"
+: "$DATABASE_URL"
+: "$SECRET_KEY_BASE"
+: "$OPENMAP_PUBLIC_HOST"
 
 # settings.local.yml is YAML, not ERB. Generate it from validated environment
 # values rather than leaving ERB expressions for the Rails settings loader.
@@ -134,7 +136,7 @@ settings["id_application"] = id_application if id_application && !id_application
 File.write("config/settings.local.yml", YAML.dump(settings))
 '
 
-if [ "${OPENMAP_DB_BOOTSTRAP:-false}" = "true" ]; then
+if [ "$OPENMAP_DB_BOOTSTRAP" = "true" ]; then
   existing_tables="$(psql "$DATABASE_URL" -Atqc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND tablename <> 'spatial_ref_sys'")"
   if [ "$existing_tables" != "0" ]; then
     echo "Refusing to initialize: target database is not empty." >&2
@@ -143,7 +145,7 @@ if [ "${OPENMAP_DB_BOOTSTRAP:-false}" = "true" ]; then
   RAILS_ENV=production bundle exec rails db:prepare
 fi
 
-exec bundle exec puma -C config/puma.rb -b "tcp://0.0.0.0:${PORT:-3000}" -t 3:3
+exec bundle exec puma -C config/puma.rb -b "tcp://0.0.0.0:$PORT" -t 3:3
 SH
 RUN chmod +x /entrypoint.sh
 

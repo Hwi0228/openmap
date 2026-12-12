@@ -8,6 +8,191 @@ MAX_ZOOM = 22
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
 
+STYLE = {
+    "version": 8,
+    "name": "OpenMap",
+    "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+    "sources": {
+        "openmap": {
+            "type": "vector",
+            "tiles": [
+                "https://openmap-renderer.onrender.com/tiles/{z}/{x}/{y}.mvt"
+            ],
+            "minzoom": 0,
+            "maxzoom": MAX_ZOOM,
+            "attribution": "© OpenMap contributors"
+        }
+    },
+    "layers": [
+        {
+            "id": "background",
+            "type": "background",
+            "paint": {"background-color": "#dceaf0"}
+        },
+        {
+            "id": "landuse",
+            "type": "fill",
+            "source": "openmap",
+            "source-layer": "areas",
+            "filter": ["has", "landuse"],
+            "paint": {
+                "fill-color": [
+                    "match", ["get", "landuse"],
+                    "residential", "#e9e5d8",
+                    "industrial", "#e6e0d8",
+                    "commercial", "#eee5d7",
+                    "forest", "#dce8d3",
+                    "grass", "#e7eddc",
+                    "#e9e5d8"
+                ],
+                "fill-opacity": 0.85
+            }
+        },
+        {
+            "id": "natural-areas",
+            "type": "fill",
+            "source": "openmap",
+            "source-layer": "areas",
+            "filter": ["has", "natural"],
+            "paint": {
+                "fill-color": [
+                    "match", ["get", "natural"],
+                    "water", "#9dc9df",
+                    "wood", "#8fac79",
+                    "forest", "#8fac79",
+                    "grassland", "#cbd7a7",
+                    "scrub", "#b9bd88",
+                    "desert", "#e3c58c",
+                    "tundra", "#d7ddd5",
+                    "wetland", "#9fbeaa",
+                    "bare_rock", "#b1a596",
+                    "#e9e3d4"
+                ]
+            }
+        },
+        {
+            "id": "parks",
+            "type": "fill",
+            "source": "openmap",
+            "source-layer": "areas",
+            "filter": ["==", ["get", "leisure"], "park"],
+            "paint": {"fill-color": "#dcebd4"}
+        },
+        {
+            "id": "buildings",
+            "type": "fill",
+            "source": "openmap",
+            "source-layer": "areas",
+            "filter": ["has", "building"],
+            "paint": {
+                "fill-color": "#d8d2c8",
+                "fill-outline-color": "#c8c0b5"
+            }
+        },
+        {
+            "id": "waterways",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "lines",
+            "filter": ["has", "waterway"],
+            "paint": {
+                "line-color": "#9dc9df",
+                "line-width": [
+                    "interpolate", ["linear"], ["zoom"],
+                    5, 0.6,
+                    14, 2.2
+                ]
+            }
+        },
+        {
+            "id": "tectonic-boundaries",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "lines",
+            "filter": ["==", ["get", "terrain_type"], "plate_boundary"],
+            "paint": {
+                "line-color": [
+                    "match", ["get", "plate_boundary"],
+                    "convergent", "#d95d50",
+                    "divergent", "#55a9e8",
+                    "transform", "#e5bd58",
+                    "#56616b"
+                ],
+                "line-width": [
+                    "interpolate", ["linear"], ["zoom"],
+                    1, 1.2,
+                    8, 2.6
+                ]
+            }
+        },
+        {
+            "id": "road-casing",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "lines",
+            "filter": ["has", "highway"],
+            "paint": {
+                "line-color": "#ffffff",
+                "line-width": [
+                    "interpolate", ["linear"], ["zoom"],
+                    5, 1.1,
+                    10, 3.2,
+                    15, 7.5
+                ],
+                "line-cap": "round",
+                "line-join": "round"
+            }
+        },
+        {
+            "id": "roads",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "lines",
+            "filter": ["has", "highway"],
+            "paint": {
+                "line-color": [
+                    "match", ["get", "highway"],
+                    "motorway", "#e7a47e",
+                    "trunk", "#e9c18a",
+                    "primary", "#f0c78e",
+                    "#ffffff"
+                ],
+                "line-width": [
+                    "interpolate", ["linear"], ["zoom"],
+                    5, 0.45,
+                    10, 1.5,
+                    15, 4.0
+                ],
+                "line-cap": "round",
+                "line-join": "round"
+            }
+        },
+        {
+            "id": "feature-labels",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "lines",
+            "filter": ["all", ["has", "name"], ["!=", ["get", "name"], ""]],
+            "layout": {
+                "symbol-placement": "line",
+                "text-field": ["get", "name"],
+                "text-font": ["Open Sans Regular"],
+                "text-size": [
+                    "interpolate", ["linear"], ["zoom"],
+                    10, 10,
+                    16, 13
+                ],
+                "text-max-angle": 35
+            },
+            "paint": {
+                "text-color": "#59636b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        }
+    ]
+}
+
 MVT_SQL = """
 WITH tile_bounds AS (
     SELECT ST_TileEnvelope(%s, %s, %s) AS geom
@@ -133,7 +318,7 @@ SELECT
 
 @app.after_request
 def add_public_tile_headers(response):
-    # Public map features are read cross-origin by the Pages viewer.
+    # Public map features are read cross-origin by the Rails website.
     response.headers["Access-Control-Allow-Origin"] = "*"
     response.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type"
@@ -146,8 +331,14 @@ def index():
         "service": "openmap-renderer",
         "engine": "PostGIS MVT",
         "status": "ok",
+        "style_url": "/style.json",
         "tile_url": "/tiles/{z}/{x}/{y}.mvt",
     })
+
+
+@app.get("/style.json")
+def map_style():
+    return jsonify(STYLE)
 
 
 @app.get("/health")

@@ -4,25 +4,29 @@
 
 Build OpenMap by reusing upstream OpenStreetMap software, interfaces, protocols, and data models instead of maintaining a parallel OSM-inspired editing backend.
 
-**Data policy:** OpenMap stores its own fictional-world data. No OpenStreetMap planet dump, regional extract, or bulk OSM feature dataset is imported into the primary database. Reusing software and protocols is separate from importing OSM data.
+Data policy: OpenMap stores its own fictional-world data. No OpenStreetMap planet dump, regional extract, or bulk OSM feature dataset is imported into the primary database. Reusing software and protocols is separate from importing OSM data.
 
 ## Upstream components
 
 ### Website and API: openstreetmap-website
 
-Use the upstream Rails application as the canonical website and OSM API v0.6 implementation. It owns accounts, OAuth, changesets, history, API writes, and the authoritative database schema.
+Use the upstream Rails application as the canonical website and API v0.6 implementation. It owns accounts, OAuth, changesets, history, API writes, and the authoritative database schema.
+
+The production frontend is the Render service at https://openmap-website-hrzf.onrender.com. Its homepage remains the upstream Rails map UI and layer switcher.
 
 ### Editor: iD
 
-Use the upstream iD editor without a custom recreation of its editing interface. GitHub Pages builds a pinned upstream release and publishes the original HTML, CSS, JavaScript, and assets.
+Use the upstream iD editor without a custom recreation of its editing interface. The Rails website embeds iD and uses the existing OAuth configuration through OPENMAP_ID_APPLICATION.
 
-The build receives the OpenMap OAuth origin, API URL, and OAuth client ID through GitHub Actions variables. Until these are configured, the build uses `api.openmap.invalid` for both authentication and API traffic. This is a fail-closed placeholder: do not replace it with public OSM endpoints.
+The separate GitHub Pages build is intentionally left unchanged and is not the production frontend.
 
 ### Map browsing and rendering
 
-Use MapLibre GL JS in the browser to render OpenMap vector tiles with WebGL. The Render tile service reads only the isolated OpenMap Rails database and uses PostGIS `ST_AsMVT` and `ST_AsMVTGeom` to produce tile-bounded MVT layers.
+The Rails homepage uses the upstream MapLibre-Leaflet integration to display the OpenMap vector style while preserving the existing Rails map controls and overlays.
 
-The viewer is a separate Pages entry point (`/map.html`); the upstream iD editor remains at the root. This keeps browsing/rendering separate from editing.
+The Render tile service reads only the isolated OpenMap Rails database and uses PostGIS ST_AsMVT and ST_AsMVTGeom to produce tile-bounded MVT layers. The style document is served at /style.json and vector tiles at /tiles/{z}/{x}/{y}.mvt.
+
+The built-in Rails overlays for map notes, map data, and public GPS traces remain available. The Korean label "지도 문제를 해결하기 위해 오버레이를 활성화" is the section heading above these overlays.
 
 ### API acceleration: cgimap
 
@@ -36,9 +40,9 @@ The vector tile service constructs way geometry from the Rails current-object ta
 
 ## Hosting
 
-- GitHub Pages: upstream iD editor and MapLibre viewer.
 - Render: upstream Rails website/API and PostGIS MVT tile service.
-- Neon: isolated `openmap_osm` database for Rails data.
+- Neon: isolated openmap_osm database for Rails data.
+- GitHub Pages: existing build left unchanged; not the production frontend.
 - Existing legacy FastAPI Render service and Neon default branch: retain unchanged.
 
 ## Non-goals

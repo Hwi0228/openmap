@@ -4,57 +4,50 @@ This directory deploys the official OpenStreetMap Rails website and API, not a l
 
 ## Upstream source
 
-The Dockerfile checks out the upstream `openstreetmap-website` repository at:
+The Dockerfile checks out the upstream openstreetmap-website repository at:
 
-`d6dda62f79c81856e6f429b302bbe75c5c9ea00b`
+d6dda62f79c81856e6f429b302bbe75c5c9ea00b
 
 The upstream Rails application provides the website, accounts, OAuth provider, changesets, history, and OSM API v0.6. The container adds Puma as the production HTTP server and supplies deployment configuration.
 
-OpenMap carries one narrowly scoped policy patch in `patches/disable-signup-email-confirmation.patch`: newly registered accounts are activated immediately instead of being left pending until an email confirmation link is used. Email addresses remain required for account identity and account-related communication. The upstream email-change confirmation flow is unchanged.
+The service at https://openmap-website-hrzf.onrender.com is the production website and frontend. Its homepage uses the upstream Rails map UI, including the existing layer switcher, map notes, map data, public GPS traces, and embedded iD editor.
+
+OpenMap carries one narrowly scoped policy patch in patches/disable-signup-email-confirmation.patch: newly registered accounts are activated immediately instead of being left pending until an email confirmation link is used. Email addresses remain required for account identity and account-related communication. The upstream email-change confirmation flow is unchanged.
 
 ## iD editor OAuth
 
-The embedded upstream iD editor reads its OAuth client ID from the Rails `id_application` setting. The entrypoint maps the Render environment variable `OPENMAP_ID_APPLICATION` to that setting.
+The embedded upstream iD editor reads its OAuth client ID from the Rails id_application setting. The entrypoint maps the Render environment variable OPENMAP_ID_APPLICATION to that setting.
 
-Register an OAuth 2 application on the OpenMap website with the website origin as its redirect URI, then set only its **Client ID** as `OPENMAP_ID_APPLICATION` in Render. Do not put the Client Secret in this variable. Without the Client ID, the upstream website intentionally reports that iD is not configured.
+Register an OAuth 2 application on the OpenMap website with the website origin as its redirect URI, then set only its Client ID as OPENMAP_ID_APPLICATION in Render. Do not put the Client Secret in this variable. Without the Client ID, the upstream website intentionally reports that iD is not configured.
 
-The GitHub Pages build of iD has separate build-time variables (`OPENMAP_OAUTH_CLIENT_ID`, `OPENMAP_OAUTH_URL`, and `OPENMAP_API_URL`); those do not configure the Rails-embedded editor.
+The GitHub Pages build of iD has separate build-time variables (OPENMAP_OAUTH_CLIENT_ID, OPENMAP_OAUTH_URL, and OPENMAP_API_URL); those do not configure the Rails-embedded editor. GitHub Pages is intentionally left unchanged and is not the production frontend.
 
-## Base map and renderer
+## Base map and overlays
 
-The upstream `config/layers.yml` is replaced at image build time with one OpenMap layer:
+The Rails homepage uses the upstream MapLibre-Leaflet integration for vector-style base layers. Its only configured base layer is OpenMap:
 
-- Tile URL: `/tiles/{z}/{x}/{y}.png`
-- No public OSM tile, CyclOSM, HOT, MapTiler, or other third-party base layers are exposed.
-- The URL is reserved for the OpenMap-owned renderer. Until that renderer is deployed, the base map is blank; there is deliberately no fallback to public OpenStreetMap tiles.
+- Style URL: https://openmap-renderer.onrender.com/style.json
+- Vector tiles: https://openmap-renderer.onrender.com/tiles/{z}/{x}/{y}.mvt
+- No public OSM tile, CyclOSM, HOT, MapTiler, or other third-party base layers are configured as fallbacks.
 
-This is separate from the Rails API. The API database contains only OpenMap-created objects and is not populated from OSM planet files or regional extracts. The renderer must later consume this same OpenMap database.
+The upstream layer panel already provides the map-notes, map-data, and public-GPS-traces overlays. The Korean text "지도 문제를 해결하기 위해 오버레이를 활성화" is the section heading for those overlays, not a separate overlay. These controls remain part of the Rails UI.
 
 ## Database safety
 
-The service must use a **new, empty PostgreSQL + PostGIS database**. Do not point it at the existing prototype Neon branch or the legacy FastAPI schema.
+The service must use the isolated PostgreSQL + PostGIS database openmap_osm. Do not point it at the existing prototype Neon branch or the legacy FastAPI schema.
 
-The Render Blueprint deliberately requests `DATABASE_URL` as a manual environment variable. Add the connection string for the new isolated Neon database in the Render Dashboard; never commit it or paste it into source control.
+The Render Blueprint deliberately requests DATABASE_URL as a manual environment variable. Add the connection string for the new isolated Neon database in the Render Dashboard; never commit it or paste it into source control.
 
 Database initialization is disabled by default:
 
-- `OPENMAP_DB_BOOTSTRAP=false`: start the app without running migrations.
-- Set `OPENMAP_DB_BOOTSTRAP=true` only after verifying that `DATABASE_URL` targets the new, empty database. The entrypoint checks that the public schema has no application tables before running upstream `rails db:prepare`; it refuses to initialize a non-empty database.
+- OPENMAP_DB_BOOTSTRAP=false: start the app without running migrations.
+- Set OPENMAP_DB_BOOTSTRAP=true only after verifying that DATABASE_URL targets the new, empty database. The entrypoint checks that the public schema has no application tables before running upstream rails db:prepare; it refuses to initialize a non-empty database.
 
 No prototype tables are copied or migrated.
 
-## Render deployment
-
-A separate Blueprint is defined in this directory's `render.yaml`. It creates only the new `openmap-website` service and does not adopt or replace the existing `openmap-api` service.
-
-The first sync is intentionally not auto-approved. Review the planned service, set the manual `DATABASE_URL`, and approve the sync from Render when ready.
-
-The service uses Render's generated hostname through `RENDER_EXTERNAL_HOSTNAME`. Set the production host and database first; keep the app in a non-editing state until the iD OAuth client is registered and the Pages variables are configured.
-
 ## Current limitations
 
-- This is the upstream Rails website/API layer; the OpenMap tile renderer is not deployed yet.
-- OpenMap has no imported OSM planet or regional data. The API database starts empty.
-- The Rails map layer now points only to the future OpenMap tile endpoint, so map backgrounds remain blank until the renderer is online.
-- Email delivery is not required for initial signup; password-reset and account-notification email delivery still need SMTP configuration and a mail-job worker.
-- OAuth client registration, storage persistence, backups, and production process sizing still require configuration.
+- The vector style currently renders the feature classes exposed by the MVT service: land use, natural areas, parks, buildings, roads, waterways, tectonic boundaries, and way labels.
+- Point features and relation-derived geometry are not yet included in the MVT service.
+- The embedded iD editor remains a separate editing interface and is not replaced by MapLibre.
+- Email delivery, persistent storage, backups, and production process sizing still require configuration.
