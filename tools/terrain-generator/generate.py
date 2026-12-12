@@ -244,10 +244,46 @@ class World:
             accum=[1.0]*len(pts)
             for i in sorted(range(len(pts)),key=lambda j:vals[j]["elevation"],reverse=True):
                 if i in down: accum[down[i]]+=accum[i]
-            for i,j in down.items():
-                if accum[i]>=max(7,len(pts)/24) and vals[i]["flow"]>.12:
-                    way([pts[i],pts[j]],{**common,"waterway":"river","openmap:terrain:type":"river",
-                         "openmap:continent":name,"openmap:env:flow":f"{accum[i]:.1f}"},False)
+            # Select channel-bearing TIN edges, then join them into connected
+            # multi-node reaches. Split only at headwaters and confluences.
+            threshold=max(6.0,len(pts)/45.0)
+            channels={i:j for i,j in down.items()
+                      if accum[i]>=threshold and vals[i]["flow"]>.07}
+            upstream=defaultdict(list)
+            for i,j in channels.items():
+                if j in channels: upstream[j].append(i)
+            starts=sorted(i for i in channels if len(upstream[i])!=1)
+            visited=set()
+            paths=[]
+            for start in starts:
+                current=start
+                path=[start]
+                while current in channels:
+                    nxt=channels[current]
+                    edge=(current,nxt)
+                    if edge in visited: break
+                    visited.add(edge)
+                    path.append(nxt)
+                    current=nxt
+                    if current not in channels or len(upstream[current])!=1: break
+                if len(path)>=3: paths.append(path)
+            # Drainage is acyclic because every edge descends in elevation, but
+            # retain a deterministic fallback for any unvisited channel edge.
+            for start in sorted(channels):
+                if (start,channels[start]) in visited: continue
+                current=start
+                path=[start]
+                while current in channels and (current,channels[current]) not in visited:
+                    nxt=channels[current]
+                    visited.add((current,nxt))
+                    path.append(nxt)
+                    current=nxt
+                if len(path)>=3: paths.append(path)
+            for path in paths:
+                flow_value=max(accum[i] for i in path[:-1])
+                way([pts[i] for i in path],
+                    {**common,"waterway":"river","openmap:terrain:type":"river",
+                     "openmap:continent":name,"openmap:env:flow":f"{flow_value:.1f}"},False)
         ET.indent(root,space="  "); ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
 def main():
     p=argparse.ArgumentParser(description="Continuous vector continents with dissolved rugged TIN terrain")

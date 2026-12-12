@@ -9,7 +9,7 @@ No OpenStreetMap source geometry, regular raster grid, or post-generation curve 
 - Coast irregularity is introduced in the initial vector construction; no Chaikin or other smoothing pass is applied.
 - TIN is an internal analysis structure only. Adjacent same-biome faces are dissolved by shared-edge cancellation; only exterior multi-vertex polygons are exported.
 - Stronger mountain belts, ridged fractal relief, high-frequency terrain variation, incised valleys, escarpments, and broad basins create more rugged topography.
-- Rivers are generated from downhill flow accumulation; lakes are limited to larger inland lowlands.
+- Rivers are assembled into connected multi-node reaches and split at headwaters/confluences using downhill flow accumulation; lakes are limited to larger inland lowlands.
 
 ## Environmental fields
 

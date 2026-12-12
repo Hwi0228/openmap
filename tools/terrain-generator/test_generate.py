@@ -15,6 +15,20 @@ class TerrainTests(unittest.TestCase):
         self.assertEqual(len(set(merged[0][1])),4)
         self.assertAlmostEqual(abs(ring_area(merged[0][1])),1.0,places=6)
 
+    def test_drainage_edges_join_into_connected_river_reaches(self):
+        world=World(20261212); world.build(160)
+        with tempfile.TemporaryDirectory() as folder:
+            output=Path(folder)/"rivers.osm"
+            world.export(output)
+            root=ET.parse(output).getroot()
+        rivers=[]
+        for way in root.findall("way"):
+            tags={t.attrib["k"]:t.attrib["v"] for t in way.findall("tag")}
+            if tags.get("waterway")=="river":
+                rivers.append([nd.attrib["ref"] for nd in way.findall("nd")])
+        self.assertTrue(rivers)
+        self.assertTrue(all(len(set(path))>=3 for path in rivers))
+
     def test_three_major_landmasses_and_environment(self):
         world=World(20261212); world.build(160)
         self.assertEqual(len(world.coasts),3)
@@ -42,7 +56,7 @@ class TerrainTests(unittest.TestCase):
             tags={t.attrib["k"]:t.attrib["v"] for t in way.findall("tag")}
             self.assertTrue(refs and all(r in node_ids for r in refs))
             if tags.get("waterway")=="river":
-                self.assertGreaterEqual(len(set(refs)),2)
+                self.assertGreaterEqual(len(set(refs)),3)
             else:
                 self.assertEqual(refs[0],refs[-1])
                 self.assertGreaterEqual(len(set(refs[:-1])),4)
