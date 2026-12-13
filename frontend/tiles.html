@@ -51,6 +51,22 @@
     .bar { height:100%; min-width:2px; border-radius:10px; background:linear-gradient(90deg,#4b9eaf,#83d3dc); }
     .zoom-count { color:#a8b8c2; font-variant-numeric:tabular-nums; }
     .lower-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr); gap:14px; margin-top:14px; }
+    .runtime-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0; }
+    .resource { padding:16px; background:#17232d; border:1px solid var(--line); border-radius:13px; }
+    .resource-top { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+    .resource-value { font-size:22px; font-weight:750; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+    .resource-limit { color:var(--muted); font-size:10px; }
+    .meter { height:8px; background:#263640; border-radius:20px; overflow:hidden; margin-top:13px; }
+    .meter-fill { height:100%; width:0; background:linear-gradient(90deg,#4b9eaf,#83d3dc); border-radius:20px; transition:width .35s; }
+    .meter-fill.warn { background:linear-gradient(90deg,#d4a45e,#e57e72); }
+    .runtime-note { color:var(--muted); font-size:10px; margin-top:8px; }
+    .active-list { display:flex; flex-direction:column; gap:9px; }
+    .active-item { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 11px; border:1px solid #2b3c47; border-radius:8px; background:#1a2933; font-size:11px; }
+    .active-coord { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; color:#d9edf2; }
+    .active-age { color:var(--amber); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .load-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+    .load-stat { padding:12px; background:#1a2933; border-radius:9px; }
+    .load-stat strong { display:block; margin-top:6px; font-size:20px; font-variant-numeric:tabular-nums; }
     .table-wrap { overflow:auto; }
     table { width:100%; border-collapse:collapse; font-size:11px; white-space:nowrap; }
     th { color:#8295a1; font-weight:650; text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
@@ -64,6 +80,7 @@
     .error { color:#f0a29a; }
     @media(max-width:900px) {
       .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .runtime-grid { grid-template-columns:1fr 1fr; }
       .main-grid,.lower-grid { grid-template-columns:1fr; }
       #tile-map { height:360px; }
     }
@@ -71,6 +88,7 @@
       .shell { padding-top:20px; }
       header { align-items:flex-start; flex-direction:column; }
       .metrics { gap:8px; }
+      .runtime-grid { grid-template-columns:1fr; }
       .metric { padding:13px; min-height:100px; }
       .metric-value { font-size:24px; }
       #tile-map { height:300px; }
@@ -104,6 +122,24 @@
       <article class="metric"><div class="metric-label">마지막 타일 생성</div><div class="metric-value" id="last-generated" style="font-size:19px">—</div><div class="metric-note" id="last-generated-note">생성 기록 대기 중</div></article>
     </section>
 
+    <section class="runtime-grid" aria-label="서버 리소스 사용량">
+      <article class="resource">
+        <div class="resource-top"><div class="metric-label">CPU 사용률</div><div class="resource-value" id="cpu-value">—</div></div>
+        <div class="meter"><div class="meter-fill" id="cpu-meter"></div></div>
+        <div class="runtime-note" id="cpu-note">컨테이너 CPU quota 기준</div>
+      </article>
+      <article class="resource">
+        <div class="resource-top"><div class="metric-label">메모리 사용량</div><div class="resource-value" id="memory-value">—</div></div>
+        <div class="meter"><div class="meter-fill" id="memory-meter"></div></div>
+        <div class="runtime-note" id="memory-note">컨테이너 cgroup 기준</div>
+      </article>
+      <article class="resource">
+        <div class="resource-top"><div class="metric-label">파일시스템 사용량</div><div class="resource-value" id="disk-value">—</div></div>
+        <div class="meter"><div class="meter-fill" id="disk-meter"></div></div>
+        <div class="runtime-note" id="disk-note">컨테이너 임시 파일시스템</div>
+      </article>
+    </section>
+
     <section class="main-grid">
       <article class="panel">
         <div class="panel-head">
@@ -117,6 +153,23 @@
         <div class="panel-head"><div><h2>Zoom 레벨별 캐시</h2><div class="muted" style="margin-top:4px">현재 revision에 포함된 타일</div></div></div>
         <div class="zoom-list" id="zoom-list"><div class="empty">데이터를 불러오는 중…</div></div>
       </aside>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel">
+        <div class="panel-head"><div><h2>현재 생성 중인 타일</h2><div class="muted" style="margin-top:4px">캐시 미스 후 PostGIS가 MVT를 계산 중인 요청</div></div><span class="live"><span class="dot"></span><span id="active-count">0 active</span></span></div>
+        <div class="active-list" id="active-tiles"><div class="empty">현재 생성 중인 타일이 없습니다.</div></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h2>최근 5분 요청 부하</h2><div class="muted" style="margin-top:4px">프로세스가 관측한 타일 요청</div></div></div>
+        <div class="load-grid">
+          <div class="load-stat"><div class="metric-label">타일 요청</div><strong id="requests-5m">—</strong></div>
+          <div class="load-stat"><div class="metric-label">캐시 적중</div><strong id="hits-5m">—</strong></div>
+          <div class="load-stat"><div class="metric-label">캐시 미스 / 생성</div><strong id="misses-5m">—</strong></div>
+          <div class="load-stat"><div class="metric-label">생성 오류</div><strong id="errors-5m">—</strong></div>
+        </div>
+        <div class="runtime-note" id="lifetime-note">프로세스 시작 이후 누적</div>
+      </article>
     </section>
 
     <section class="lower-grid">
@@ -159,6 +212,12 @@
       return (value / Math.pow(1024, index)).toFixed(index === 0 ? 0 : 2) + " " + units[index];
     };
     const date = (value) => value ? new Date(value).toLocaleString("ko-KR", { month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit" }) : "기록 없음";
+    const age = (seconds) => seconds < 60 ? seconds.toFixed(1) + "초" : Math.floor(seconds / 60) + "분 " + Math.floor(seconds % 60) + "초";
+    const setMeter = (id, percent) => {
+      const meter = $(id);
+      meter.style.width = Math.max(0, Math.min(100, percent || 0)) + "%";
+      meter.classList.toggle("warn", percent >= 80);
+    };
     const tileBounds = (z, x, y) => {
       const n = Math.pow(2, z);
       const lon1 = x / n * 360 - 180;
@@ -274,6 +333,58 @@
         });
       }
       updateMap(data);
+      renderRuntime(data.runtime || {});
+    }
+
+    function renderRuntime(runtime) {
+      const cpu = runtime.cpu || {};
+      const memory = runtime.memory || {};
+      const disk = runtime.filesystem || {};
+      const cpuPercent = cpu.usage_percent_of_limit;
+      $("cpu-value").textContent = cpuPercent == null ? "측정 중" : cpuPercent.toFixed(1) + "%";
+      $("cpu-note").textContent = cpu.quota_cores == null ? "CPU quota 정보를 읽을 수 없음" : "할당량 " + cpu.quota_cores + " vCPU 기준";
+      setMeter("cpu-meter", cpuPercent);
+      const memPercent = memory.used_percent;
+      $("memory-value").textContent = memory.used_bytes == null ? "—" : bytes(memory.used_bytes);
+      $("memory-note").textContent = memory.limit_bytes ? bytes(memory.used_bytes) + " / " + bytes(memory.limit_bytes) + " · " + memPercent.toFixed(1) + "%" : "메모리 제한 정보를 읽을 수 없음";
+      setMeter("memory-meter", memPercent);
+      const diskPercent = disk.used_percent;
+      $("disk-value").textContent = disk.total_bytes ? diskPercent.toFixed(1) + "%" : "—";
+      $("disk-note").textContent = disk.total_bytes ? bytes(disk.used_bytes) + " / " + bytes(disk.total_bytes) + " · 임시 저장소" : "파일시스템 정보를 읽을 수 없음";
+      setMeter("disk-meter", diskPercent);
+
+      const active = runtime.active_generations || [];
+      $("active-count").textContent = active.length + " active";
+      const list = $("active-tiles");
+      list.replaceChildren();
+      if (!active.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "현재 생성 중인 타일이 없습니다.";
+        list.appendChild(empty);
+      } else {
+        active.forEach((tile) => {
+          const row = document.createElement("div");
+          row.className = "active-item";
+          const coord = document.createElement("span");
+          coord.className = "active-coord";
+          coord.textContent = "z" + tile.z + " / x" + tile.x + " / y" + tile.y;
+          const started = new Date(tile.started_at).getTime();
+          const elapsed = Math.max(0, (Date.now() - started) / 1000);
+          const time = document.createElement("span");
+          time.className = "active-age";
+          time.textContent = age(elapsed) + " · rev " + tile.revision;
+          row.append(coord, time);
+          list.appendChild(row);
+        });
+      }
+      const recent = runtime.recent_5m || {};
+      $("requests-5m").textContent = number(recent.tile_requests);
+      $("hits-5m").textContent = number(recent.cache_hits);
+      $("misses-5m").textContent = number(recent.cache_misses);
+      $("errors-5m").textContent = number(recent.generation_errors);
+      const life = runtime.lifetime || {};
+      $("lifetime-note").textContent = "프로세스 시작 이후 · 적중 " + number(life.cache_hits) + " / 미스 " + number(life.cache_misses) + " / 오류 " + number(life.generation_errors);
     }
 
     async function refresh() {

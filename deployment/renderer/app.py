@@ -1,4 +1,9 @@
 import os
+import shutil
+import threading
+import time
+from collections import deque
+from datetime import datetime, timezone
 from flask import Flask, Response, abort, jsonify
 import psycopg2
 
@@ -7,6 +12,102 @@ app = Flask(__name__)
 MAX_ZOOM = 22
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
+
+# In-process telemetry. The renderer currently runs one instance and one
+# Gunicorn worker; the lock keeps threaded request updates consistent.
+_telemetry_lock = threading.Lock()
+_active_generations = {}
+_tile_events = deque(maxlen=5000)
+_lifetime_counts = {"cache_hits": 0, "cache_misses": 0, "generation_errors": 0}
+_cpu_sample = None
+
+
+def _record_tile_event(kind):
+    now = time.time()
+    with _telemetry_lock:
+        _tile_events.append((now, kind))
+        if kind in _lifetime_counts:
+            _lifetime_counts[kind] += 1
+
+
+def _read_int(path):
+    try:
+        with open(path, "r", encoding="ascii") as handle:
+            value = handle.read().strip()
+        return None if value == "max" else int(value)
+    except (OSError, ValueError):
+        return None
+
+
+def _runtime_stats():
+    global _cpu_sample
+    now = time.monotonic()
+    cpu_usage = None
+    cpu_quota = None
+    try:
+        with open("/sys/fs/cgroup/cpu.max", "r", encoding="ascii") as handle:
+            quota, period = handle.read().split()
+        if quota != "max":
+            cpu_quota = int(quota) / int(period)
+    except (OSError, ValueError, ZeroDivisionError):
+        pass
+
+    try:
+        with open("/sys/fs/cgroup/cpu.stat", "r", encoding="ascii") as handle:
+            cpu_values = dict(
+                line.split() for line in handle if len(line.split()) == 2
+            )
+        usage_usec = int(cpu_values.get("usage_usec", "0"))
+        with _telemetry_lock:
+            previous = _cpu_sample
+            _cpu_sample = (now, usage_usec)
+        if previous and cpu_quota:
+            elapsed = now - previous[0]
+            if elapsed > 0:
+                used_cores = (usage_usec - previous[1]) / 1_000_000 / elapsed
+                cpu_usage = min(100.0, max(0.0, used_cores / cpu_quota * 100.0))
+    except (OSError, ValueError):
+        pass
+
+    memory_used = _read_int("/sys/fs/cgroup/memory.current")
+    memory_limit = _read_int("/sys/fs/cgroup/memory.max")
+    try:
+        disk = shutil.disk_usage("/")
+        disk_stats = {"used_bytes": disk.used, "total_bytes": disk.total,
+                      "free_bytes": disk.free,
+                      "used_percent": round(disk.used / disk.total * 100, 2) if disk.total else None,
+                      "kind": "container filesystem (ephemeral)"}
+    except OSError:
+        disk_stats = None
+
+    cutoff = time.time() - 300
+    with _telemetry_lock:
+        recent = [kind for timestamp, kind in _tile_events if timestamp >= cutoff]
+        active = list(_active_generations.values())
+        lifetime = dict(_lifetime_counts)
+
+    return {
+        "cpu": {
+            "usage_percent_of_limit": round(cpu_usage, 2) if cpu_usage is not None else None,
+            "quota_cores": round(cpu_quota, 3) if cpu_quota is not None else None,
+        },
+        "memory": {
+            "used_bytes": memory_used,
+            "limit_bytes": memory_limit,
+            "used_percent": round(memory_used / memory_limit * 100, 2)
+                if memory_used is not None and memory_limit else None,
+        },
+        "filesystem": disk_stats,
+        "active_generations": sorted(active, key=lambda item: item["started_at"]),
+        "recent_5m": {
+            "tile_requests": len(recent),
+            "cache_hits": recent.count("cache_hits"),
+            "cache_misses": recent.count("cache_misses"),
+            "generation_errors": recent.count("generation_errors"),
+        },
+        "lifetime": lifetime,
+        "sampled_at": datetime.now(timezone.utc).isoformat(),
+    }
 
 STYLE = {
     "version": 8,
@@ -434,26 +535,40 @@ def vector_tile(z, x, y):
                 cached = cursor.fetchone()
                 if cached is not None:
                     content = bytes(cached[0])
+                    _record_tile_event("cache_hits")
                 else:
-                    cursor.execute(MVT_SQL, (z, x, y))
-                    row = cursor.fetchone()
-                    content = bytes(row[0]) if row and row[0] else b""
+                    _record_tile_event("cache_misses")
+                    generation_id = "%s/%s/%s:%s" % (z, x, y, time.monotonic_ns())
+                    with _telemetry_lock:
+                        _active_generations[generation_id] = {
+                            "z": z, "x": x, "y": y, "revision": revision,
+                            "started_at": datetime.now(timezone.utc).isoformat(),
+                            "started_monotonic": time.monotonic(),
+                        }
+                    try:
+                        cursor.execute(MVT_SQL, (z, x, y))
+                        row = cursor.fetchone()
+                        content = bytes(row[0]) if row and row[0] else b""
 
-                    cursor.execute(
-                        """
-                        INSERT INTO openmap_vector_tile_cache (z, x, y, revision, tile)
-                        VALUES (%s, %s, %s, %s, %s)
-                        ON CONFLICT (z, x, y, revision) DO NOTHING
-                        """,
-                        (z, x, y, revision, psycopg2.Binary(content)),
-                    )
-                    # Opportunistically discard stale generations without making
-                    # cache reads depend on a background cleanup service.
-                    cursor.execute(
-                        "DELETE FROM openmap_vector_tile_cache WHERE revision < %s",
-                        (revision,),
-                    )
+                        cursor.execute(
+                            """
+                            INSERT INTO openmap_vector_tile_cache (z, x, y, revision, tile)
+                            VALUES (%s, %s, %s, %s, %s)
+                            ON CONFLICT (z, x, y, revision) DO NOTHING
+                            """,
+                            (z, x, y, revision, psycopg2.Binary(content)),
+                        )
+                        # Opportunistically discard stale generations without making
+                        # cache reads depend on a background cleanup service.
+                        cursor.execute(
+                            "DELETE FROM openmap_vector_tile_cache WHERE revision < %s",
+                            (revision,),
+                        )
+                    finally:
+                        with _telemetry_lock:
+                            _active_generations.pop(generation_id, None)
     except Exception:
+        _record_tile_event("generation_errors")
         app.logger.exception("Vector tile generation failed at z=%s x=%s y=%s", z, x, y)
         return Response(
             "Vector tile temporarily unavailable",
@@ -548,9 +663,8 @@ def tile_cache_stats():
             "last_generated_at": summary[4].isoformat() if summary[4] else None,
             "zoom_levels": zoom_levels,
             "recent_tiles": recent_tiles,
-            "updated_at": __import__("datetime").datetime.now(
-                __import__("datetime").timezone.utc
-            ).isoformat(),
+            "runtime": _runtime_stats(),
+            "updated_at": datetime.now(timezone.utc).isoformat(),
         })
         response.headers["Cache-Control"] = "no-store"
         return response
