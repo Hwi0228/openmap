@@ -371,7 +371,7 @@ STYLE = {
             "paint": {
                 "line-color": "#845283",
                 "line-opacity": 0.6,
-                "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.75, 11, 1, 12, 1.25, 13, 1.5, 14, 1.75]
+                "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.75, 11, 1, 12, 1.25, 13, 1.5, 14, 1.75],
                 "line-dasharray": [8, 2, 1.5, 2]
             }
         },
