@@ -128,7 +128,7 @@ STYLE = {
         {
             "id": "background",
             "type": "background",
-            "paint": {"background-color": "#edf0e8"}
+            "paint": {"background-color": "#a8d5eb"}
         },
         {
             "id": "ocean",
@@ -143,8 +143,8 @@ STYLE = {
                 ]
             ],
             "paint": {
-                "fill-color": "#8ec5e5",
-                "fill-outline-color": "#78b5d9",
+                "fill-color": "#72b9e2",
+                "fill-outline-color": "#5ea7d4",
                 "fill-opacity": 1
             }
         },
@@ -176,7 +176,7 @@ STYLE = {
             "paint": {
                 "fill-color": [
                     "match", ["get", "natural"],
-                    "water", "#8ec5e5",
+                    "water", "#72b9e2",
                     "coastline", "#e5e2d4",
                     "wood", "#8fac79",
                     "forest", "#8fac79",

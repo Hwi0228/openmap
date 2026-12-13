@@ -10,7 +10,7 @@
     :root { color-scheme: light; font-family: Inter, Pretendard, system-ui, sans-serif; }
     * { box-sizing: border-box; }
     html, body, #map { width: 100%; height: 100%; margin: 0; }
-    body { overflow: hidden; background: #dceaf0; }
+    body { overflow: hidden; background: #a8d5eb; }
     .topbar {
       position: absolute; z-index: 2; top: 16px; left: 16px;
       display: flex; align-items: center; gap: 12px;
@@ -69,7 +69,7 @@
           }
         },
         layers: [
-          { id: "background", type: "background", paint: { "background-color": "#dceaf0" } },
+          { id: "background", type: "background", paint: { "background-color": "#a8d5eb" } },
           {
             id: "natural-land", type: "fill", source: "openmap", "source-layer": "areas",
             filter: ["==", ["get", "natural"], "land"], paint: { "fill-color": "#e9e3d4" }
@@ -100,7 +100,7 @@
           },
           {
             id: "natural-water", type: "fill", source: "openmap", "source-layer": "areas",
-            filter: ["==", ["get", "natural"], "water"], paint: { "fill-color": "#9dc9df" }
+            filter: ["==", ["get", "natural"], "water"], paint: { "fill-color": "#72b9e2" }
           },
           {
             id: "natural-rock", type: "fill", source: "openmap", "source-layer": "areas",
@@ -128,7 +128,7 @@
           {
             id: "waterways", type: "line", source: "openmap", "source-layer": "lines",
             filter: ["has", "waterway"],
-            paint: { "line-color": "#9dc9df", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 14, 2.2] }
+            paint: { "line-color": "#357fa8", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 14, 2.2] }
           },
           {
             id: "tectonic-boundaries", type: "line", source: "openmap", "source-layer": "lines",
