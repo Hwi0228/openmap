@@ -184,13 +184,7 @@
             paint: {
                 "line-color": "#ffffff",
                 "line-opacity": 0.5,
-                "line-width": [
-                    "+",
-                    ["case",
-                        ["==", ["get", "admin_level"], "2"], ["interpolate", ["linear"], ["zoom"], 4, 1.2, 8, 3, 10, 4.5, 12, 6, 14, 8],
-                        ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 4, 0.6, 8, 1.8, 10, 3.2, 12, 4.5, 14, 5.5],
-                        ["interpolate", ["linear"], ["zoom"], 4, 0.4, 8, 1, 10, 2, 12, 3, 14, 4]
-                    ],
+                "line-width": ["+", ["interpolate", ["linear"], ["zoom"], 4, 1.2, 8, 3, 10, 4.5, 12, 6, 14, 8], ["case", ["==", ["get", "admin_level"], "2"], 1, ["==", ["get", "admin_level"], "3"], 0.65, 0.45]],
                     0.8
                 ]
             }
@@ -204,14 +198,9 @@
             filter: ["in", ["get", "admin_level"], ["literal", ["2", "3", "4"]]],
             layout: {"line-cap": "round", "line-join": "bevel"},
             paint: {
-                "line-color": ["case", [">=", ["zoom"], 10], "#a37da1", "#8d618b"],
+                "line-color": ["interpolate", ["linear"], ["zoom"], 4, "#8d618b", 10, "#a37da1"],
                 "line-opacity": 0.5,
-                "line-width": [
-                    "case",
-                    ["==", ["get", "admin_level"], "2"], ["interpolate", ["linear"], ["zoom"], 4, 1.2, 5, 1.5, 6, 1.8, 7, 2.2, 8, 3, 9, 3.5, 10, 4.5, 11, 5, 12, 6, 13, 7, 14, 8],
-                    ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 4, 0.6, 5, 0.8, 6, 1, 7, 1.2, 8, 1.8, 9, 2.5, 10, 3.2, 11, 4, 12, 4.5, 13, 5, 14, 5.5],
-                    ["interpolate", ["linear"], ["zoom"], 4, 0.4, 5, 0.5, 6, 0.6, 7, 0.8, 8, 1, 9, 1.5, 10, 2, 11, 2.8, 12, 3, 13, 3.5, 14, 4]
-                ]
+                "line-width": ["*", ["interpolate", ["linear"], ["zoom"], 4, 0.4, 5, 0.5, 6, 0.6, 7, 0.8, 8, 1, 9, 1.5, 10, 2, 11, 2.8, 12, 3, 13, 3.5, 14, 4], ["case", ["==", ["get", "admin_level"], "2"], 2, ["==", ["get", "admin_level"], "3"], 1.4, 1]]
             }
         },
         {
@@ -240,11 +229,7 @@
             paint: {
                 "line-color": "#845283",
                 "line-opacity": 0.6,
-                "line-width": [
-                    "case",
-                    ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 10, 0.8, 11, 1, 12, 1.2, 13, 1.4, 14, 1.6],
-                    ["interpolate", ["linear"], ["zoom"], 10, 0.6, 11, 0.8, 12, 1, 13, 1.2, 14, 1.4]
-                ],
+                "line-width": ["*", ["interpolate", ["linear"], ["zoom"], 10, 0.6, 11, 0.8, 12, 1, 13, 1.2, 14, 1.4], ["case", ["==", ["get", "admin_level"], "3"], 1.25, 1]],
                 "line-dasharray": [8, 2, 1.5, 2]
             }
         },
