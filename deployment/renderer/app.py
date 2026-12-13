@@ -135,6 +135,10 @@ STYLE = {
             "source": "openmap",
             "source-layer": "lines",
             "filter": ["has", "highway"],
+            "layout": {
+                "line-cap": "round",
+                "line-join": "round"
+            },
             "paint": {
                 "line-color": "#ffffff",
                 "line-width": [
@@ -142,9 +146,7 @@ STYLE = {
                     5, 1.1,
                     10, 3.2,
                     15, 7.5
-                ],
-                "line-cap": "round",
-                "line-join": "round"
+                ]
             }
         },
         {
@@ -153,6 +155,10 @@ STYLE = {
             "source": "openmap",
             "source-layer": "lines",
             "filter": ["has", "highway"],
+            "layout": {
+                "line-cap": "round",
+                "line-join": "round"
+            },
             "paint": {
                 "line-color": [
                     "match", ["get", "highway"],
@@ -166,9 +172,7 @@ STYLE = {
                     5, 0.45,
                     10, 1.5,
                     15, 4.0
-                ],
-                "line-cap": "round",
-                "line-join": "round"
+                ]
             }
         },
         {
