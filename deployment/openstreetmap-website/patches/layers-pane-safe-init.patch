@@ -1,0 +1,31 @@
+diff --git a/app/assets/javascripts/leaflet.layers.js b/app/assets/javascripts/leaflet.layers.js
+--- a/app/assets/javascripts/leaflet.layers.js
++++ b/app/assets/javascripts/leaflet.layers.js
+@@ -5,7 +5,7 @@
+ 
+ L.OSM.layers = function (options) {
+   const control = L.OSM.sidebarPane(options, "layers", "javascripts.map.layers.title", "javascripts.map.layers.header");
+ 
+   control.onAddPane = function (map, button, $ui, toggle) {
+-    const layers = options.layers;
++    const layers = options.layers ?? [];
+ 
+     control.onContentLoaded = function () {
+       $ui.find(".base-layers>div").each(initBaseLayer);
+@@ -23,6 +23,13 @@
+ 
+     function initBaseLayer() {
+       const [container, input, item] = this.children;
+-      const layer = layers.find(l => l.options.layerId === container.dataset.layer);
++      const layer = layers.find(l => l?.options?.layerId === container.dataset.layer) ??
++                    (layers.length === 1 ? layers[0] : undefined);
++      if (!layer?.options) {
++        console.error("OpenMap: no base layer matches the layer pane entry", {
++          paneLayerId: container.dataset.layer,
++          configuredLayers: layers.map(l => l?.options?.layerId).filter(Boolean)
++        });
++        return;
++      }
+       input.checked = map.hasLayer(layer);
+ 
+       map.whenReady(function () {

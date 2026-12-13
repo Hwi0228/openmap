@@ -40,6 +40,11 @@ RUN git -C /app apply --check /tmp/default-world-map.patch \
 COPY deployment/openstreetmap-website/patches/maplibre-initialization.patch /tmp/maplibre-initialization.patch
 RUN git -C /app apply --check /tmp/maplibre-initialization.patch \
  && git -C /app apply /tmp/maplibre-initialization.patch
+ 
+# Guard the base-layer pane against missing layer definitions.
+COPY deployment/openstreetmap-website/patches/layers-pane-safe-init.patch /tmp/layers-pane-safe-init.patch
+RUN git -C /app apply --check /tmp/layers-pane-safe-init.patch \
+ && git -C /app apply /tmp/layers-pane-safe-init.patch
 
 # Use the upstream Rails layer switcher and its MapLibre-Leaflet adapter.
 # The only base layer is the OpenMap-owned vector style; no public OSM or

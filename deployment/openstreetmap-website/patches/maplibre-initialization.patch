@@ -1,8 +1,7 @@
 diff --git a/app/assets/javascripts/index.js b/app/assets/javascripts/index.js
 --- a/app/assets/javascripts/index.js
 +++ b/app/assets/javascripts/index.js
-@@ -20,6 +20,7 @@
-   const map = new L.OSM.Map("map", {
+@@ -20,7 +20,8 @@
      zoomControl: false,
      layerControl: false,
      contextmenu: true,
@@ -10,24 +9,28 @@ diff --git a/app/assets/javascripts/index.js b/app/assets/javascripts/index.js
 +    worldCopyJump: true,
 +    minZoom: 1
    });
-@@ -62,7 +63,5 @@
+ 
+   OSM.loadSidebarContent = function (path) {
+@@ -62,6 +63,13 @@
+ 
    const params = OSM.mapParams();
  
++  // Leaflet controls and layers panes read map bounds during initialization.
++  // Establish a valid view before adding any controls or base layers.
++  if (params.bounds) {
++    map.fitBounds(params.bounds);
++  } else {
++    map.setView([params.lat, params.lon], params.zoom);
++  }
++
    map.attributionControl.setPrefix("");
  
--  map.updateLayers(params.layers);
+   map.updateLayers(params.layers);
+@@ -192,7 +200,1 @@
+-  if (params.bounds) {
+-    map.fitBounds(params.bounds);
+-  } else {
+-    map.setView([params.lat, params.lon], params.zoom);
+-  }
 -
-   map.on("baselayerchange", function (e) {
-@@ -192,7 +191,11 @@
-   if (params.bounds) {
-     map.fitBounds(params.bounds);
-   } else {
-     map.setView([params.lat, params.lon], params.zoom);
-   }
- 
-+  // The MapLibre-Leaflet adapter reads the current center and zoom in onAdd().
-+  // Apply the initial Leaflet view before creating its MapLibre map.
-+  map.updateLayers(params.layers);
-+
    if (params.marker && params.mrad) {
-     L.circle([params.mlat, params.mlon], { radius: params.mrad }).addTo(map);
