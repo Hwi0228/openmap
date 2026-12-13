@@ -522,7 +522,7 @@ STYLE = {
                 "text-font": ["Open Sans Regular"],
                 "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 11, 8, 12],
                 "text-max-width": 10,
-                "text-allow-overlap": false
+                "text-allow-overlap": False
             },
             "paint": {
                 "text-color": "#6b596b",
@@ -545,7 +545,7 @@ STYLE = {
                 "text-size": 10,
                 "text-max-angle": 35,
                 "text-max-width": 10,
-                "text-keep-upright": true
+                "text-keep-upright": True
             },
             "paint": {
                 "text-color": "#6b596b",
@@ -568,7 +568,7 @@ STYLE = {
                 "text-size": 10,
                 "text-max-angle": 35,
                 "text-max-width": 10,
-                "text-keep-upright": true
+                "text-keep-upright": True
             },
             "paint": {
                 "text-color": "#6b596b",
@@ -591,7 +591,7 @@ STYLE = {
                 "text-size": 10,
                 "text-max-angle": 35,
                 "text-max-width": 10,
-                "text-keep-upright": true
+                "text-keep-upright": True
             },
             "paint": {
                 "text-color": "#6b596b",
@@ -614,7 +614,7 @@ STYLE = {
                 "text-size": 10,
                 "text-max-angle": 35,
                 "text-max-width": 10,
-                "text-keep-upright": true
+                "text-keep-upright": True
             },
             "paint": {
                 "text-color": "#6b596b",
@@ -637,7 +637,7 @@ STYLE = {
                 "text-size": 10,
                 "text-max-angle": 35,
                 "text-max-width": 10,
-                "text-keep-upright": true
+                "text-keep-upright": True
             },
             "paint": {
                 "text-color": "#6b596b",
@@ -660,7 +660,7 @@ STYLE = {
                 "text-size": 10,
                 "text-max-angle": 35,
                 "text-max-width": 10,
-                "text-keep-upright": true
+                "text-keep-upright": True
             },
             "paint": {
                 "text-color": "#6b596b",
