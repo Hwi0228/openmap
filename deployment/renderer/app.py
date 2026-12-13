@@ -316,7 +316,359 @@ STYLE = {
                 "text-halo-color": "#ffffff",
                 "text-halo-width": 1.2
             }
+        },
+        {
+            "id": "admin-boundary-major-casing",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 4,
+            "filter": ["in", ["get", "admin_level"], ["literal", ["2", "3", "4"]]],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#ffffff",
+                "line-opacity": 0.5,
+                "line-width": [
+                    "+",
+                    ["case",
+                        ["==", ["get", "admin_level"], "2"], ["interpolate", ["linear"], ["zoom"], 4, 1.2, 8, 3, 10, 4.5, 12, 6, 14, 8],
+                        ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 4, 0.6, 8, 1.8, 10, 3.2, 12, 4.5, 14, 5.5],
+                        ["interpolate", ["linear"], ["zoom"], 4, 0.4, 8, 1, 10, 2, 12, 3, 14, 4]
+                    ],
+                    0.8
+                ]
+            }
+        },
+        {
+            "id": "admin-boundaries-major",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 4,
+            "filter": ["in", ["get", "admin_level"], ["literal", ["2", "3", "4"]]],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": ["case", [">=", ["zoom"], 10], "#a37da1", "#8d618b"],
+                "line-opacity": 0.5,
+                "line-width": [
+                    "case",
+                    ["==", ["get", "admin_level"], "2"], ["interpolate", ["linear"], ["zoom"], 4, 1.2, 5, 1.5, 6, 1.8, 7, 2.2, 8, 3, 9, 3.5, 10, 4.5, 11, 5, 12, 6, 13, 7, 14, 8],
+                    ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 4, 0.6, 5, 0.8, 6, 1, 7, 1.2, 8, 1.8, 9, 2.5, 10, 3.2, 11, 4, 12, 4.5, 13, 5, 14, 5.5],
+                    ["interpolate", ["linear"], ["zoom"], 4, 0.4, 5, 0.5, 6, 0.6, 7, 0.8, 8, 1, 9, 1.5, 10, 2, 11, 2.8, 12, 3, 13, 3.5, 14, 4]
+                ]
+            }
+        },
+        {
+            "id": "admin-boundaries-major-detail",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 8,
+            "filter": ["==", ["get", "admin_level"], "2"],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#845283",
+                "line-opacity": 0.6,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 9, 0.8, 10, 1, 11, 1.2, 12, 1.4, 13, 1.6, 14, 1.8],
+                "line-dasharray": [18, 1, 4, 1]
+            }
+        },
+        {
+            "id": "admin-boundaries-mid-detail",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 10,
+            "filter": ["in", ["get", "admin_level"], ["literal", ["3", "4"]]],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#845283",
+                "line-opacity": 0.6,
+                "line-width": [
+                    "case",
+                    ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 10, 0.8, 11, 1, 12, 1.2, 13, 1.4, 14, 1.6],
+                    ["interpolate", ["linear"], ["zoom"], 10, 0.6, 11, 0.8, 12, 1, 13, 1.2, 14, 1.4]
+                ],
+                "line-dasharray": [8, 2, 1.5, 2]
+            }
+        },
+        {
+            "id": "admin-boundaries-minor-casing",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 8,
+            "filter": ["in", ["get", "admin_level"], ["literal", ["5", "6", "7", "8", "9", "10", "11"]]],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#ffffff",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 10, 1.8, 12, 2.3, 14, 2.8, 16, 3.2]
+            }
+        },
+        {
+            "id": "admin-boundaries-level-5",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 8,
+            "filter": ["==", ["get", "admin_level"], "5"],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 9, 0.8, 10, 1.2, 11, 1.7, 12, 2.1, 14, 2.4],
+                "line-dasharray": [4, 0.6, 2, 0.6]
+            }
+        },
+        {
+            "id": "admin-boundaries-level-6",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 10,
+            "filter": ["==", ["get", "admin_level"], "6"],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 11, 1.4, 12, 1.8, 14, 2.1],
+                "line-dasharray": [8, 1.5, 1.5, 1.5]
+            }
+        },
+        {
+            "id": "admin-boundaries-level-7",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 11,
+            "filter": ["==", ["get", "admin_level"], "7"],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 12, 1.5, 14, 1.8],
+                "line-dasharray": [6, 1.5, 1.5, 1.5, 1.5, 1.5]
+            }
+        },
+        {
+            "id": "admin-boundaries-level-8",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 12,
+            "filter": ["==", ["get", "admin_level"], "8"],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.4, 14, 1.6],
+                "line-dasharray": [8, 2, 2, 2, 2.5, 2, 2, 2]
+            }
+        },
+        {
+            "id": "admin-boundaries-level-9",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 13,
+            "filter": ["==", ["get", "admin_level"], "9"],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.2, 14, 1.4],
+                "line-dasharray": [0, 3, 2, 2, 2, 2, 2, 3]
+            }
+        },
+        {
+            "id": "admin-boundaries-level-10",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 14,
+            "filter": ["==", ["get", "admin_level"], "10"],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": 1.2,
+                "line-dasharray": [0, 3, 2, 2, 2, 3]
+            }
+        },
+        {
+            "id": "admin-boundaries-other-levels",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 4,
+            "filter": ["in", ["get", "admin_level"], ["literal", ["1", "11"]]],
+            "layout": {"line-cap": "round", "line-join": "bevel"},
+            "paint": {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 10, 1.1, 16, 1.8]
+            }
+        },
+        {
+            "id": "admin-boundary-label-points",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "admin_labels",
+            "minzoom": 2,
+            "maxzoom": 8,
+            "layout": {
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 11, 8, 12],
+                "text-max-width": 10,
+                "text-allow-overlap": false
+            },
+            "paint": {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            "id": "admin-boundary-names-level-2-5",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 11,
+            "filter": ["in", ["get", "admin_level"], ["literal", ["1", "2", "3", "4", "5"]]],
+            "layout": {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            "paint": {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            "id": "admin-boundary-names-level-6",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 12,
+            "filter": ["==", ["get", "admin_level"], "6"],
+            "layout": {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            "paint": {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            "id": "admin-boundary-names-level-7",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 13,
+            "filter": ["==", ["get", "admin_level"], "7"],
+            "layout": {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            "paint": {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            "id": "admin-boundary-names-level-8",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 14,
+            "filter": ["==", ["get", "admin_level"], "8"],
+            "layout": {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            "paint": {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            "id": "admin-boundary-names-level-9",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 15,
+            "filter": ["==", ["get", "admin_level"], "9"],
+            "layout": {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            "paint": {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            "id": "admin-boundary-names-level-10",
+            "type": "symbol",
+            "source": "openmap",
+            "source-layer": "admin_boundaries",
+            "minzoom": 16,
+            "filter": ["==", ["get", "admin_level"], "10"],
+            "layout": {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            "paint": {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
         }
+
     ]
 }
 
@@ -431,6 +783,201 @@ lines AS (
           OR f.tags ? 'waterway'
           OR f.tags ->> 'openmap:terrain:type' = 'plate_boundary'
       )
+),
+-- OSM administrative areas are relation-based. Keep relation tags separate
+-- from their member ways so shared borders can belong to several jurisdictions.
+admin_relation_tags AS (
+    SELECT
+        relation_id,
+        MAX(v) FILTER (WHERE k = 'type') AS relation_type,
+        MAX(v) FILTER (WHERE k = 'boundary') AS boundary,
+        MAX(v) FILTER (WHERE k = 'admin_level') AS admin_level,
+        MAX(v) FILTER (WHERE k = 'name') AS name,
+        MAX(v) FILTER (WHERE k = 'name:ko') AS name_ko,
+        MAX(v) FILTER (WHERE k = 'name:en') AS name_en,
+        MAX(v) FILTER (WHERE k = 'ref') AS ref,
+        MAX(v) FILTER (WHERE k = 'place') AS place,
+        MAX(v) FILTER (WHERE k = 'disputed') AS disputed,
+        MAX(v) FILTER (WHERE k = 'maritime') AS maritime,
+        MAX(v) FILTER (WHERE k = 'border_type') AS border_type,
+        MAX(v) FILTER (WHERE k = 'claimed_by') AS claimed_by,
+        MAX(v) FILTER (WHERE k = 'wikidata') AS wikidata
+    FROM current_relation_tags
+    GROUP BY relation_id
+    HAVING MAX(v) FILTER (WHERE k = 'boundary') = 'administrative'
+),
+admin_relations AS (
+    SELECT
+        r.id,
+        t.relation_type,
+        t.boundary,
+        t.admin_level,
+        t.name,
+        t.name_ko,
+        t.name_en,
+        t.ref,
+        t.place,
+        t.disputed,
+        t.maritime,
+        t.border_type,
+        t.claimed_by,
+        t.wikidata
+    FROM current_relations AS r
+    JOIN admin_relation_tags AS t ON t.relation_id = r.id
+    WHERE r.visible = TRUE
+      AND t.relation_type IN ('boundary', 'multipolygon')
+),
+-- A boundary way is intentionally emitted once for every administrative
+-- relation that references it. OSM uses shared ways for adjacent jurisdictions.
+admin_boundary_members AS (
+    SELECT DISTINCT
+        r.id AS relation_id,
+        m.member_id AS way_id,
+        CASE WHEN m.member_role = '' THEN 'outer' ELSE m.member_role END AS member_role,
+        wl.geom
+    FROM admin_relations AS r
+    JOIN current_relation_members AS m
+      ON m.relation_id = r.id
+     AND m.member_type = 'Way'
+     AND m.member_role IN ('outer', 'inner', '')
+    JOIN way_lines AS wl ON wl.id = m.member_id
+),
+admin_relation_lines AS (
+    SELECT
+        m.relation_id,
+        m.way_id,
+        ST_AsMVTGeom(m.geom, tile.geom, 4096, 64, TRUE) AS geom,
+        r.boundary,
+        r.admin_level,
+        r.name,
+        r.name_ko AS "name:ko",
+        r.name_en AS "name:en",
+        r.ref,
+        r.place,
+        r.disputed,
+        r.maritime,
+        r.border_type,
+        r.claimed_by,
+        r.wikidata,
+        m.member_role,
+        'relation'::text AS source_kind
+    FROM admin_boundary_members AS m
+    JOIN admin_relations AS r ON r.id = m.relation_id
+    CROSS JOIN tile_bounds AS tile
+    WHERE m.geom && tile.geom
+      AND ST_Intersects(m.geom, tile.geom)
+),
+-- Also accept the legacy OSM form where a closed/open way carries
+-- boundary=administrative directly, provided it is not already supplied by
+-- an administrative boundary relation.
+admin_direct_ways AS (
+    SELECT
+        NULL::bigint AS relation_id,
+        f.id AS way_id,
+        ST_AsMVTGeom(f.geom, tile.geom, 4096, 64, TRUE) AS geom,
+        f.tags ->> 'boundary' AS boundary,
+        f.tags ->> 'admin_level' AS admin_level,
+        f.tags ->> 'name' AS name,
+        f.tags ->> 'name:ko' AS "name:ko",
+        f.tags ->> 'name:en' AS "name:en",
+        f.tags ->> 'ref' AS ref,
+        f.tags ->> 'place' AS place,
+        f.tags ->> 'disputed' AS disputed,
+        f.tags ->> 'maritime' AS maritime,
+        f.tags ->> 'border_type' AS border_type,
+        f.tags ->> 'claimed_by' AS claimed_by,
+        f.tags ->> 'wikidata' AS wikidata,
+        'outer'::text AS member_role,
+        'way'::text AS source_kind
+    FROM features AS f
+    CROSS JOIN tile_bounds AS tile
+    WHERE f.tags ->> 'boundary' = 'administrative'
+      AND f.geom && tile.geom
+      AND ST_Intersects(f.geom, tile.geom)
+      AND NOT EXISTS (
+          SELECT 1
+          FROM current_relation_members AS m
+          JOIN admin_relations AS r ON r.id = m.relation_id
+          WHERE m.member_type = 'Way'
+            AND m.member_id = f.id
+            AND m.member_role IN ('outer', 'inner', '')
+      )
+),
+admin_boundaries AS (
+    SELECT * FROM admin_relation_lines
+    UNION ALL
+    SELECT * FROM admin_direct_ways
+),
+admin_node_names AS (
+    SELECT
+        node_id,
+        MAX(v) FILTER (WHERE k = 'name') AS name,
+        MAX(v) FILTER (WHERE k = 'name:ko') AS name_ko,
+        MAX(v) FILTER (WHERE k = 'name:en') AS name_en
+    FROM current_node_tags
+    WHERE k IN ('name', 'name:ko', 'name:en')
+    GROUP BY node_id
+),
+-- OSM boundary relation label/admin_centre node roles are preserved and
+-- rendered as point labels. Prefer label over admin_centre to avoid duplicates.
+admin_label_members AS (
+    SELECT
+        r.id AS relation_id,
+        m.member_id AS node_id,
+        ST_Transform(
+            ST_SetSRID(
+                ST_MakePoint(n.longitude / 10000000.0, n.latitude / 10000000.0),
+                4326
+            ),
+            3857
+        ) AS point_geom,
+        r.admin_level,
+        COALESCE(NULLIF(r.name_ko, ''), NULLIF(r.name, ''), NULLIF(r.name_en, ''),
+                 NULLIF(r.ref, ''), NULLIF(nn.name_ko, ''), NULLIF(nn.name, ''),
+                 NULLIF(nn.name_en, '')) AS label,
+        r.name,
+        r.name_ko,
+        r.name_en,
+        r.ref,
+        r.place,
+        m.member_role AS label_role
+    FROM admin_relations AS r
+    JOIN current_relation_members AS m
+      ON m.relation_id = r.id
+     AND m.member_type = 'Node'
+     AND m.member_role IN ('label', 'admin_centre')
+    JOIN current_nodes AS n
+      ON n.id = m.member_id
+     AND n.visible = TRUE
+    LEFT JOIN admin_node_names AS nn ON nn.node_id = n.id
+    WHERE m.member_role = 'label'
+       OR (
+            m.member_role = 'admin_centre'
+            AND NOT EXISTS (
+                SELECT 1
+                FROM current_relation_members AS label_member
+                WHERE label_member.relation_id = r.id
+                  AND label_member.member_type = 'Node'
+                  AND label_member.member_role = 'label'
+            )
+       )
+),
+admin_labels AS (
+    SELECT
+        l.relation_id,
+        l.node_id,
+        ST_AsMVTGeom(l.point_geom, tile.geom, 4096, 64, TRUE) AS geom,
+        l.admin_level,
+        l.label AS name,
+        l.name_ko AS "name:ko",
+        l.name_en AS "name:en",
+        l.ref,
+        l.place,
+        l.label_role
+    FROM admin_label_members AS l
+    CROSS JOIN tile_bounds AS tile
+    WHERE l.point_geom && tile.geom
+      AND ST_Intersects(l.point_geom, tile.geom)
 )
 SELECT
     COALESCE(
@@ -440,6 +987,18 @@ SELECT
     ||
     COALESCE(
         (SELECT ST_AsMVT(lines, 'lines', 4096, 'geom') FROM lines),
+        ''::bytea
+    )
+    ||
+    COALESCE(
+        (SELECT ST_AsMVT(admin_boundaries, 'admin_boundaries', 4096, 'geom')
+         FROM admin_boundaries),
+        ''::bytea
+    )
+    ||
+    COALESCE(
+        (SELECT ST_AsMVT(admin_labels, 'admin_labels', 4096, 'geom')
+         FROM admin_labels),
         ''::bytea
     ) AS tile
 """

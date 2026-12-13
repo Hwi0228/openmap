@@ -10,6 +10,10 @@ The service reads only these tables from the isolated openmap_osm database:
 - current_ways
 - current_way_nodes
 - current_way_tags
+- current_relations
+- current_relation_members
+- current_relation_tags
+- current_node_tags (for relation label nodes)
 
 It does not download, import, replicate, or query OpenStreetMap planet files, regional extracts, public tile servers, or public OSM APIs. The Neon database remains the source of truth.
 
@@ -45,6 +49,10 @@ The database URL is a secret and must never be committed. The service uses one G
 
 - Render Free services can sleep when idle; the first tile request after sleep may be slow.
 - The renderer returns vector features, not PNG images. CPU-heavy rasterization is moved to the browser GPU.
+- Administrative boundaries follow the OSM data model: `type=boundary` with `boundary=administrative`, `admin_level`, relation-owned names/refs, `outer`/`inner` way members, and optional `label`/`admin_centre` node members. Historical `type=multipolygon` administrative relations and directly tagged `boundary=administrative` ways are also accepted.
+- Shared boundary ways are emitted once per referencing administrative relation, so adjacent jurisdictions can reuse the same way with different `admin_level` and names. `label` nodes take precedence over `admin_centre` nodes for relation labels.
+- The renderer follows OSM Carto's administrative-boundary zoom hierarchy: major levels 2–4 appear first, and progressively smaller levels appear at higher zooms; labels are placed along boundary ways at level-specific zooms. `admin_level` is passed through as a string because its administrative meaning is jurisdiction-specific.
+- Apply `database/migrations/003_administrative_boundary_cache.sql` after migration 002 on the isolated `openmap_osm` branch so edits to relations, relation members, relation tags, and boundary-label node tags invalidate cached tiles.
 - PostGIS still performs candidate selection, geometry construction, clipping, and MVT encoding. This is not zero server work, but it avoids rendering a separate 256 × 256 image for every tile.
 - Generated MVT tiles are persisted in `openmap_vector_tile_cache` in the same isolated Neon `openmap_osm` database as the source map data. Cache keys include the zoom, x/y coordinates, and a data revision.
 - Statement-level triggers on `current_nodes`, `current_ways`, `current_way_nodes`, and `current_way_tags` advance the cache revision after map edits. Requests then ignore tiles from older revisions; stale generations are opportunistically removed on cache misses.

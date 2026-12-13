@@ -172,7 +172,359 @@
             paint: {
               "text-color": "#59636b", "text-halo-color": "#ffffff", "text-halo-width": 1.2
             }
-          }
+          },
+        {
+            id: "admin-boundary-major-casing",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 4,
+            filter: ["in", ["get", "admin_level"], ["literal", ["2", "3", "4"]]],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#ffffff",
+                "line-opacity": 0.5,
+                "line-width": [
+                    "+",
+                    ["case",
+                        ["==", ["get", "admin_level"], "2"], ["interpolate", ["linear"], ["zoom"], 4, 1.2, 8, 3, 10, 4.5, 12, 6, 14, 8],
+                        ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 4, 0.6, 8, 1.8, 10, 3.2, 12, 4.5, 14, 5.5],
+                        ["interpolate", ["linear"], ["zoom"], 4, 0.4, 8, 1, 10, 2, 12, 3, 14, 4]
+                    ],
+                    0.8
+                ]
+            }
+        },
+        {
+            id: "admin-boundaries-major",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 4,
+            filter: ["in", ["get", "admin_level"], ["literal", ["2", "3", "4"]]],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": ["case", [">=", ["zoom"], 10], "#a37da1", "#8d618b"],
+                "line-opacity": 0.5,
+                "line-width": [
+                    "case",
+                    ["==", ["get", "admin_level"], "2"], ["interpolate", ["linear"], ["zoom"], 4, 1.2, 5, 1.5, 6, 1.8, 7, 2.2, 8, 3, 9, 3.5, 10, 4.5, 11, 5, 12, 6, 13, 7, 14, 8],
+                    ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 4, 0.6, 5, 0.8, 6, 1, 7, 1.2, 8, 1.8, 9, 2.5, 10, 3.2, 11, 4, 12, 4.5, 13, 5, 14, 5.5],
+                    ["interpolate", ["linear"], ["zoom"], 4, 0.4, 5, 0.5, 6, 0.6, 7, 0.8, 8, 1, 9, 1.5, 10, 2, 11, 2.8, 12, 3, 13, 3.5, 14, 4]
+                ]
+            }
+        },
+        {
+            id: "admin-boundaries-major-detail",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 8,
+            filter: ["==", ["get", "admin_level"], "2"],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#845283",
+                "line-opacity": 0.6,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 9, 0.8, 10, 1, 11, 1.2, 12, 1.4, 13, 1.6, 14, 1.8],
+                "line-dasharray": [18, 1, 4, 1]
+            }
+        },
+        {
+            id: "admin-boundaries-mid-detail",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 10,
+            filter: ["in", ["get", "admin_level"], ["literal", ["3", "4"]]],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#845283",
+                "line-opacity": 0.6,
+                "line-width": [
+                    "case",
+                    ["==", ["get", "admin_level"], "3"], ["interpolate", ["linear"], ["zoom"], 10, 0.8, 11, 1, 12, 1.2, 13, 1.4, 14, 1.6],
+                    ["interpolate", ["linear"], ["zoom"], 10, 0.6, 11, 0.8, 12, 1, 13, 1.2, 14, 1.4]
+                ],
+                "line-dasharray": [8, 2, 1.5, 2]
+            }
+        },
+        {
+            id: "admin-boundaries-minor-casing",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 8,
+            filter: ["in", ["get", "admin_level"], ["literal", ["5", "6", "7", "8", "9", "10", "11"]]],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#ffffff",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 10, 1.8, 12, 2.3, 14, 2.8, 16, 3.2]
+            }
+        },
+        {
+            id: "admin-boundaries-level-5",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 8,
+            filter: ["==", ["get", "admin_level"], "5"],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 9, 0.8, 10, 1.2, 11, 1.7, 12, 2.1, 14, 2.4],
+                "line-dasharray": [4, 0.6, 2, 0.6]
+            }
+        },
+        {
+            id: "admin-boundaries-level-6",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 10,
+            filter: ["==", ["get", "admin_level"], "6"],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 11, 1.4, 12, 1.8, 14, 2.1],
+                "line-dasharray": [8, 1.5, 1.5, 1.5]
+            }
+        },
+        {
+            id: "admin-boundaries-level-7",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 11,
+            filter: ["==", ["get", "admin_level"], "7"],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 12, 1.5, 14, 1.8],
+                "line-dasharray": [6, 1.5, 1.5, 1.5, 1.5, 1.5]
+            }
+        },
+        {
+            id: "admin-boundaries-level-8",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 12,
+            filter: ["==", ["get", "admin_level"], "8"],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.4, 14, 1.6],
+                "line-dasharray": [8, 2, 2, 2, 2.5, 2, 2, 2]
+            }
+        },
+        {
+            id: "admin-boundaries-level-9",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 13,
+            filter: ["==", ["get", "admin_level"], "9"],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.2, 14, 1.4],
+                "line-dasharray": [0, 3, 2, 2, 2, 2, 2, 3]
+            }
+        },
+        {
+            id: "admin-boundaries-level-10",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 14,
+            filter: ["==", ["get", "admin_level"], "10"],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": 1.2,
+                "line-dasharray": [0, 3, 2, 2, 2, 3]
+            }
+        },
+        {
+            id: "admin-boundaries-other-levels",
+            type: "line",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 4,
+            filter: ["in", ["get", "admin_level"], ["literal", ["1", "11"]]],
+            layout: {"line-cap": "round", "line-join": "bevel"},
+            paint: {
+                "line-color": "#8d618b",
+                "line-opacity": 0.5,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 10, 1.1, 16, 1.8]
+            }
+        },
+        {
+            id: "admin-boundary-label-points",
+            type: "symbol",
+            source: "openmap",
+            "source-layer": "admin_labels",
+            minzoom: 2,
+            maxzoom: 8,
+            layout: {
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 11, 8, 12],
+                "text-max-width": 10,
+                "text-allow-overlap": false
+            },
+            paint: {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            id: "admin-boundary-names-level-2-5",
+            type: "symbol",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 11,
+            filter: ["in", ["get", "admin_level"], ["literal", ["1", "2", "3", "4", "5"]]],
+            layout: {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            paint: {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            id: "admin-boundary-names-level-6",
+            type: "symbol",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 12,
+            filter: ["==", ["get", "admin_level"], "6"],
+            layout: {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            paint: {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            id: "admin-boundary-names-level-7",
+            type: "symbol",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 13,
+            filter: ["==", ["get", "admin_level"], "7"],
+            layout: {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            paint: {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            id: "admin-boundary-names-level-8",
+            type: "symbol",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 14,
+            filter: ["==", ["get", "admin_level"], "8"],
+            layout: {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            paint: {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            id: "admin-boundary-names-level-9",
+            type: "symbol",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 15,
+            filter: ["==", ["get", "admin_level"], "9"],
+            layout: {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            paint: {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        },
+        {
+            id: "admin-boundary-names-level-10",
+            type: "symbol",
+            source: "openmap",
+            "source-layer": "admin_boundaries",
+            minzoom: 16,
+            filter: ["==", ["get", "admin_level"], "10"],
+            layout: {
+                "symbol-placement": "line",
+                "symbol-spacing": 250,
+                "text-field": ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:en"], ["get", "ref"]],
+                "text-font": ["Open Sans Regular"],
+                "text-size": 10,
+                "text-max-angle": 35,
+                "text-max-width": 10,
+                "text-keep-upright": true
+            },
+            paint: {
+                "text-color": "#6b596b",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.2
+            }
+        }
+
         ]
       }
     });
