@@ -43,5 +43,8 @@ The database URL is a secret and must never be committed. The service uses one G
 - Render Free services can sleep when idle; the first tile request after sleep may be slow.
 - The renderer returns vector features, not PNG images. CPU-heavy rasterization is moved to the browser GPU.
 - PostGIS still performs candidate selection, geometry construction, clipping, and MVT encoding. This is not zero server work, but it avoids rendering a separate 256 × 256 image for every tile.
-- The short HTTP cache is disposable. The Neon database remains authoritative.
-- This initial implementation builds geometry from Rails node/way tables at request time. For very large datasets, a reviewed derived-geometry/index pipeline may be warranted; do not add geometry columns to the upstream Rails schema casually.
+- Generated MVT tiles are persisted in `openmap_vector_tile_cache` in the same isolated Neon `openmap_osm` database as the source map data. Cache keys include the zoom, x/y coordinates, and a data revision.
+- Statement-level triggers on `current_nodes`, `current_ways`, `current_way_nodes`, and `current_way_tags` advance the cache revision after map edits. Requests then ignore tiles from older revisions; stale generations are opportunistically removed on cache misses.
+- Neon remains the only persistent storage system for both source map data and generated vector tiles. No Redis, S3, MBTiles, or PMTiles service is required.
+- Cache schema is defined in `database/migrations/002_vector_tile_cache.sql` and must be applied to the isolated `openmap_osm` database.
+- On a cache miss, geometry is still built from Rails node/way tables. On a cache hit, the MVT is returned directly from Neon without rebuilding geometry.

@@ -413,9 +413,46 @@ def vector_tile(z, x, y):
         with psycopg2.connect(DATABASE_URL, connect_timeout=8) as connection:
             with connection.cursor() as cursor:
                 cursor.execute("SET LOCAL statement_timeout = '45000ms'")
-                cursor.execute(MVT_SQL, (z, x, y))
-                row = cursor.fetchone()
-                content = bytes(row[0]) if row and row[0] else b""
+
+                # The revision changes once per SQL statement that edits map data.
+                cursor.execute(
+                    "SELECT revision FROM openmap_vector_tile_cache_state WHERE id = 1"
+                )
+                state = cursor.fetchone()
+                if state is None:
+                    raise RuntimeError("Vector tile cache schema is not installed")
+                revision = state[0]
+
+                cursor.execute(
+                    """
+                    SELECT tile
+                    FROM openmap_vector_tile_cache
+                    WHERE z = %s AND x = %s AND y = %s AND revision = %s
+                    """,
+                    (z, x, y, revision),
+                )
+                cached = cursor.fetchone()
+                if cached is not None:
+                    content = bytes(cached[0])
+                else:
+                    cursor.execute(MVT_SQL, (z, x, y))
+                    row = cursor.fetchone()
+                    content = bytes(row[0]) if row and row[0] else b""
+
+                    cursor.execute(
+                        """
+                        INSERT INTO openmap_vector_tile_cache (z, x, y, revision, tile)
+                        VALUES (%s, %s, %s, %s, %s)
+                        ON CONFLICT (z, x, y, revision) DO NOTHING
+                        """,
+                        (z, x, y, revision, psycopg2.Binary(content)),
+                    )
+                    # Opportunistically discard stale generations without making
+                    # cache reads depend on a background cleanup service.
+                    cursor.execute(
+                        "DELETE FROM openmap_vector_tile_cache WHERE revision < %s",
+                        (revision,),
+                    )
     except Exception:
         app.logger.exception("Vector tile generation failed at z=%s x=%s y=%s", z, x, y)
         return Response(
