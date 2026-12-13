@@ -11,7 +11,7 @@ diff --git a/app/assets/javascripts/index.js b/app/assets/javascripts/index.js
    });
  
    OSM.loadSidebarContent = function (path) {
-@@ -62,6 +63,13 @@
+@@ -62,6 +63,14 @@
  
    const params = OSM.mapParams();
  
@@ -26,11 +26,10 @@ diff --git a/app/assets/javascripts/index.js b/app/assets/javascripts/index.js
    map.attributionControl.setPrefix("");
  
    map.updateLayers(params.layers);
-@@ -192,7 +200,1 @@
+@@ -192,6 +200,0 @@
 -  if (params.bounds) {
 -    map.fitBounds(params.bounds);
 -  } else {
 -    map.setView([params.lat, params.lon], params.zoom);
 -  }
 -
-   if (params.marker && params.mrad) {
