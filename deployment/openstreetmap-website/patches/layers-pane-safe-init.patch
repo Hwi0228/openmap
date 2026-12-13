@@ -1,7 +1,7 @@
 diff --git a/app/assets/javascripts/leaflet.layers.js b/app/assets/javascripts/leaflet.layers.js
 --- a/app/assets/javascripts/leaflet.layers.js
 +++ b/app/assets/javascripts/leaflet.layers.js
-@@ -5,8 +5,8 @@
+@@ -5,9 +5,9 @@
  
  L.OSM.layers = function (options) {
    const control = L.OSM.sidebarPane(options, "layers", "javascripts.map.layers.title", "javascripts.map.layers.header");
