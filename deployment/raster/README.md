@@ -23,11 +23,13 @@ The tile renderer is configured with a single renderer per scale factor and no r
 
 ## iD editor
 
-Use this custom background URL:
+Use this custom background URL (Neon PNG cache proxy):
 
 ```text
-https://openmap-raster.onrender.com/styles/openmap/256/{zoom}/{x}/{y}.png
+https://openmap-raster-cache.onrender.com/styles/openmap/256/{zoom}/{x}/{y}.png
 ```
+
+The TileServer GL origin remains at `https://openmap-raster.onrender.com`; iD should use the cache proxy so rendered PNGs are persisted in Neon Object Storage.
 
 The iD custom background URL syntax supports `{zoom}` (or `{z}`), `{x}`, and `{y}`. Choose the custom background in the iD background panel after entering the template.
 
