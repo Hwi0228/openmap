@@ -60,6 +60,7 @@ jobs:
           cp -R upstream-id/dist site/dist
           cp upstream-id/LICENSE.md site/ID-LICENSE.md
           cp frontend/map.html site/map.html
+          cp frontend/tiles.html site/tiles.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

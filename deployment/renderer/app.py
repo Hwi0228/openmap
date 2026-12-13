@@ -475,3 +475,85 @@ def bad_request(error):
 @app.errorhandler(404)
 def not_found(_error):
     return jsonify({"error": "not found"}), 404
+
+
+
+@app.get("/stats/tiles")
+def tile_cache_stats():
+    """Read-only operational summary for the public GitHub Pages dashboard."""
+    try:
+        with psycopg2.connect(DATABASE_URL, connect_timeout=8) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    SELECT
+                        state.revision,
+                        COUNT(cache.z),
+                        COALESCE(SUM(octet_length(cache.tile)), 0),
+                        MIN(cache.created_at),
+                        MAX(cache.created_at)
+                    FROM openmap_vector_tile_cache_state AS state
+                    LEFT JOIN openmap_vector_tile_cache AS cache
+                      ON cache.revision = state.revision
+                    WHERE state.id = 1
+                    GROUP BY state.revision
+                    """
+                )
+                summary = cursor.fetchone()
+                if summary is None:
+                    raise RuntimeError("Vector tile cache state is missing")
+
+                cursor.execute(
+                    """
+                    SELECT z, COUNT(*), COALESCE(SUM(octet_length(tile)), 0)
+                    FROM openmap_vector_tile_cache
+                    WHERE revision = %s
+                    GROUP BY z
+                    ORDER BY z
+                    """,
+                    (summary[0],),
+                )
+                zoom_levels = [
+                    {"z": row[0], "tiles": row[1], "bytes": row[2]}
+                    for row in cursor.fetchall()
+                ]
+
+                cursor.execute(
+                    """
+                    SELECT z, x, y, octet_length(tile), created_at
+                    FROM openmap_vector_tile_cache
+                    WHERE revision = %s
+                    ORDER BY created_at DESC
+                    LIMIT 100
+                    """,
+                    (summary[0],),
+                )
+                recent_tiles = [
+                    {
+                        "z": row[0],
+                        "x": row[1],
+                        "y": row[2],
+                        "bytes": row[3],
+                        "created_at": row[4].isoformat() if row[4] else None,
+                    }
+                    for row in cursor.fetchall()
+                ]
+
+        response = jsonify({
+            "status": "ok",
+            "revision": summary[0],
+            "cached_tiles": summary[1],
+            "storage_bytes": summary[2],
+            "first_generated_at": summary[3].isoformat() if summary[3] else None,
+            "last_generated_at": summary[4].isoformat() if summary[4] else None,
+            "zoom_levels": zoom_levels,
+            "recent_tiles": recent_tiles,
+            "updated_at": __import__("datetime").datetime.now(
+                __import__("datetime").timezone.utc
+            ).isoformat(),
+        })
+        response.headers["Cache-Control"] = "no-store"
+        return response
+    except Exception:
+        app.logger.exception("Vector tile cache statistics failed")
+        return jsonify({"status": "unavailable", "error": "Tile cache statistics unavailable"}), 503

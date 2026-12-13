@@ -17,6 +17,7 @@ It does not download, import, replicate, or query OpenStreetMap planet files, re
 
 - GET /health: process liveness
 - GET /health/db: PostGIS connectivity and visible OpenMap object counts
+- GET /stats/tiles: read-only cache statistics for the GitHub Pages dashboard
 - GET /style.json: MapLibre GL style document used by the Rails homepage
 - GET /tiles/{z}/{x}/{y}.mvt: MVT tile with areas and lines source layers
 
@@ -26,7 +27,7 @@ Tiles use Web Mercator (EPSG:3857), vector extent 4096, a 64-unit buffer, and zo
 
 The production frontend is the upstream Rails website at https://openmap-website-hrzf.onrender.com. Its native layer switcher loads the OpenMap style from /style.json and requests MVT tiles from this service. The existing map-notes, map-data, and public-GPS-traces overlays remain in the Rails interface. The embedded iD editor and its OAuth flow are not replaced.
 
-GitHub Pages is intentionally left unchanged.
+GitHub Pages hosts the tile operations dashboard at https://hwi0228.github.io/openmap/tiles.html. The dashboard reads only the public, read-only `/stats/tiles` endpoint; database credentials remain on the renderer.
 
 ## Deployment
 
@@ -39,6 +40,8 @@ GitHub Pages is intentionally left unchanged.
 The database URL is a secret and must never be committed. The service uses one Gunicorn worker with four threads to keep the free instance's memory footprint controlled. Each tile query has a 45-second statement timeout.
 
 ## Operational notes
+
+- `/stats/tiles` reports current-revision tile count, stored byte size, zoom-level distribution, and the latest 100 generated tile coordinates. It does not expose database credentials or tile payloads.
 
 - Render Free services can sleep when idle; the first tile request after sleep may be slow.
 - The renderer returns vector features, not PNG images. CPU-heavy rasterization is moved to the browser GPU.

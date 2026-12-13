@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>OpenMap · Tile Operations</title>
+  <link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, Pretendard, ui-sans-serif, system-ui, sans-serif;
+      background: #101820; color: #e7edf2;
+      --panel: #17232d; --line: #293945; --muted: #8fa1ad;
+      --accent: #72c4d5; --green: #6bd6a4; --amber: #e8bd75;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #101820; }
+    a { color: #91d5e2; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { max-width: 1500px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 42px) 48px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:28px; }
+    .eyebrow { color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:6px 0 4px; font-size:clamp(24px,3vw,34px); letter-spacing:-.04em; }
+    .sub { color:var(--muted); font-size:13px; }
+    .nav { display:flex; gap:16px; flex-wrap:wrap; font-size:12px; }
+    .live { display:inline-flex; align-items:center; gap:8px; color:#b4c4ce; font-size:12px; white-space:nowrap; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px #6bd6a41c; }
+    .dot.off { background:#e58b83; box-shadow:0 0 0 4px #e58b831c; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    .panel,.metric { background:var(--panel); border:1px solid var(--line); border-radius:13px; }
+    .metric { padding:17px 18px; min-height:112px; }
+    .metric-label { color:var(--muted); font-size:11px; font-weight:650; }
+    .metric-value { margin-top:12px; font-size:clamp(23px,2.6vw,31px); font-weight:750; letter-spacing:-.04em; }
+    .metric-note { margin-top:5px; color:#91a2ad; font-size:11px; }
+    .main-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(280px,.8fr); gap:14px; }
+    .panel { padding:17px; min-width:0; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    h2 { margin:0; font-size:14px; letter-spacing:-.01em; }
+    .muted { color:var(--muted); font-size:11px; }
+    #tile-map { height:430px; overflow:hidden; border-radius:9px; background:#dceaf0; }
+    select,button { border:1px solid #344957; border-radius:7px; padding:8px 10px; background:#1d2c37; color:#dce6ec; font:inherit; font-size:11px; }
+    button { cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    .legend { display:flex; gap:16px; margin-top:12px; color:var(--muted); font-size:11px; }
+    .swatch { display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:2px; background:#60c8dd; }
+    .zoom-list { display:flex; flex-direction:column; gap:13px; }
+    .zoom-row { display:grid; grid-template-columns:35px 1fr auto; align-items:center; gap:9px; font-size:11px; }
+    .zoom-label { color:#c4d0d7; font-variant-numeric:tabular-nums; }
+    .track { height:7px; border-radius:10px; background:#263640; overflow:hidden; }
+    .bar { height:100%; min-width:2px; border-radius:10px; background:linear-gradient(90deg,#4b9eaf,#83d3dc); }
+    .zoom-count { color:#a8b8c2; font-variant-numeric:tabular-nums; }
+    .lower-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr); gap:14px; margin-top:14px; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:11px; white-space:nowrap; }
+    th { color:#8295a1; font-weight:650; text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+    td { color:#d2dce2; padding:10px; border-bottom:1px solid #25343e; font-variant-numeric:tabular-nums; }
+    tbody tr:last-child td { border-bottom:0; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .empty { color:var(--muted); padding:24px 10px; text-align:center; }
+    .info { color:#a7b7c0; font-size:12px; line-height:1.7; }
+    .info strong { color:#e4edf2; font-weight:650; }
+    .footer { display:flex; justify-content:space-between; gap:12px; margin-top:18px; color:#71838f; font-size:10px; }
+    .error { color:#f0a29a; }
+    @media(max-width:900px) {
+      .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .main-grid,.lower-grid { grid-template-columns:1fr; }
+      #tile-map { height:360px; }
+    }
+    @media(max-width:520px) {
+      .shell { padding-top:20px; }
+      header { align-items:flex-start; flex-direction:column; }
+      .metrics { gap:8px; }
+      .metric { padding:13px; min-height:100px; }
+      .metric-value { font-size:24px; }
+      #tile-map { height:300px; }
+      .panel { padding:13px; }
+      .footer { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">OpenMap / Infrastructure</div>
+        <h1>Tile Operations</h1>
+        <div class="sub">Neon에 저장된 벡터 타일 생성 및 캐시 현황</div>
+      </div>
+      <div>
+        <div class="live"><span class="dot" id="health-dot"></span><span id="health-text">연결 확인 중</span></div>
+        <nav class="nav" style="margin-top:12px">
+          <a href="./map.html">벡터 지도 ↗</a>
+          <a href="./">OpenMap 홈 ↗</a>
+          <a href="https://github.com/Hwi0228/openmap">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="타일 캐시 요약">
+      <article class="metric"><div class="metric-label">현재 캐시 타일</div><div class="metric-value" id="tile-count">—</div><div class="metric-note">현재 데이터 revision 기준</div></article>
+      <article class="metric"><div class="metric-label">저장 용량</div><div class="metric-value" id="storage-size">—</div><div class="metric-note">Neon BYTEA payload 합계</div></article>
+      <article class="metric"><div class="metric-label">데이터 Revision</div><div class="metric-value" id="revision">—</div><div class="metric-note">지도 데이터 변경 시 증가</div></article>
+      <article class="metric"><div class="metric-label">마지막 타일 생성</div><div class="metric-value" id="last-generated" style="font-size:19px">—</div><div class="metric-note" id="last-generated-note">생성 기록 대기 중</div></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div><h2>생성된 타일 공간 분포</h2><div class="muted" style="margin-top:4px">저장된 XYZ 타일의 경계 표시</div></div>
+          <select id="zoom-filter" aria-label="줌 레벨 필터"><option value="all">모든 줌 레벨</option></select>
+        </div>
+        <div id="tile-map"></div>
+        <div class="legend"><span><i class="swatch"></i>Neon 캐시에 저장된 타일</span><span>자동 새로고침 · 15초</span></div>
+      </article>
+      <aside class="panel">
+        <div class="panel-head"><div><h2>Zoom 레벨별 캐시</h2><div class="muted" style="margin-top:4px">현재 revision에 포함된 타일</div></div></div>
+        <div class="zoom-list" id="zoom-list"><div class="empty">데이터를 불러오는 중…</div></div>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel">
+        <div class="panel-head"><div><h2>최근 생성 타일</h2><div class="muted" style="margin-top:4px">최대 최근 100개 · 생성 시각 내림차순</div></div><span class="muted" id="updated-at">—</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>XYZ</th><th>크기</th><th>생성 시각</th></tr></thead>
+            <tbody id="recent-rows"><tr><td colspan="3" class="empty">불러오는 중…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      <aside class="panel">
+        <div class="panel-head"><h2>수집 기준</h2></div>
+        <div class="info">
+          <p><strong>저장소</strong><br>Neon PostgreSQL · openmap_osm</p>
+          <p><strong>생성 방식</strong><br>타일 요청 시 PostGIS가 MVT를 생성하고, 생성 결과를 Neon 캐시에 저장합니다. 이후 같은 revision의 요청은 저장된 타일을 재사용합니다.</p>
+          <p><strong>무효화</strong><br>노드·웨이 데이터가 수정되면 revision이 증가합니다. 대시보드는 새 revision의 타일만 집계합니다.</p>
+          <p><strong>참고</strong><br>이 화면은 캐시 적재 결과를 보여줍니다. 요청 횟수, 캐시 적중률, 생성 소요 시간은 현재 수집하지 않습니다.</p>
+        </div>
+      </aside>
+    </section>
+    <div class="footer"><span>OpenMap Tile Operations · Read-only telemetry</span><span id="footer-status">API: /stats/tiles</span></div>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+  <script>
+    const API = "https://openmap-renderer.onrender.com/stats/tiles";
+    const RENDERER_STYLE = "https://openmap-renderer.onrender.com/style.json";
+    const $ = (id) => document.getElementById(id);
+    let latestData = null;
+    let mapReady = false;
+    let map = null;
+
+    const number = (value) => new Intl.NumberFormat("ko-KR").format(value || 0);
+    const bytes = (value) => {
+      if (!value) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const index = Math.min(Math.floor(Math.log(value) / Math.log(1024)), units.length - 1);
+      return (value / Math.pow(1024, index)).toFixed(index === 0 ? 0 : 2) + " " + units[index];
+    };
+    const date = (value) => value ? new Date(value).toLocaleString("ko-KR", { month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit" }) : "기록 없음";
+    const tileBounds = (z, x, y) => {
+      const n = Math.pow(2, z);
+      const lon1 = x / n * 360 - 180;
+      const lon2 = (x + 1) / n * 360 - 180;
+      const lat = (t) => Math.atan(Math.sinh(Math.PI * (1 - 2 * t / n))) * 180 / Math.PI;
+      return [lon1, lat(y + 1), lon2, lat(y)];
+    };
+
+    map = new maplibregl.Map({
+      container: "tile-map",
+      style: RENDERER_STYLE,
+      center: [0, 15],
+      zoom: 0.7,
+      minZoom: 0,
+      maxZoom: 18,
+      renderWorldCopies: false,
+      attributionControl: true
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass:false }), "top-right");
+    map.on("load", () => {
+      map.addSource("cached-tile-footprints", { type:"geojson", data:{ type:"FeatureCollection", features:[] } });
+      map.addLayer({
+        id:"cached-tile-fill", type:"fill", source:"cached-tile-footprints",
+        paint:{ "fill-color":"#52c6dd", "fill-opacity":0.16 }
+      });
+      map.addLayer({
+        id:"cached-tile-outline", type:"line", source:"cached-tile-footprints",
+        paint:{ "line-color":"#32b6d0", "line-width":1.5, "line-opacity":0.95 }
+      });
+      mapReady = true;
+      if (latestData) updateMap(latestData);
+    });
+
+    function updateMap(data) {
+      if (!mapReady) return;
+      const selected = $("zoom-filter").value;
+      const tiles = selected === "all" ? data.recent_tiles : data.recent_tiles.filter((tile) => String(tile.z) === selected);
+      const features = tiles.map((tile) => {
+        const b = tileBounds(tile.z, tile.x, tile.y);
+        return {
+          type:"Feature",
+          properties:{ z:tile.z, x:tile.x, y:tile.y },
+          geometry:{ type:"Polygon", coordinates:[[
+            [b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]],[b[0],b[1]]
+          ]]}
+        };
+      });
+      map.getSource("cached-tile-footprints").setData({ type:"FeatureCollection", features });
+      if (selected !== "all" && features.length) {
+        const bounds = features.reduce((acc, feature) => {
+          feature.geometry.coordinates[0].forEach((point) => {
+            acc[0] = Math.min(acc[0],point[0]); acc[1] = Math.min(acc[1],point[1]);
+            acc[2] = Math.max(acc[2],point[0]); acc[3] = Math.max(acc[3],point[1]);
+          });
+          return acc;
+        }, [180,90,-180,-90]);
+        map.fitBounds([[bounds[0],bounds[1]],[bounds[2],bounds[3]]], { padding:48, maxZoom:8, duration:500 });
+      } else if (selected === "all") {
+        map.easeTo({ center:[0,15], zoom:0.7, duration:350 });
+      }
+    }
+
+    function render(data) {
+      latestData = data;
+      $("tile-count").textContent = number(data.cached_tiles);
+      $("storage-size").textContent = bytes(data.storage_bytes);
+      $("revision").textContent = number(data.revision);
+      $("last-generated").textContent = data.last_generated_at ? date(data.last_generated_at) : "—";
+      $("last-generated-note").textContent = data.last_generated_at ? "현재 revision에서 가장 최근에 저장된 타일" : "아직 생성된 타일이 없습니다";
+      $("updated-at").textContent = "갱신 " + date(data.updated_at);
+      $("health-dot").classList.remove("off");
+      $("health-text").textContent = "Renderer / Neon 연결 정상";
+      $("footer-status").textContent = "API 응답 정상";
+
+      const zoomList = $("zoom-list");
+      zoomList.replaceChildren();
+      const maxTiles = Math.max(1, ...data.zoom_levels.map((item) => item.tiles));
+      if (!data.zoom_levels.length) {
+        zoomList.innerHTML = '<div class="empty">현재 revision에 저장된 타일이 없습니다.</div>';
+      } else {
+        data.zoom_levels.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "zoom-row";
+          row.innerHTML = '<span class="zoom-label">z' + item.z + '</span><span class="track"><span class="bar" style="display:block;width:' + (item.tiles / maxTiles * 100) + '%"></span></span><span class="zoom-count">' + number(item.tiles) + '</span>';
+          zoomList.appendChild(row);
+        });
+      }
+
+      const filter = $("zoom-filter");
+      const current = filter.value;
+      const options = ['<option value="all">모든 줌 레벨</option>'].concat(data.zoom_levels.map((item) => '<option value="' + item.z + '">Zoom ' + item.z + '</option>'));
+      filter.innerHTML = options.join("");
+      if ([...filter.options].some((option) => option.value === current)) filter.value = current;
+
+      const tbody = $("recent-rows");
+      tbody.replaceChildren();
+      if (!data.recent_tiles.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td colspan="3" class="empty">저장된 타일이 없습니다. 지도에서 영역을 탐색하면 타일이 생성됩니다.</td>';
+        tbody.appendChild(tr);
+      } else {
+        data.recent_tiles.forEach((tile) => {
+          const tr = document.createElement("tr");
+          const xyz = document.createElement("td");
+          xyz.className = "mono";
+          xyz.textContent = tile.z + " / " + tile.x + " / " + tile.y;
+          const size = document.createElement("td");
+          size.textContent = bytes(tile.bytes);
+          const created = document.createElement("td");
+          created.textContent = date(tile.created_at);
+          tr.append(xyz,size,created);
+          tbody.appendChild(tr);
+        });
+      }
+      updateMap(data);
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch(API, { cache:"no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const data = await response.json();
+        if (data.status !== "ok") throw new Error("API unavailable");
+        render(data);
+      } catch (error) {
+        $("health-dot").classList.add("off");
+        $("health-text").textContent = "통계 API 연결 실패";
+        $("footer-status").textContent = error.message + " · Render가 잠자기 상태일 수 있습니다.";
+      }
+    }
+
+    $("zoom-filter").addEventListener("change", () => { if (latestData) updateMap(latestData); });
+    refresh();
+    window.setInterval(refresh, 15000);
+  </script>
+</body>
+</html>
