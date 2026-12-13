@@ -1,0 +1,30 @@
+{
+  "options": {
+    "paths": {
+      "root": "/data",
+      "fonts": "fonts",
+      "sprites": "sprites",
+      "styles": "styles",
+      "mbtiles": "data"
+    },
+    "maxScaleFactor": 1,
+    "maxSize": 1024,
+    "maxRendererPoolSizes": [1, 1, 1],
+    "serveAllFonts": true,
+    "serveStaticMaps": false,
+    "allowRemoteMarkerIcons": false,
+    "staticAttributionText": "© OpenMap contributors"
+  },
+  "styles": {
+    "openmap": {
+      "style": "https://openmap-renderer.onrender.com/style.json",
+      "serve_rendered": true,
+      "serve_data": true,
+      "tilejson": {
+        "format": "png",
+        "type": "overlay",
+        "attribution": "© OpenMap contributors"
+      }
+    }
+  }
+}
