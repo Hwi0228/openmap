@@ -26,10 +26,11 @@ diff --git a/app/assets/javascripts/index.js b/app/assets/javascripts/index.js
    map.attributionControl.setPrefix("");
  
    map.updateLayers(params.layers);
-@@ -192,6 +200,0 @@
+@@ -192,7 +201,1 @@
 -  if (params.bounds) {
 -    map.fitBounds(params.bounds);
 -  } else {
 -    map.setView([params.lat, params.lon], params.zoom);
 -  }
 -
++  if (params.marker && params.mrad) {
