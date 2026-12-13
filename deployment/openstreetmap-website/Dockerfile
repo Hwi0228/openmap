@@ -44,7 +44,7 @@ RUN cat > config/layers.yml <<'YAML'
   canEmbed: true
   maxZoom: 22
   isVectorStyle: true
-  styleUrl: "https://openmap-renderer.onrender.com/style.json"
+  style: "https://openmap-renderer.onrender.com/style.json"
 YAML
 
 # Puma is added as the production HTTP server.
