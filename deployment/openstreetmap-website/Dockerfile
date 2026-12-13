@@ -33,6 +33,14 @@ COPY deployment/openstreetmap-website/patches/default-world-map.patch /tmp/defau
 RUN git -C /app apply --check /tmp/default-world-map.patch \
  && git -C /app apply /tmp/default-world-map.patch
 
+# Initialize the Leaflet view before adding the MapLibre GL base layer.
+# The adapter reads the current center and zoom during onAdd, so the map must
+# already have a valid view. Keep Leaflet at zoom 1 or above to avoid the
+# adapter's documented zoom-0 synchronization issue.
+COPY deployment/openstreetmap-website/patches/maplibre-initialization.patch /tmp/maplibre-initialization.patch
+RUN git -C /app apply --check /tmp/maplibre-initialization.patch \
+ && git -C /app apply /tmp/maplibre-initialization.patch
+
 # Use the upstream Rails layer switcher and its MapLibre-Leaflet adapter.
 # The only base layer is the OpenMap-owned vector style; no public OSM or
 # third-party tile providers are configured as fallbacks.
