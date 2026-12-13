@@ -15,10 +15,10 @@ from starlette.concurrency import run_in_threadpool
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("openmap-raster-cache")
 
-S3_ENDPOINT = os.environ["NEON_S3_ENDPOINT"]
+S3_ENDPOINT = os.getenv("NEON_S3_ENDPOINT", "")
 S3_REGION = os.getenv("NEON_S3_REGION", "ap-southeast-1")
-S3_ACCESS_KEY = os.environ["NEON_S3_ACCESS_KEY_ID"]
-S3_SECRET_KEY = os.environ["NEON_S3_SECRET_ACCESS_KEY"]
+S3_ACCESS_KEY = os.getenv("NEON_S3_ACCESS_KEY_ID", "")
+S3_SECRET_KEY = os.getenv("NEON_S3_SECRET_ACCESS_KEY", "")
 S3_BUCKET = os.getenv("NEON_S3_BUCKET", "openmap-png-tiles")
 ORIGIN = os.getenv("OPENMAP_RASTER_ORIGIN", "https://openmap-raster.onrender.com").rstrip("/")
 REVISION_URL = os.getenv(
@@ -28,20 +28,22 @@ STYLE_REVISION = os.getenv("OPENMAP_STYLE_REVISION", "1")
 REVISION_TTL = max(2, int(os.getenv("OPENMAP_REVISION_TTL_SECONDS", "10")))
 MAX_ZOOM = int(os.getenv("MAX_ZOOM", "22"))
 
-s3 = boto3.client(
-    "s3",
-    endpoint_url=S3_ENDPOINT,
-    region_name=S3_REGION,
-    aws_access_key_id=S3_ACCESS_KEY,
-    aws_secret_access_key=S3_SECRET_KEY,
-    config=Config(
-        signature_version="s3v4",
-        s3={"addressing_style": "path"},
-        retries={"max_attempts": 2, "mode": "standard"},
-        connect_timeout=5,
-        read_timeout=15,
-    ),
-)
+s3 = None
+if S3_ENDPOINT and S3_ACCESS_KEY and S3_SECRET_KEY:
+    s3 = boto3.client(
+        "s3",
+        endpoint_url=S3_ENDPOINT,
+        region_name=S3_REGION,
+        aws_access_key_id=S3_ACCESS_KEY,
+        aws_secret_access_key=S3_SECRET_KEY,
+        config=Config(
+            signature_version="s3v4",
+            s3={"addressing_style": "path"},
+            retries={"max_attempts": 2, "mode": "standard"},
+            connect_timeout=5,
+            read_timeout=15,
+        ),
+    )
 
 app = FastAPI(title="OpenMap PNG Tile Cache", version="1.0.0")
 app.add_middleware(
@@ -106,6 +108,8 @@ async def current_revision() -> str:
 
 
 def cache_get(key: str):
+    if s3 is None:
+        return None, None
     try:
         result = s3.get_object(Bucket=S3_BUCKET, Key=key)
         return result["Body"].read(), result.get("ETag")
@@ -118,6 +122,8 @@ def cache_get(key: str):
 
 
 def cache_put(key: str, body: bytes):
+    if s3 is None:
+        raise RuntimeError("Neon Object Storage credentials are not configured")
     s3.put_object(
         Bucket=S3_BUCKET,
         Key=key,
@@ -140,9 +146,10 @@ async def lock_for(key: str) -> asyncio.Lock:
 @app.get("/healthz")
 async def health():
     return {
-        "status": "ok",
+        "status": "ok" if s3 is not None else "degraded",
         "service": "openmap-raster-cache",
         "storage": "neon-object-storage",
+        "storage_configured": s3 is not None,
         "bucket": S3_BUCKET,
     }
 
