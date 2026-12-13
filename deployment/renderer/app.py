@@ -30,6 +30,24 @@ STYLE = {
             "paint": {"background-color": "#edf0e8"}
         },
         {
+            "id": "ocean",
+            "type": "fill",
+            "source": "openmap",
+            "source-layer": "areas",
+            "filter": ["any",
+                ["==", ["get", "plate_crust"], "oceanic"],
+                ["all",
+                    ["==", ["get", "natural"], "water"],
+                    ["==", ["get", "water"], "sea"]
+                ]
+            ],
+            "paint": {
+                "fill-color": "#8ec5e5",
+                "fill-outline-color": "#78b5d9",
+                "fill-opacity": 1
+            }
+        },
+        {
             "id": "landuse",
             "type": "fill",
             "source": "openmap",
@@ -276,6 +294,8 @@ areas AS (
         f.id,
         ST_AsMVTGeom(ST_MakePolygon(f.geom), tile.geom, 4096, 64, TRUE) AS geom,
         f.tags ->> 'natural' AS natural,
+        f.tags ->> 'water' AS water,
+        f.tags ->> 'openmap:plate:crust' AS plate_crust,
         f.tags ->> 'landuse' AS landuse,
         f.tags ->> 'building' AS building,
         f.tags ->> 'leisure' AS leisure,
