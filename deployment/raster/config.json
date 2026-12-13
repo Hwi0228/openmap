@@ -7,6 +7,7 @@
       "styles": "styles",
       "mbtiles": "data"
     },
+    "allowedHosts": "openmap-raster.onrender.com,localhost",
     "maxScaleFactor": 1,
     "maxSize": 1024,
     "maxRendererPoolSizes": [1, 1, 1],
