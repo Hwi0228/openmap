@@ -1,7 +1,7 @@
 diff --git a/app/assets/javascripts/leaflet.layers.js b/app/assets/javascripts/leaflet.layers.js
 --- a/app/assets/javascripts/leaflet.layers.js
 +++ b/app/assets/javascripts/leaflet.layers.js
-@@ -5,7 +5,7 @@
+@@ -5,8 +5,8 @@
  
  L.OSM.layers = function (options) {
    const control = L.OSM.sidebarPane(options, "layers", "javascripts.map.layers.title", "javascripts.map.layers.header");
@@ -12,7 +12,7 @@ diff --git a/app/assets/javascripts/leaflet.layers.js b/app/assets/javascripts/l
  
      control.onContentLoaded = function () {
        $ui.find(".base-layers>div").each(initBaseLayer);
-@@ -23,6 +23,13 @@
+@@ -23,7 +23,15 @@
  
      function initBaseLayer() {
        const [container, input, item] = this.children;
