@@ -8,4 +8,11 @@ for name in publicConfig serverConfig devConfig stringConfig; do
   fi
 done
 
+# MongoDB connection URIs require reserved characters in credentials to be
+# percent-encoded. Normalize only the userinfo section without logging it.
+if [ -n "${MONGODB_URL:-}" ]; then
+  MONGODB_URL="$(node /usr/local/bin/normalize-mongodb-uri.cjs)"
+  export MONGODB_URL
+fi
+
 exec "$@"

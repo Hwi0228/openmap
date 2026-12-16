@@ -27,6 +27,7 @@ WORKDIR /usr/src/app
 COPY --from=build /opt/thetree/ ./
 COPY config/ ./config/
 COPY entrypoint.sh /usr/local/bin/openmap-wiki-entrypoint
+COPY normalize-mongodb-uri.cjs /usr/local/bin/normalize-mongodb-uri.cjs
 RUN chmod +x /usr/local/bin/openmap-wiki-entrypoint
 
 EXPOSE 3000
