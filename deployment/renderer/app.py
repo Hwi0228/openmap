@@ -223,6 +223,25 @@ STYLE = {
             }
         },
         {
+            "id": "landmass-borders",
+            "type": "line",
+            "source": "openmap",
+            "source-layer": "landmass_boundaries",
+            "layout": {"line-cap": "round", "line-join": "round"},
+            "paint": {
+                "line-color": "#b4a58c",
+                "line-opacity": 0.95,
+                "line-width": [
+                    "interpolate", ["linear"], ["zoom"],
+                    0, 0.45,
+                    4, 0.8,
+                    8, 1.15,
+                    12, 1.6,
+                    16, 2.2
+                ]
+            }
+        },
+        {
             "id": "waterways",
             "type": "line",
             "source": "openmap",
@@ -832,6 +851,36 @@ landmasses AS (
       AND p.geom && tile.geom
       AND ST_Intersects(p.geom, tile.geom)
 ),
+-- Emit only the true coastline boundary, not the polygon edges introduced
+-- by per-tile clipping. This prevents artificial grid lines between tiles.
+landmass_boundaries AS (
+    SELECT
+        r.id,
+        ST_AsMVTGeom(
+            ST_Boundary(p.geom),
+            tile.geom,
+            4096,
+            64,
+            TRUE
+        ) AS geom,
+        r.name
+    FROM landmass_polygons AS p
+    JOIN landmass_relations AS r ON r.id = p.relation_id
+    CROSS JOIN tile_bounds AS tile
+    WHERE p.geom IS NOT NULL
+      AND NOT ST_IsEmpty(p.geom)
+      AND ST_Boundary(p.geom) && ST_Expand(
+          tile.geom,
+          (ST_XMax(Box2D(tile.geom)) - ST_XMin(Box2D(tile.geom))) * 64.0 / 4096.0
+      )
+      AND ST_Intersects(
+          ST_Boundary(p.geom),
+          ST_Expand(
+              tile.geom,
+              (ST_XMax(Box2D(tile.geom)) - ST_XMin(Box2D(tile.geom))) * 64.0 / 4096.0
+          )
+      )
+),
 lines AS (
     SELECT
         f.id,
@@ -1053,6 +1102,12 @@ SELECT
     ||
     COALESCE(
         (SELECT ST_AsMVT(landmasses, 'landmasses', 4096, 'geom') FROM landmasses),
+        ''::bytea
+    )
+    ||
+    COALESCE(
+        (SELECT ST_AsMVT(landmass_boundaries, 'landmass_boundaries', 4096, 'geom')
+         FROM landmass_boundaries),
         ''::bytea
     )
     ||
