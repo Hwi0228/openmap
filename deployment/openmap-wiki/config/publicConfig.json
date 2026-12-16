@@ -1,0 +1,11 @@
+{
+  "site_name": "OpenMap Wiki",
+  "front_page": "FrontPage",
+  "base_url": "https://openmap-wiki.onrender.com",
+  "lang": "ko",
+  "logo_text": "OpenMap Wiki",
+  "logo_url": "OpenMap Wiki",
+  "theme_color": "#3569c8",
+  "skin.liberty.navbar_logo_text": "OpenMap Wiki",
+  "skin.liberty.brand_color_1": "#3569c8"
+}

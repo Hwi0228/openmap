@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: openmap-wiki
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: deploy/openmap-wiki-runtime
+    dockerfilePath: deployment/openmap-wiki/Dockerfile
+    dockerContext: deployment/openmap-wiki
+    autoDeployTrigger: off

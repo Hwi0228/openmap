@@ -1,0 +1,8 @@
+{
+  "check_update": false,
+  "auto_update": false,
+  "disable_dev_support": true,
+  "private_mode": true,
+  "disable_internal_login": false,
+  "oauth2_providers": {}
+}
