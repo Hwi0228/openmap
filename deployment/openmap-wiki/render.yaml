@@ -5,6 +5,7 @@ services:
     plan: free
     region: singapore
     branch: deploy/openmap-wiki-runtime
-    dockerfilePath: deployment/openmap-wiki/Dockerfile
-    dockerContext: deployment/openmap-wiki
-    autoDeployTrigger: off
+    rootDir: deployment/openmap-wiki
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
