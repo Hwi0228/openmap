@@ -6,6 +6,8 @@ ENV NPM_CONFIG_AUDIT=false NPM_CONFIG_FUND=false
 
 WORKDIR /opt/thetree
 RUN git clone --depth 1 https://github.com/wjdgustn/thetree.git .
+# Accounts without an email must not crash the profile/avatar middleware.
+RUN sed -i 's/\.update(email)/.update(email || "")/' /opt/thetree/utils/index.js
 RUN git clone --depth 1 https://github.com/wjdgustn/thetree-frontend.git frontend
 RUN git clone --depth 1 https://github.com/wjdgustn/thetree-skin-liberty.git frontend/skins/liberty
 RUN npm ci --omit=dev
