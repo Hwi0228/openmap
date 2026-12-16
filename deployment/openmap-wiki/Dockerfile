@@ -33,6 +33,7 @@ ENV NODE_ENV=production \
 WORKDIR /usr/src/app
 COPY --from=build /opt/thetree/ ./
 COPY config/ ./config/
+COPY bootstrap-admin.cjs ./bootstrap-admin.cjs
 COPY entrypoint.sh /usr/local/bin/openmap-wiki-entrypoint
 COPY normalize-mongodb-uri.cjs /usr/local/bin/normalize-mongodb-uri.cjs
 COPY render-port-fix.cjs /usr/local/lib/render-port-fix.cjs
