@@ -31,6 +31,7 @@ const main = async () => {
 
         if(user) {
             user.password = passwordHash;
+            user.email ||= `${username.toLowerCase()}@users.invalid`;
             user.permissions = [...new Set([
                 ...(user.permissions || []),
                 'member',
@@ -42,6 +43,7 @@ const main = async () => {
         } else {
             await User.create({
                 name: username,
+                email: `${username.toLowerCase()}@users.invalid`,
                 password: passwordHash,
                 permissions: ['member', 'developer'],
                 type: UserTypes.Account,
