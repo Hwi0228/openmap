@@ -3,5 +3,6 @@
   "read_only": false,
   "disable_signup": false,
   "max_file_size": 10,
-  "document_maximum_length": 1000000
+  "document_maximum_length": 1000000,
+  "email_whitelist": []
 }
