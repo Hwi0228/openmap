@@ -39,4 +39,4 @@ RUN chmod +x /usr/local/bin/openmap-wiki-entrypoint
 
 EXPOSE 3000
 ENTRYPOINT ["/usr/local/bin/openmap-wiki-entrypoint"]
-CMD ["node", "main.js"]
+CMD ["node", "--require", "/usr/local/lib/render-port-fix.cjs", "main.js"]
