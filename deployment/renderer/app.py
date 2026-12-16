@@ -131,6 +131,17 @@ STYLE = {
             "paint": {"background-color": "#a8d5eb"}
         },
         {
+            "id": "landmasses",
+            "type": "fill",
+            "source": "openmap",
+            "source-layer": "landmasses",
+            "paint": {
+                "fill-color": "#e9e5d8",
+                "fill-outline-color": "#d4cdbd",
+                "fill-opacity": 1
+            }
+        },
+        {
             "id": "ocean",
             "type": "fill",
             "source": "openmap",
@@ -749,6 +760,78 @@ areas AS (
           OR f.tags ? 'leisure'
       )
 ),
+landmass_relation_tags AS (
+    SELECT
+        relation_id,
+        MAX(v) FILTER (WHERE k = 'type') AS relation_type,
+        MAX(v) FILTER (WHERE k = 'eri:kind') AS eri_kind,
+        MAX(v) FILTER (WHERE k = 'natural') AS natural,
+        MAX(v) FILTER (WHERE k = 'place') AS place,
+        MAX(v) FILTER (WHERE k = 'name') AS name
+    FROM current_relation_tags
+    GROUP BY relation_id
+),
+landmass_relations AS (
+    SELECT r.id, t.name
+    FROM current_relations AS r
+    JOIN landmass_relation_tags AS t ON t.relation_id = r.id
+    WHERE r.visible = TRUE
+      AND t.relation_type = 'multipolygon'
+      AND (
+          t.eri_kind = 'landmass'
+          OR t.natural = 'land'
+          OR t.place IN ('continent', 'island')
+      )
+),
+-- Landmasses are multipolygon relations whose member ways may be open
+-- coastline segments. Assemble every member before clipping to a tile.
+landmass_member_lines AS (
+    SELECT
+        r.id AS relation_id,
+        ST_MakeLine(
+            ST_Transform(
+                ST_SetSRID(
+                    ST_MakePoint(n.longitude / 10000000.0, n.latitude / 10000000.0),
+                    4326
+                ),
+                3857
+            )
+            ORDER BY wn.sequence_id
+        ) AS geom
+    FROM landmass_relations AS r
+    JOIN current_relation_members AS m
+      ON m.relation_id = r.id
+     AND m.member_type = 'Way'
+     AND m.member_role IN ('outer', 'inner', '')
+    JOIN current_way_nodes AS wn ON wn.way_id = m.member_id
+    JOIN current_nodes AS n
+      ON n.id = wn.node_id
+     AND n.visible = TRUE
+    GROUP BY r.id, m.member_id
+),
+landmass_polygons AS (
+    SELECT
+        relation_id,
+        ST_CollectionExtract(
+            ST_BuildArea(ST_UnaryUnion(ST_Collect(geom))),
+            3
+        ) AS geom
+    FROM landmass_member_lines
+    GROUP BY relation_id
+),
+landmasses AS (
+    SELECT
+        r.id,
+        ST_AsMVTGeom(p.geom, tile.geom, 4096, 64, TRUE) AS geom,
+        r.name
+    FROM landmass_polygons AS p
+    JOIN landmass_relations AS r ON r.id = p.relation_id
+    CROSS JOIN tile_bounds AS tile
+    WHERE p.geom IS NOT NULL
+      AND NOT ST_IsEmpty(p.geom)
+      AND p.geom && tile.geom
+      AND ST_Intersects(p.geom, tile.geom)
+),
 lines AS (
     SELECT
         f.id,
@@ -965,6 +1048,11 @@ admin_labels AS (
 SELECT
     COALESCE(
         (SELECT ST_AsMVT(areas, 'areas', 4096, 'geom') FROM areas),
+        ''::bytea
+    )
+    ||
+    COALESCE(
+        (SELECT ST_AsMVT(landmasses, 'landmasses', 4096, 'geom') FROM landmasses),
         ''::bytea
     )
     ||
