@@ -15,4 +15,8 @@ if [ -n "${MONGODB_URL:-}" ]; then
   export MONGODB_URL
 fi
 
+if [ -n "${INITIAL_ADMIN_USERNAME:-}" ] || [ -n "${INITIAL_ADMIN_PASSWORD:-}" ]; then
+  node /usr/src/app/bootstrap-admin.cjs
+fi
+
 exec "$@"
