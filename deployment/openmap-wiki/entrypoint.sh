@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 
+printf '%s\n' '[startup-trace] entrypoint started'
 mkdir -p config cache customStatic skins
 for name in publicConfig serverConfig devConfig stringConfig; do
   if [ ! -f "config/$name.json" ] && [ -f "$name.example.json" ]; then
@@ -13,6 +14,10 @@ done
 if [ -n "${MONGODB_URL:-}" ]; then
   MONGODB_URL="$(node /usr/local/bin/normalize-mongodb-uri.cjs)"
   export MONGODB_URL
+  printf '%s\n' '[startup-trace] MongoDB URI normalized (value hidden)'
+else
+  printf '%s\n' '[startup-trace] MONGODB_URL is not set'
 fi
 
-exec "$@"
+printf '%s\n' '[startup-trace] launching TheTree with module tracing'
+exec node --require /usr/local/bin/openmap-wiki-startup-trace.cjs "$@"
