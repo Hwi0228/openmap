@@ -20,4 +20,8 @@ else
 fi
 
 printf '%s\n' '[startup-trace] launching TheTree with module tracing'
-exec node --require /usr/local/bin/openmap-wiki-startup-trace.cjs "$@"
+if [ "${1:-}" = 'node' ]; then
+  shift
+  exec node --require /usr/local/bin/openmap-wiki-startup-trace.cjs "$@"
+fi
+exec "$@"
