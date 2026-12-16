@@ -1,4 +1,14 @@
 {
+  "captcha": {
+    "enabled": false,
+    "type": "turnstile",
+    "site_key": "",
+    "secret_key": "",
+    "rate": {
+      "account": 20,
+      "ip": 10
+    }
+  },
   "check_update": false,
   "auto_update": false,
   "disable_dev_support": true,
