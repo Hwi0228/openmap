@@ -10,6 +10,11 @@ RUN git clone --depth 1 https://github.com/wjdgustn/thetree-frontend.git fronten
 RUN git clone --depth 1 https://github.com/wjdgustn/thetree-skin-liberty.git frontend/skins/liberty
 RUN npm ci --omit=dev
 
+# Generate the IP country database during image build. TheTree only reads
+# the country field, and generating it at runtime blocks server.listen().
+RUN cd node_modules/ip-location-api \
+    && ILA_FIELDS=country npm run updatedb
+
 WORKDIR /opt/thetree/frontend
 RUN printf 'SKIN_NAME=liberty\n' > .env.local \
     && npm ci --include=dev \
@@ -21,14 +26,15 @@ FROM node:${NODE_VERSION}-alpine AS runtime
 RUN apk add --no-cache git ffmpeg
 ENV NODE_ENV=production \
     NODE_OPTIONS=--no-node-snapshot \
-    IS_DOCKER=true
+    IS_DOCKER=true \
+    ILA_FIELDS=country \
+    ILA_AUTO_UPDATE=false
 
 WORKDIR /usr/src/app
 COPY --from=build /opt/thetree/ ./
 COPY config/ ./config/
 COPY entrypoint.sh /usr/local/bin/openmap-wiki-entrypoint
 COPY normalize-mongodb-uri.cjs /usr/local/bin/normalize-mongodb-uri.cjs
-COPY startup-trace.cjs /usr/local/bin/openmap-wiki-startup-trace.cjs
 RUN chmod +x /usr/local/bin/openmap-wiki-entrypoint
 
 EXPOSE 3000
