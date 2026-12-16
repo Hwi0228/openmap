@@ -38,8 +38,10 @@ net.Server.prototype.listen = function tracedListen(...args) {
 const originalExecSync = childProcess.execSync;
 childProcess.execSync = function tracedExecSync(command, ...args) {
   const begin = process.hrtime.bigint();
-  const cmd = String(command).trim().split(/\s+/, 1)[0].slice(0, 32);
-  if (sinceStartMs() < 180000) log(`execSync started: ${cmd}`);
+  const commandText = String(command).trim();
+  const cmd = commandText.split(/\s+/, 1)[0].slice(0, 32);
+  const caller = (new Error().stack || '').split('\n').slice(2, 6).map(line => line.trim()).join(' <- ');
+  if (sinceStartMs() < 180000) log(`execSync started: ${cmd}; caller=${caller}`);
   try {
     return originalExecSync.call(this, command, ...args);
   } finally {
