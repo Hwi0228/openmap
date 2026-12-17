@@ -1,14 +1,14 @@
 diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/leaflet.share.js
 --- a/app/assets/javascripts/leaflet.share.js
 +++ b/app/assets/javascripts/leaflet.share.js
-@@ -31,6 +31,7 @@
+@@ -31,5 +31,6 @@
      document.getElementById("export-image")
        .addEventListener("turbo:before-fetch-response", OSM.turboHtmlResponseHandler);
 +    document.getElementById("export-image").addEventListener("submit", exportOpenMapImage);
  
      locationFilter
        .on("change", update)
-@@ -68,1 +116,49 @@
+@@ -58,1 +59,49 @@
 -    function toggleMarker() {
 +    function exportOpenMapImage(event) {
 +      const layer = map.getMapBaseLayer();
