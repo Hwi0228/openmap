@@ -74,7 +74,7 @@ RUN git -C /app apply --check /tmp/openmap-image-export.patch \
 # protected against cross-origin framing.
 RUN cat > config/initializers/openmap_embed_headers.rb <<'RUBY'
 class OpenMapEmbedHeaders
-  WIKI_ORIGIN = "https://openmap-wiki.onrender.com"
+  WIKI_ORIGINS = "https://wiki.openmap.kro.kr https://openmap-wiki.onrender.com"
 
   def initialize(app)
     @app = app
@@ -85,7 +85,7 @@ class OpenMapEmbedHeaders
 
     if env["PATH_INFO"] == "/export/embed"
       headers.delete("X-Frame-Options")
-      headers["Content-Security-Policy"] = "frame-ancestors 'self' #{WIKI_ORIGIN}"
+      headers["Content-Security-Policy"] = "frame-ancestors 'self' #{WIKI_ORIGINS}"
     end
 
     [status, headers, body]
