@@ -1,18 +1,15 @@
 diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/leaflet.share.js
 --- a/app/assets/javascripts/leaflet.share.js
 +++ b/app/assets/javascripts/leaflet.share.js
-@@ -35,6 +35,7 @@ L.OSM.share = function (options) {
- 
+@@ -31,6 +31,7 @@
      document.getElementById("export-image")
        .addEventListener("turbo:before-fetch-response", OSM.turboHtmlResponseHandler);
 +    document.getElementById("export-image").addEventListener("submit", exportOpenMapImage);
  
      locationFilter
        .on("change", update)
-@@ -70,6 +71,48 @@ L.OSM.share = function (options) {
-       update();
-     }
- 
+@@ -68,1 +116,49 @@
+-    function toggleMarker() {
 +    function exportOpenMapImage(event) {
 +      const layer = map.getMapBaseLayer();
 +      if (!layer || layer.options.layerId !== "openmap") return;
@@ -61,11 +58,4 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +        setTimeout(() => URL.revokeObjectURL(url), 1000);
 +      }, "image/png");
 +    }
-+
-     function toggleMarker() {
-       if ($(this).is(":checked")) {
-         marker.setLatLng(map.getCenter());@@ -60,1 +61,43 @@ L.OSM.share = function (options) {
--    function toggleMarker() {
 +    function toggleMarker() {
-       if ($(this).is(":checked")) {
-         marker.setLatLng(map.getCenter());
