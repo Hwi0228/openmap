@@ -64,4 +64,8 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +
      function toggleMarker() {
        if ($(this).is(":checked")) {
+         marker.setLatLng(map.getCenter());@@ -60,1 +61,43 @@ L.OSM.share = function (options) {
+-    function toggleMarker() {
++    function toggleMarker() {
+       if ($(this).is(":checked")) {
          marker.setLatLng(map.getCenter());
