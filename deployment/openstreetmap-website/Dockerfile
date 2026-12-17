@@ -69,13 +69,11 @@ COPY deployment/openstreetmap-website/patches/openmap-image-export.patch /tmp/op
 RUN git -C /app apply --check /tmp/openmap-image-export.patch \
  && git -C /app apply /tmp/openmap-image-export.patch
 
-# Rails defaults X-Frame-Options to SAMEORIGIN. Permit the OpenMap Wiki
-# to embed only the dedicated map embed endpoint; keep the rest of the site
-# protected against cross-origin framing.
+# Allow the OpenMap website to be embedded in iframes on any origin.
+# Remove clickjacking frame restrictions site-wide while retaining all other
+# Content-Security-Policy directives.
 RUN cat > config/initializers/openmap_embed_headers.rb <<'RUBY'
 class OpenMapEmbedHeaders
-  WIKI_ORIGINS = "https://wiki.openmap.kro.kr https://openmap-wiki.onrender.com"
-
   def initialize(app)
     @app = app
   end
@@ -83,9 +81,18 @@ class OpenMapEmbedHeaders
   def call(env)
     status, headers, body = @app.call(env)
 
-    if env["PATH_INFO"] == "/export/embed"
-      headers.delete("X-Frame-Options")
-      headers["Content-Security-Policy"] = "frame-ancestors 'self' #{WIKI_ORIGINS}"
+    headers.delete("X-Frame-Options")
+
+    csp_key = headers.keys.find { |key| key.downcase == "content-security-policy" }
+    if csp_key
+      directives = headers[csp_key].split(";").reject do |directive|
+        directive.strip.match?(/\\Aframe-ancestors(?:\\s|\\z)/i)
+      end
+      if directives.empty?
+        headers.delete(csp_key)
+      else
+        headers[csp_key] = directives.join(";")
+      end
     end
 
     [status, headers, body]
