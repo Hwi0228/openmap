@@ -83,15 +83,3 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
        $("#map_format").val(canDownloadImage ? layer.options.layerId : "");
  
        $("#map_zoom").val(map.getZoom());
-diff --git a/config/layers.yml b/config/layers.yml
---- a/config/layers.yml
-+++ b/config/layers.yml
-@@ -5,5 +5,8 @@
-   nameId: "standard"
-   canEmbed: true
-+  canDownloadImage: true
-   maxZoom: 22
-   isVectorStyle: true
-+  canvasContextAttributes:
-+    preserveDrawingBuffer: true
-   styleUrl: "https://openmap-renderer.onrender.com/style.json"
