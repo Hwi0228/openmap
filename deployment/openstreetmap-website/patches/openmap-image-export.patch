@@ -9,7 +9,7 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
      locationFilter
        .on("change", update)
        .addTo(map);
-@@ -45,6 +46,52 @@
+@@ -45,4 +46,56 @@
        update();
      }
  
@@ -66,7 +66,7 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +    }
 +
      function toggleMarker() {
-@@ -171,3 +218,11 @@
+@@ -171,6 +223,16 @@
        const canDownloadImage = Boolean(layer && layer.options.canDownloadImage);
  
        $("#mapnik_image_layer").text(canDownloadImage ? layer.options.name : "");
@@ -86,7 +86,7 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 diff --git a/config/layers.yml b/config/layers.yml
 --- a/config/layers.yml
 +++ b/config/layers.yml
-@@ -5,7 +5,9 @@
+@@ -5,5 +5,8 @@
    nameId: "standard"
    canEmbed: true
 +  canDownloadImage: true
