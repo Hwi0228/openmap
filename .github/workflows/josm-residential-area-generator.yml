@@ -1,0 +1,80 @@
+name: Build JOSM Residential Area Generator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/josm-residential-area-generator/**"
+      - ".github/workflows/josm-residential-area-generator.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/josm-residential-area-generator/**"
+      - ".github/workflows/josm-residential-area-generator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: josm-residential-area-generator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compile and package plugin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download current tested JOSM API
+        working-directory: tools/josm-residential-area-generator
+        run: |
+          mkdir -p lib
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://josm.openstreetmap.de/download/josm-tested.jar \
+            --output lib/josm-tested.jar
+          test -s lib/josm-tested.jar
+
+      - name: Compile plugin
+        working-directory: tools/josm-residential-area-generator
+        run: |
+          set -eu
+          rm -rf build dist
+          mkdir -p build dist
+          find src -name '*.java' -print > sources.txt
+          javac --release 17 -encoding UTF-8 \
+            -cp lib/josm-tested.jar \
+            -d build @sources.txt
+
+      - name: Package plugin JAR
+        working-directory: tools/josm-residential-area-generator
+        run: |
+          cat > manifest.mf <<'EOF'
+          Manifest-Version: 1.0
+          Plugin-Class: org.openstreetmap.josm.plugins.residentialareagenerator.ResidentialAreaGeneratorPlugin
+          Plugin-Mainversion: 19700
+          Plugin-Version: 1.0.0
+          Plugin-Description: Generate draft residential area layouts from a selected closed way.
+          Plugin-Minimum-Java-Version: 17
+          Author: Hwi0228
+
+          EOF
+          jar cfm dist/ResidentialAreaGenerator.jar manifest.mf -C build .
+          jar tf dist/ResidentialAreaGenerator.jar
+          test -s dist/ResidentialAreaGenerator.jar
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ResidentialAreaGenerator
+          path: tools/josm-residential-area-generator/dist/ResidentialAreaGenerator.jar
+          if-no-files-found: error
+          retention-days: 14
