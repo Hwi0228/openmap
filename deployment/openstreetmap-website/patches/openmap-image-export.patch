@@ -91,20 +91,3 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +    }
 +
      function toggleMarker() {
-@@ -171,6 +223,16 @@
-       const canDownloadImage = Boolean(layer && layer.options.canDownloadImage);
- 
-       $("#mapnik_image_layer").text(canDownloadImage ? layer.options.name : "");
-+      const isOpenMap = Boolean(layer && layer.options.layerId === "openmap");
-+      $("#mapnik_format option").each(function () {
-+        const supported = !isOpenMap || ["png", "jpeg", "webp", "svg"].includes(this.value);
-+        this.disabled = !supported;
-+      });
-+      if (isOpenMap && !["png", "jpeg", "webp", "svg"].includes($("#mapnik_format").val())) {
-+        $("#mapnik_format").val("png");
-+      }
-+      $("#image_filter").prop("disabled", isOpenMap);
-+      $("#image_filter").closest(".row").toggle(!isOpenMap);
-       $("#map_format").val(canDownloadImage ? layer.options.layerId : "");
- 
-       $("#map_zoom").val(map.getZoom());
