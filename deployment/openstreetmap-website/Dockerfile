@@ -69,6 +69,32 @@ COPY deployment/openstreetmap-website/patches/openmap-image-export.patch /tmp/op
 RUN git -C /app apply --check /tmp/openmap-image-export.patch \
  && git -C /app apply /tmp/openmap-image-export.patch
 
+# Rails defaults X-Frame-Options to SAMEORIGIN. Permit the OpenMap Wiki
+# to embed only the dedicated map embed endpoint; keep the rest of the site
+# protected against cross-origin framing.
+RUN cat > config/initializers/openmap_embed_headers.rb <<'RUBY'
+class OpenMapEmbedHeaders
+  WIKI_ORIGIN = "https://openmap-wiki.onrender.com"
+
+  def initialize(app)
+    @app = app
+  end
+
+  def call(env)
+    status, headers, body = @app.call(env)
+
+    if env["PATH_INFO"] == "/export/embed"
+      headers.delete("X-Frame-Options")
+      headers["Content-Security-Policy"] = "frame-ancestors 'self' #{WIKI_ORIGIN}"
+    end
+
+    [status, headers, body]
+  end
+end
+
+Rails.application.config.middleware.insert_after ActionDispatch::ActionableExceptions, OpenMapEmbedHeaders
+RUBY
+
 # Puma is added as the production HTTP server.
 RUN printf '\ngem "puma"\n' >> Gemfile \
  && bundle install \
