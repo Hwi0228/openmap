@@ -92,7 +92,7 @@ class OpenMapEmbedHeaders
   end
 end
 
-Rails.application.config.middleware.insert_after ActionDispatch::ActionableExceptions, OpenMapEmbedHeaders
+Rails.application.config.middleware.insert_before 0, OpenMapEmbedHeaders
 RUBY
 
 # Puma is added as the production HTTP server.
