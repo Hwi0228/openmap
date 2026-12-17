@@ -1,24 +1,28 @@
 diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/leaflet.share.js
 --- a/app/assets/javascripts/leaflet.share.js
 +++ b/app/assets/javascripts/leaflet.share.js
-@@ -31,5 +31,6 @@
+@@ -36,6 +36,7 @@
+ 
      document.getElementById("export-image")
        .addEventListener("turbo:before-fetch-response", OSM.turboHtmlResponseHandler);
 +    document.getElementById("export-image").addEventListener("submit", exportOpenMapImage);
  
      locationFilter
        .on("change", update)
-@@ -58,1 +59,49 @@
--    function toggleMarker() {
+@@ -63,4 +64,54 @@
+       update();
+     }
+ 
 +    function exportOpenMapImage(event) {
 +      const layer = map.getMapBaseLayer();
 +      if (!layer || layer.options.layerId !== "openmap") return;
 +
 +      event.preventDefault();
-+      const source = typeof layer.getCanvas === "function" ? layer.getCanvas() : null;
++      const maplibreMap = typeof layer.getMaplibreMap === "function" ? layer.getMaplibreMap() : null;
++      const source = maplibreMap && typeof maplibreMap.getCanvas === "function" ? maplibreMap.getCanvas() : null;
 +      const button = document.querySelector("#export-image [type=submit]");
 +      if (!source || !source.width || !source.height) {
-+        alert("지도를 아직 렌더링하지 못했습니다. 잠시 후 다시 시도해 주세요.");
++        alert("The map is not ready to export yet. Please try again.");
 +        return;
 +      }
 +
@@ -45,7 +49,7 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +      output.toBlob(function (blob) {
 +        button.disabled = false;
 +        if (!blob) {
-+          alert("이미지를 생성하지 못했습니다. 다시 시도해 주세요.");
++          alert("Could not create the image. Please try again.");
 +          return;
 +        }
 +        const url = URL.createObjectURL(blob);
@@ -58,4 +62,5 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +        setTimeout(() => URL.revokeObjectURL(url), 1000);
 +      }, "image/png");
 +    }
-+    function toggleMarker() {
++
+     function toggleMarker() {
