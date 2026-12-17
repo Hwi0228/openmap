@@ -79,7 +79,28 @@ new = '''  const layerConfig = layers[layerId] || layers.openmap || Object.value
   }'''
 if old not in source:
     raise SystemExit("Expected upstream embed layer fallback was not found; refusing to build.")
-path.write_text(source.replace(old, new, 1))
+source = source.replace(old, new, 1)
+
+old_bbox = '''  const bbox = (args.get("bbox") || "-180,-90,180,90").split(",");
+  map.fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { animate: false });'''
+new_bbox = '''  const latitude = Number(args.get("lat"));
+  const longitude = Number(args.get("lon"));
+  if (args.has("lat") && args.has("lon") &&
+      Number.isFinite(latitude) && latitude >= -85.051129 && latitude <= 85.051129 &&
+      Number.isFinite(longitude) && longitude >= -180 && longitude <= 180) {
+    const requestedZoom = Number(args.get("zoom"));
+    const zoom = args.has("zoom") && Number.isFinite(requestedZoom)
+      ? Math.min(layerConfig.maxZoom || 22, Math.max(1, requestedZoom))
+      : 15;
+    map.jumpTo({ center: [longitude, latitude], zoom });
+  } else {
+    const bbox = (args.get("bbox") || "-180,-90,180,90").split(",").map(Number);
+    map.fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { animate: false });
+  }'''
+if old_bbox not in source:
+    raise SystemExit("Expected upstream embed bbox initialization was not found; refusing to build.")
+source = source.replace(old_bbox, new_bbox, 1)
+path.write_text(source)
 PY
 
 # The upstream image exporter is Mapnik-specific. OpenMap uses a MapLibre
