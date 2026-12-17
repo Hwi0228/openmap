@@ -1,7 +1,10 @@
 package org.openstreetmap.josm.plugins.residentialareagenerator;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 import org.openstreetmap.josm.command.AddCommand;
 import org.openstreetmap.josm.command.Command;
@@ -115,7 +118,14 @@ final class LayoutGenerator {
     }
 
     private static void add(Result out, DataSet data, Way way) {
-        for (Node n : way.getNodes()) out.commands.add(new AddCommand(data, n));
+        // Closed ways repeat their first node as the final node. Add each
+        // Node primitive only once, otherwise JOSM rejects the command sequence.
+        Set<Node> addedNodes = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Node n : way.getNodes()) {
+            if (addedNodes.add(n)) {
+                out.commands.add(new AddCommand(data, n));
+            }
+        }
         out.commands.add(new AddCommand(data, way));
         out.createdWays.add(way);
     }
