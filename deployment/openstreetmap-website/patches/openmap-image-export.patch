@@ -1,15 +1,15 @@
 diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/leaflet.share.js
 --- a/app/assets/javascripts/leaflet.share.js
 +++ b/app/assets/javascripts/leaflet.share.js
-@@ -25,6 +25,7 @@
+@@ -35,6 +35,7 @@ L.OSM.share = function (options) {
+ 
      document.getElementById("export-image")
        .addEventListener("turbo:before-fetch-response", OSM.turboHtmlResponseHandler);
- 
 +    document.getElementById("export-image").addEventListener("submit", exportOpenMapImage);
+ 
      locationFilter
        .on("change", update)
-       .addTo(map);
-@@ -45,28 +46,80 @@
+@@ -70,6 +71,48 @@ L.OSM.share = function (options) {
        update();
      }
  
@@ -18,42 +18,14 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +      if (!layer || layer.options.layerId !== "openmap") return;
 +
 +      event.preventDefault();
-+      const source = layer.getCanvas();
-+      const format = $("#mapnik_format").val();
-+      const mimeType = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp" }[format] || "image/png";
-+      const extension = { png: "png", jpeg: "jpg", webp: "webp" }[format] || "png";
++      const source = typeof layer.getCanvas === "function" ? layer.getCanvas() : null;
 +      const button = document.querySelector("#export-image [type=submit]");
 +      if (!source || !source.width || !source.height) {
 +        alert("지도를 아직 렌더링하지 못했습니다. 잠시 후 다시 시도해 주세요.");
 +        return;
 +      }
 +
-+      if (format === "svg") {
-        try {
-          const image = source.toDataURL("image/png");
-          const svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + source.width + '" height="' + source.height + '" viewBox="0 0 ' + source.width + ' ' + source.height + '">' +
-            '<image width="' + source.width + '" height="' + source.height + '" href="' + image + '" xlink:href="' + image + '"/>' +
-            '<rect x="0" y="' + (source.height - 24) + '" width="190" height="24" fill="#fff" fill-opacity=".88"/>' +
-            '<text x="7" y="' + (source.height - 8) + '" font-family="sans-serif" font-size="12" fill="#263238">© OpenMap contributors</text>' +
-            '</svg>';
-          const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = "openmap-" + new Date().toISOString().replace(/[:.]/g, "-") + ".svg";
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch (error) {
-          alert("SVG 이미지를 생성하지 못했습니다. 지도 캔버스의 보안 설정을 확인해 주세요.");
-        } finally {
-          button.disabled = false;
-        }
-        return;
-      }
-
-      button.disabled = true;
++      button.disabled = true;
 +      const output = document.createElement("canvas");
 +      output.width = source.width;
 +      output.height = source.height;
@@ -82,12 +54,14 @@ diff --git a/app/assets/javascripts/leaflet.share.js b/app/assets/javascripts/le
 +        const url = URL.createObjectURL(blob);
 +        const link = document.createElement("a");
 +        link.href = url;
-+        link.download = "openmap-" + new Date().toISOString().replace(/[:.]/g, "-") + "." + extension;
++        link.download = "openmap-" + new Date().toISOString().replace(/[:.]/g, "-") + ".png";
 +        document.body.appendChild(link);
 +        link.click();
 +        link.remove();
 +        setTimeout(() => URL.revokeObjectURL(url), 1000);
-+      }, mimeType, 0.92);
++      }, "image/png");
 +    }
 +
      function toggleMarker() {
+       if ($(this).is(":checked")) {
+         marker.setLatLng(map.getCenter());
