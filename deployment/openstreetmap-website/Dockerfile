@@ -63,6 +63,25 @@ RUN cat > config/layers.yml <<'YAML'
   styleUrl: "https://openmap-renderer.onrender.com/style.json"
 YAML
 
+# The upstream embed script assumes a "mapnik" fallback layer. OpenMap only
+# publishes its own "openmap" vector layer, so select that layer (or the first
+# configured embeddable layer) when the iframe URL has no explicit layer.
+RUN python3 - <<'PY'
+from pathlib import Path
+
+path = Path("app/assets/javascripts/embed.js.erb")
+source = path.read_text()
+old = '  const layerConfig = layers[layerId] || layers.mapnik;'
+new = '''  const layerConfig = layers[layerId] || layers.openmap || Object.values(layers)[0];
+  if (!layerConfig) {
+    document.getElementById("map").textContent = "No embeddable map layer is configured.";
+    return;
+  }'''
+if old not in source:
+    raise SystemExit("Expected upstream embed layer fallback was not found; refusing to build.")
+path.write_text(source.replace(old, new, 1))
+PY
+
 # The upstream image exporter is Mapnik-specific. OpenMap uses a MapLibre
 # vector style, so export its already-rendered canvas in the browser instead.
 COPY deployment/openstreetmap-website/patches/openmap-image-export.patch /tmp/openmap-image-export.patch
