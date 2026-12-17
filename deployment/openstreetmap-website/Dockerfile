@@ -55,10 +55,19 @@ RUN cat > config/layers.yml <<'YAML'
   layerId: "openmap"
   nameId: "standard"
   canEmbed: true
+  canDownloadImage: true
   maxZoom: 22
   isVectorStyle: true
+  canvasContextAttributes:
+    preserveDrawingBuffer: true
   styleUrl: "https://openmap-renderer.onrender.com/style.json"
 YAML
+
+# The upstream image exporter is Mapnik-specific. OpenMap uses a MapLibre
+# vector style, so export its already-rendered canvas in the browser instead.
+COPY deployment/openstreetmap-website/patches/openmap-image-export.patch /tmp/openmap-image-export.patch
+RUN git -C /app apply --check /tmp/openmap-image-export.patch \
+ && git -C /app apply /tmp/openmap-image-export.patch
 
 # Puma is added as the production HTTP server.
 RUN printf '\ngem "puma"\n' >> Gemfile \
