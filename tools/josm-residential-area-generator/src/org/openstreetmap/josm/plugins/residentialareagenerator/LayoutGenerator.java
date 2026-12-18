@@ -66,12 +66,14 @@ final class LayoutGenerator {
         final List<Rect> buildings = new ArrayList<>();
         final List<Rect> reserved = new ArrayList<>();
         final Random random;
+        final DataSet data;
         final double minX, minY, maxX, maxY;
         final PlanType plan;
         final int gap;
 
-        Layout(Way boundary, PlanType plan, int gap) {
+        Layout(Way boundary, PlanType plan, int gap, DataSet data) {
             this.boundary = boundary;
+            this.data = data;
             this.plan = plan;
             this.gap = gap;
             double lat0 = boundary.getNodes().stream().mapToDouble(Node::lat).average().orElse(0);
@@ -225,7 +227,7 @@ final class LayoutGenerator {
                 way.put("building", plan.building);
                 way.put("building:levels", Integer.toString(plan.levels));
                 way.put("building:material", "concrete");
-                add(result, null, way);
+                add(result, data, way);
                 result.buildings++;
             }
         }
@@ -301,7 +303,7 @@ final class LayoutGenerator {
     }
 
     static Result generate(Way boundary, PlanType plan, int gap, DataSet data) {
-        Layout layout = new Layout(boundary, plan, gap);
+        Layout layout = new Layout(boundary, plan, gap, data);
         if (plan == PlanType.APARTMENTS || plan == PlanType.VILLA) layout.placeCourts();
         layout.infill();
         layout.addBuildings();
