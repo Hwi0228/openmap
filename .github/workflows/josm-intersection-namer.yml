@@ -1,0 +1,61 @@
+name: Build JOSM Intersection Namer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/josm-intersection-namer/**"
+      - ".github/workflows/josm-intersection-namer.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/josm-intersection-namer/**"
+      - ".github/workflows/josm-intersection-namer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: josm-intersection-namer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compile and package plugin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download current tested JOSM API
+        working-directory: tools/josm-intersection-namer
+        run: |
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://josm.openstreetmap.de/download/josm-tested.jar \
+            --output lib-josm-tested.jar
+          test -s lib-josm-tested.jar
+
+      - name: Compile plugin
+        working-directory: tools/josm-intersection-namer
+        run: ./build.sh
+
+      - name: Inspect plugin archive
+        working-directory: tools/josm-intersection-namer
+        run: |
+          jar tf dist/IntersectionNamer.jar
+          test -s dist/IntersectionNamer.jar
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: IntersectionNamer
+          path: tools/josm-intersection-namer/dist/IntersectionNamer.jar
+          if-no-files-found: error
+          retention-days: 14
