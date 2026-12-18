@@ -4,8 +4,9 @@ import threading
 import time
 from collections import deque
 from datetime import datetime, timezone
-from flask import Flask, Response, abort, jsonify
+from flask import Flask, Response, abort, jsonify, request
 import psycopg2
+from psycopg2.extras import RealDictCursor
 
 
 app = Flask(__name__)
@@ -1356,3 +1357,276 @@ def tile_cache_stats():
     except Exception:
         app.logger.exception("Vector tile cache statistics failed")
         return jsonify({"status": "unavailable", "error": "Tile cache statistics unavailable"}), 503
+
+
+ROAD_SEARCH_SQL = """
+WITH named_ways AS (
+    SELECT
+        w.id,
+        w.version,
+        COALESCE(
+            MAX(t.v) FILTER (WHERE t.k = 'name:ko'),
+            MAX(t.v) FILTER (WHERE t.k = 'name'),
+            MAX(t.v) FILTER (WHERE t.k = 'name:en')
+        ) AS road_name,
+        COALESCE(
+            jsonb_object_agg(t.k, t.v) FILTER (WHERE t.k IS NOT NULL),
+            '{}'::jsonb
+        ) AS tags
+    FROM current_ways AS w
+    LEFT JOIN current_way_tags AS t ON t.way_id = w.id
+    WHERE w.visible = TRUE
+      AND EXISTS (
+          SELECT 1
+          FROM current_way_tags AS match_tag
+          WHERE match_tag.way_id = w.id
+            AND match_tag.k IN ('name', 'name:ko', 'name:en')
+            AND (
+                (%s = 'exact' AND lower(match_tag.v) = lower(%s))
+                OR (%s = 'prefix' AND strpos(lower(match_tag.v), lower(%s)) = 1)
+                OR (%s = 'contains' AND strpos(lower(match_tag.v), lower(%s)) > 0)
+            )
+      )
+    GROUP BY w.id, w.version
+),
+limited_names AS (
+    SELECT DISTINCT road_name
+    FROM named_ways
+    WHERE road_name IS NOT NULL AND road_name <> ''
+    ORDER BY road_name
+    LIMIT %s
+),
+matched_ways AS (
+    SELECT nw.*
+    FROM named_ways AS nw
+    JOIN limited_names AS ln ON ln.road_name = nw.road_name
+),
+way_geometries AS (
+    SELECT
+        mw.id,
+        mw.version,
+        mw.road_name,
+        mw.tags,
+        COUNT(n.id)::integer AS node_count,
+        ST_MakeLine(
+            ST_SetSRID(
+                ST_MakePoint(n.longitude / 10000000.0, n.latitude / 10000000.0),
+                4326
+            )
+            ORDER BY wn.sequence_id
+        ) AS geom
+    FROM matched_ways AS mw
+    JOIN current_way_nodes AS wn ON wn.way_id = mw.id
+    JOIN current_nodes AS n
+      ON n.id = wn.node_id
+     AND n.visible = TRUE
+    GROUP BY mw.id, mw.version, mw.road_name, mw.tags
+    HAVING COUNT(n.id) >= 2
+)
+SELECT
+    id,
+    version,
+    road_name,
+    tags,
+    node_count,
+    ST_Length(geom::geography) AS length_m,
+    ST_X(ST_StartPoint(geom)) AS start_lon,
+    ST_Y(ST_StartPoint(geom)) AS start_lat,
+    ST_X(ST_EndPoint(geom)) AS end_lon,
+    ST_Y(ST_EndPoint(geom)) AS end_lat,
+    ST_XMin(Box2D(geom)) AS west,
+    ST_YMin(Box2D(geom)) AS south,
+    ST_XMax(Box2D(geom)) AS east,
+    ST_YMax(Box2D(geom)) AS north,
+    CASE WHEN %s THEN ST_AsGeoJSON(geom)::jsonb ELSE NULL END AS geometry
+FROM way_geometries
+ORDER BY road_name, id
+"""
+
+
+def _tag_values(segments, key):
+    values = {
+        str(segment["tags"][key]).strip()
+        for segment in segments
+        if segment["tags"].get(key) not in (None, "")
+    }
+    return sorted(values)
+
+
+def _road_summary(name, segments, include_segments):
+    total_length_m = sum(segment["length_m"] for segment in segments)
+    west = min(segment["bbox"]["west"] for segment in segments)
+    south = min(segment["bbox"]["south"] for segment in segments)
+    east = max(segment["bbox"]["east"] for segment in segments)
+    north = max(segment["bbox"]["north"] for segment in segments)
+
+    result = {
+        "name": name,
+        "segment_count": len(segments),
+        "total_length_m": round(total_length_m, 1),
+        "total_length_km": round(total_length_m / 1000.0, 3),
+        "road_classes": _tag_values(segments, "highway"),
+        "lanes": _tag_values(segments, "lanes"),
+        "maxspeeds": _tag_values(segments, "maxspeed"),
+        "surfaces": _tag_values(segments, "surface"),
+        "oneway_values": _tag_values(segments, "oneway"),
+        "lit_values": _tag_values(segments, "lit"),
+        "widths": _tag_values(segments, "width"),
+        "bridge_segments": sum(
+            1 for segment in segments if segment["tags"].get("bridge") not in (None, "", "no")
+        ),
+        "tunnel_segments": sum(
+            1 for segment in segments if segment["tags"].get("tunnel") not in (None, "", "no")
+        ),
+        "bbox": {
+            "west": round(west, 7),
+            "south": round(south, 7),
+            "east": round(east, 7),
+            "north": round(north, 7),
+        },
+    }
+
+    if include_segments:
+        result["segments"] = segments
+    return result
+
+
+@app.get("/roads/search")
+def search_roads():
+    """Find named roads and calculate their lengths from the authoritative way geometry."""
+    name = request.args.get("name", "").strip()
+    if not name:
+        return jsonify({
+            "error": "missing_parameter",
+            "message": "The name query parameter is required.",
+        }), 400
+    if len(name) > 120:
+        return jsonify({
+            "error": "invalid_parameter",
+            "message": "Road names must be 120 characters or fewer.",
+        }), 400
+
+    match = request.args.get("match", "exact").strip().lower()
+    if match not in {"exact", "prefix", "contains"}:
+        return jsonify({
+            "error": "invalid_parameter",
+            "message": "match must be one of: exact, prefix, contains.",
+        }), 400
+
+    try:
+        limit = int(request.args.get("limit", "20"))
+    except ValueError:
+        return jsonify({
+            "error": "invalid_parameter",
+            "message": "limit must be an integer between 1 and 100.",
+        }), 400
+    if not 1 <= limit <= 100:
+        return jsonify({
+            "error": "invalid_parameter",
+            "message": "limit must be between 1 and 100.",
+        }), 400
+
+    include_segments = request.args.get("include_segments", "true").lower() in {
+        "1", "true", "yes"
+    }
+    include_geometry = request.args.get("include_geometry", "false").lower() in {
+        "1", "true", "yes"
+    }
+    if include_geometry and not include_segments:
+        return jsonify({
+            "error": "invalid_parameter",
+            "message": "include_geometry requires include_segments=true.",
+        }), 400
+
+    try:
+        with psycopg2.connect(DATABASE_URL, connect_timeout=8) as connection:
+            with connection.cursor(cursor_factory=RealDictCursor) as cursor:
+                cursor.execute("SET LOCAL statement_timeout = '20000ms'")
+                cursor.execute(
+                    ROAD_SEARCH_SQL,
+                    (
+                        match, name, match, name, match, name,
+                        limit, include_geometry,
+                    ),
+                )
+                rows = cursor.fetchall()
+    except Exception:
+        app.logger.exception("Road search failed for query=%r", name)
+        return jsonify({
+            "error": "database_unavailable",
+            "message": "Road information is temporarily unavailable.",
+        }), 503
+
+    grouped = {}
+    for row in rows:
+        tags = dict(row["tags"] or {})
+        length_m = float(row["length_m"] or 0)
+        segment = {
+            "way_id": int(row["id"]),
+            "version": int(row["version"]),
+            "length_m": round(length_m, 1),
+            "node_count": int(row["node_count"]),
+            "highway": tags.get("highway"),
+            "lanes": tags.get("lanes"),
+            "maxspeed": tags.get("maxspeed"),
+            "surface": tags.get("surface"),
+            "oneway": tags.get("oneway"),
+            "lit": tags.get("lit"),
+            "width": tags.get("width"),
+            "bridge": tags.get("bridge"),
+            "tunnel": tags.get("tunnel"),
+            "ref": tags.get("ref"),
+            "start": {
+                "longitude": round(float(row["start_lon"]), 7),
+                "latitude": round(float(row["start_lat"]), 7),
+            },
+            "end": {
+                "longitude": round(float(row["end_lon"]), 7),
+                "latitude": round(float(row["end_lat"]), 7),
+            },
+            "bbox": {
+                "west": round(float(row["west"]), 7),
+                "south": round(float(row["south"]), 7),
+                "east": round(float(row["east"]), 7),
+                "north": round(float(row["north"]), 7),
+            },
+            "tags": tags,
+        }
+        if include_geometry and row["geometry"] is not None:
+            segment["geometry"] = row["geometry"]
+        grouped.setdefault(row["road_name"], []).append({
+            "length_m": length_m,
+            "bbox": segment["bbox"],
+            "tags": tags,
+            "segment": segment,
+        })
+
+    roads = []
+    for road_name, entries in grouped.items():
+        summary_segments = [
+            {
+                "length_m": entry["length_m"],
+                "bbox": entry["bbox"],
+                "tags": entry["tags"],
+            }
+            for entry in entries
+        ]
+        detailed_segments = [entry["segment"] for entry in entries]
+        roads.append(_road_summary(
+            road_name,
+            detailed_segments if include_segments else summary_segments,
+            include_segments,
+        ))
+
+    roads.sort(key=lambda road: road["name"].casefold())
+    return jsonify({
+        "query": name,
+        "match": match,
+        "result_count": len(roads),
+        "units": {
+            "length": "metres",
+            "coordinates": "WGS84 (EPSG:4326)",
+        },
+        "length_method": "PostGIS ST_Length(geometry::geography)",
+        "roads": roads,
+    })

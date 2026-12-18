@@ -59,3 +59,26 @@ The database URL is a secret and must never be committed. The service uses one G
 - Neon remains the only persistent storage system for both source map data and generated vector tiles. No Redis, S3, MBTiles, or PMTiles service is required.
 - Cache schema is defined in `database/migrations/002_vector_tile_cache.sql` and must be applied to the isolated `openmap_osm` database.
 - On a cache miss, geometry is still built from Rails node/way tables. On a cache hit, the MVT is returned directly from Neon without rebuilding geometry.
+
+
+## Road metadata API
+
+`GET /roads/search` searches named roads in the isolated `openmap_osm` database and calculates their lengths from the current way-node geometry.
+
+Query parameters:
+
+- `name` (required): road name.
+- `match` (optional): `exact` (default), `prefix`, or `contains`; matching is case-insensitive and checks `name`, `name:ko`, and `name:en`.
+- `limit` (optional): maximum number of distinct road names, 1–100 (default 20).
+- `include_segments` (optional): include individual way details (default `true`).
+- `include_geometry` (optional): include each segment's GeoJSON LineString (default `false`; requires segments).
+
+Example:
+
+```http
+GET /roads/search?name=%EC%84%A4%ED%95%B4%ED%95%AD%EB%8C%80%EB%A1%9C
+```
+
+Each road result includes total length in metres and kilometres, segment count, road classes, lane/speed/surface/oneway metadata, and a WGS84 bounding box. Segment details include way ID, version, length, node count, endpoint coordinates, tags, and optional GeoJSON. Length is calculated with PostGIS `ST_Length(geom::geography)`, so it is measured on the WGS84 ellipsoid rather than in Web Mercator map units.
+
+The endpoint is read-only. It does not edit map objects or write to the database.
