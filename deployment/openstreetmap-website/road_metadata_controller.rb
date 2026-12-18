@@ -7,6 +7,7 @@ module Api
   # XML follows the OSM API's node/way representation. Road-level aggregates
   # are exposed in a namespaced OpenMap extension; JSON is also supported.
   class RoadsController < ApiController
+    skip_authorization_check
     before_action :set_request_formats
 
     def index
