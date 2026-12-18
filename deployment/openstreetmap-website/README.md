@@ -67,7 +67,17 @@ Query parameters:
 - `match`: `exact` (default), `prefix`, or `contains`; matching is case-insensitive.
 - `limit`: maximum distinct road names, from 1 to 500 (default 100).
 
-The XML response uses standard OSM `<osm>`, `<node>`, `<way>`, `<nd>`, and `<tag>` elements. OpenMap adds a namespaced `<openmap:roads>` extension containing aggregate road length, segment count, bounding box, and per-way length. JSON returns the same road aggregates and each way's tags and ordered node coordinates.
+The XML response uses standard OSM `<osm>`, `<node>`, `<way>`, `<nd>`, and `<tag>` elements. OpenMap adds a namespaced `<openmap:roads>` extension containing aggregate road length, segment count, bounding box, recommended map center/zoom, per-way length and lane counts, and connected intersections. JSON returns the same road aggregates plus each way's tags, ordered centerline coordinates, and GeoJSON LineString geometry.
+
+Additional response fields:
+
+- `center`: midpoint of the road's combined bounding box (`lat`, `lon`), suitable as an initial map camera target.
+- `recommended_zoom`: estimated MapLibre/Slippy-map zoom for fitting the road's bounding box in a typical desktop viewport; it is a suggestion, not a guaranteed exact fit for every viewport.
+- `ways[].centerline`: GeoJSON LineString built from the ordered OSM way nodes. Coordinates use GeoJSON order: longitude, latitude.
+- `ways[].lane_details`: explicit `total`, `forward`, `backward`, and turn-lane tag values when present. Original tags remain available in `ways[].tags`.
+- `intersections[]`: shared OSM nodes connecting the selected road to other visible highway ways. Each item includes the node coordinate and connected way IDs, names, road classes, lane counts, and bridge/tunnel/layer tags.
+
+Intersection detection is topological: another highway must share the same OSM node ID. A geometric crossing without a shared node is not reported as a connected intersection; bridge/tunnel and layer tags are included so clients can distinguish grade-separated structures. Missing lane tags remain null/absent rather than being inferred.
 
 Length is calculated per way using PostGIS `ST_Length(geometry::geography)` and summed across ways sharing the selected road name. Coordinates are WGS84. The endpoint does not write to the database and does not alter the standard OSM API node/way endpoints.
 
