@@ -1,27 +1,18 @@
-# Residential Area Generator (JOSM)
+# JOSM Residential Area Generator
 
-JOSM 플러그인 초기 버전입니다. 선택한 닫힌 Way를 단지 경계로 사용해 주거 건물, 내부 도로, 보행로, 주차장, 녹지 및 놀이터의 OSM 초안 객체를 생성합니다.
+A vector-first procedural residential master-planning plugin for JOSM.
 
-## 빌드
-- JDK 17 이상 필요
-- JOSM tested JAR를 `lib/josm-tested.jar`에 배치
-- Windows: `build.bat`
-- Linux/macOS: `./build.sh`
-- 결과: `dist/ResidentialAreaGenerator.jar`
+## Build
+Requires JDK 17+. Run `build.bat` on Windows or `./build.sh` on Linux/macOS. The GitHub Actions workflow downloads the current JOSM tested JAR, compiles and packages the plugin.
 
-## 사용
-1. 편집 레이어에서 단지 경계로 사용할 닫힌 Way 하나를 선택합니다.
-2. 도구 메뉴의 "주거단지 자동 생성"을 실행합니다.
-3. 단지 유형과 건물 간격을 선택하고 미리보기를 확인합니다.
-4. 생성된 객체는 한 번의 Undo로 되돌릴 수 있습니다.
+## Use
+1. Select exactly one closed way representing the proposed site boundary.
+2. Open **More tools → 주거단지 설계 생성기**.
+3. Choose a development typology, road width, and deterministic seed.
+4. Review the object-count preview and apply the draft. One Undo reverts the generated command sequence.
 
-## 생성 유형
-- 아파트 단지
-- 빌라 단지
-- 타운하우스
-- 단독주택 단지
+## Design pipeline
+The generator creates a local metric coordinate frame from the selected polygon, proposes a curved collector and branches, samples staggered rotated building candidates against the actual polygon, then creates draft green and parking polygons and pedestrian links. The seed makes a layout reproducible.
 
-## 주의
-생성 결과는 실제 현황을 나타내는 데이터가 아니라 편집용 초안입니다. 기존 건물·도로와의 충돌, 현장 상황, 항공사진 및 태그를 반드시 검토한 뒤 업로드하세요. 플러그인은 OSM 서버에 자동 업로드하지 않습니다.
-
-현재 구현은 경계의 바운딩 박스 안에서 단순 격자 배치하는 초기 버전입니다. 불규칙한 경계에서의 최적화, 기존 객체와의 충돌 회피, 외부 도로망 연결 및 지형 경사 고려는 아직 구현되지 않았습니다.
+## Important limitations
+This is a procedural concept-plan generator, not an engineering-grade subdivision or a source of surveyed OSM facts. The generated buildings, roads, greens and parking must be checked against imagery and field knowledge before upload. It does not automatically connect roads to existing network nodes, perform cadastral subdivision, model terrain, or guarantee legal planning standards. The current collision test is approximate for rotated footprints and should be treated as a conservative first implementation. The plugin does not upload data to OSM.
