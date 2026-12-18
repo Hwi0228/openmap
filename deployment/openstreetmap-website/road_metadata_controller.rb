@@ -164,7 +164,20 @@ module Api
                          .group_by(&:first)
                          .transform_values { |pairs| pairs.map(&:last).uniq.sort }
 
-        {
+        bbox = {
+          :west => bboxes.map { |item| item[:west] }.min.round(7),
+          :south => bboxes.map { |item| item[:south] }.min.round(7),
+          :east => bboxes.map { |item| item[:east] }.max.round(7),
+          :north => bboxes.map { |item| item[:north] }.max.round(7)
+        }
+        center = {
+          :lat => ((bbox[:south] + bbox[:north]) / 2.0).round(7),
+          :lon => ((bbox[:west] + bbox[:east]) / 2.0).round(7)
+        }
+        span = [bbox[:north] - bbox[:south], (bbox[:east] - bbox[:west]) * Math.cos(center[:lat] * Math::PI / 180.0)].max
+        zoom = span.positive? ? [[Math.log2(1080.0 / span), 0].max, 19].min.round(1) : 19.0
+
+        road = {
           :name => road_name,
           :segment_count => ways.length,
           :total_length_m => lengths.sum.round(1),
@@ -176,13 +189,83 @@ module Api
           :oneway_values => tag_values["oneway"] || [],
           :bridge_segments => ways.count { |way| way[:tags]["bridge"].present? && way[:tags]["bridge"] != "no" },
           :tunnel_segments => ways.count { |way| way[:tags]["tunnel"].present? && way[:tags]["tunnel"] != "no" },
-          :bbox => {
-            :west => bboxes.map { |bbox| bbox[:west] }.min.round(7),
-            :south => bboxes.map { |bbox| bbox[:south] }.min.round(7),
-            :east => bboxes.map { |bbox| bbox[:east] }.max.round(7),
-            :north => bboxes.map { |bbox| bbox[:north] }.max.round(7)
-          },
+          :bbox => bbox,
+          :center => center,
+          :recommended_zoom => zoom,
           :ways => ways
+        }
+        road[:intersections] = find_intersections(ways, road_name)
+        road
+      end
+    end
+
+    # Find topological intersections: another visible highway shares an OSM node
+    # with one of the selected road's ways. Geometric crossings without a shared
+    # node are intentionally not treated as connected intersections.
+    def find_intersections(ways, road_name)
+      way_ids = ways.map { |way| way[:id].to_i }.uniq
+      return [] if way_ids.empty?
+
+      ids_sql = way_ids.join(",")
+      sql = <<~SQL
+        WITH target_nodes AS (
+          SELECT DISTINCT node_id
+          FROM current_way_nodes
+          WHERE way_id IN (#{ids_sql})
+        )
+        SELECT
+          n.id AS node_id,
+          n.latitude / 10000000.0 AS lat,
+          n.longitude / 10000000.0 AS lon,
+          other_way.id AS way_id,
+          COALESCE(
+            MAX(t.v) FILTER (WHERE t.k = 'name:ko'),
+            MAX(t.v) FILTER (WHERE t.k = 'name'),
+            MAX(t.v) FILTER (WHERE t.k = 'name:en')
+          ) AS name,
+          MAX(t.v) FILTER (WHERE t.k = 'highway') AS highway,
+          MAX(t.v) FILTER (WHERE t.k = 'lanes') AS lanes,
+          MAX(t.v) FILTER (WHERE t.k = 'layer') AS layer,
+          MAX(t.v) FILTER (WHERE t.k = 'bridge') AS bridge,
+          MAX(t.v) FILTER (WHERE t.k = 'tunnel') AS tunnel
+        FROM target_nodes AS tn
+        JOIN current_way_nodes AS other_nodes ON other_nodes.node_id = tn.node_id
+        JOIN current_ways AS other_way
+          ON other_way.id = other_nodes.way_id
+         AND other_way.visible = TRUE
+         AND other_way.id NOT IN (#{ids_sql})
+        JOIN current_way_tags AS highway_tag
+          ON highway_tag.way_id = other_way.id
+         AND highway_tag.k = 'highway'
+        JOIN current_nodes AS n
+          ON n.id = tn.node_id
+         AND n.visible = TRUE
+        LEFT JOIN current_way_tags AS t ON t.way_id = other_way.id
+        GROUP BY n.id, n.latitude, n.longitude, other_way.id
+        ORDER BY n.id, other_way.id
+      SQL
+
+      rows = ActiveRecord::Base.connection.select_all(sql).to_a
+      rows.group_by { |row| row["node_id"].to_i }.filter_map do |node_id, connected|
+        connected = connected.reject { |row| row["name"] == road_name }
+        next if connected.empty?
+
+        first = connected.first
+        {
+          :node_id => node_id,
+          :lat => first["lat"].to_f.round(7),
+          :lon => first["lon"].to_f.round(7),
+          :connected_ways => connected.map do |row|
+            {
+              :id => row["way_id"].to_i,
+              :name => row["name"],
+              :highway => row["highway"],
+              :lanes => row["lanes"],
+              :layer => row["layer"],
+              :bridge => row["bridge"],
+              :tunnel => row["tunnel"]
+            }
+          end
         }
       end
     end
