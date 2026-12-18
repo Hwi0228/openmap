@@ -75,7 +75,7 @@ Additional response fields:
 - `recommended_zoom`: estimated MapLibre/Slippy-map zoom for fitting the road's bounding box in a typical desktop viewport; it is a suggestion, not a guaranteed exact fit for every viewport.
 - `ways[].centerline`: GeoJSON LineString built from the ordered OSM way nodes. Coordinates use GeoJSON order: longitude, latitude.
 - `ways[].lane_details`: explicit `total`, `forward`, `backward`, and turn-lane tag values when present. Original tags remain available in `ways[].tags`.
-- `intersections[]`: shared OSM nodes connecting the selected road to other visible highway ways. Each item includes the node coordinate and connected way IDs, names, road classes, lane counts, and bridge/tunnel/layer tags.
+- `intersections[]`: named OSM nodes and shared OSM nodes connecting the selected road to other visible highway ways. Each item includes `node_id`, `name` (resolved in `name:ko`, `name`, `name:en` order), optional `name_ko`/`name_en`, coordinates, and connected way IDs, names, road classes, lane counts, and bridge/tunnel/layer tags. A named node is returned even when no other highway way shares it; an unnamed node is returned when it connects to another highway.
 
 Intersection detection is topological: another highway must share the same OSM node ID. A geometric crossing without a shared node is not reported as a connected intersection; bridge/tunnel and layer tags are included so clients can distinguish grade-separated structures. Missing lane tags remain null/absent rather than being inferred.
 

@@ -232,54 +232,70 @@ module Api
           n.id AS node_id,
           n.latitude / 10000000.0 AS lat,
           n.longitude / 10000000.0 AS lon,
+          COALESCE(
+            MAX(node_tag.v) FILTER (WHERE node_tag.k = 'name:ko'),
+            MAX(node_tag.v) FILTER (WHERE node_tag.k = 'name'),
+            MAX(node_tag.v) FILTER (WHERE node_tag.k = 'name:en')
+          ) AS node_name,
+          MAX(node_tag.v) FILTER (WHERE node_tag.k = 'name:ko') AS node_name_ko,
+          MAX(node_tag.v) FILTER (WHERE node_tag.k = 'name:en') AS node_name_en,
           other_way.id AS way_id,
           COALESCE(
-            MAX(t.v) FILTER (WHERE t.k = 'name:ko'),
-            MAX(t.v) FILTER (WHERE t.k = 'name'),
-            MAX(t.v) FILTER (WHERE t.k = 'name:en')
-          ) AS name,
-          MAX(t.v) FILTER (WHERE t.k = 'highway') AS highway,
-          MAX(t.v) FILTER (WHERE t.k = 'lanes') AS lanes,
-          MAX(t.v) FILTER (WHERE t.k = 'layer') AS layer,
-          MAX(t.v) FILTER (WHERE t.k = 'bridge') AS bridge,
-          MAX(t.v) FILTER (WHERE t.k = 'tunnel') AS tunnel
+            MAX(way_tag.v) FILTER (WHERE way_tag.k = 'name:ko'),
+            MAX(way_tag.v) FILTER (WHERE way_tag.k = 'name'),
+            MAX(way_tag.v) FILTER (WHERE way_tag.k = 'name:en')
+          ) AS way_name,
+          MAX(way_tag.v) FILTER (WHERE way_tag.k = 'highway') AS highway,
+          MAX(way_tag.v) FILTER (WHERE way_tag.k = 'lanes') AS lanes,
+          MAX(way_tag.v) FILTER (WHERE way_tag.k = 'layer') AS layer,
+          MAX(way_tag.v) FILTER (WHERE way_tag.k = 'bridge') AS bridge,
+          MAX(way_tag.v) FILTER (WHERE way_tag.k = 'tunnel') AS tunnel
         FROM target_nodes AS tn
-        JOIN current_way_nodes AS other_nodes ON other_nodes.node_id = tn.node_id
-        JOIN current_ways AS other_way
-          ON other_way.id = other_nodes.way_id
-         AND other_way.visible = TRUE
-         AND other_way.id NOT IN (#{ids_sql})
-        JOIN current_way_tags AS highway_tag
-          ON highway_tag.way_id = other_way.id
-         AND highway_tag.k = 'highway'
         JOIN current_nodes AS n
           ON n.id = tn.node_id
          AND n.visible = TRUE
-        LEFT JOIN current_way_tags AS t ON t.way_id = other_way.id
+        LEFT JOIN current_node_tags AS node_tag
+          ON node_tag.node_id = n.id
+        LEFT JOIN current_way_nodes AS other_nodes
+          ON other_nodes.node_id = tn.node_id
+        LEFT JOIN current_ways AS other_way
+          ON other_way.id = other_nodes.way_id
+         AND other_way.visible = TRUE
+         AND other_way.id NOT IN (#{ids_sql})
+        LEFT JOIN current_way_tags AS highway_tag
+          ON highway_tag.way_id = other_way.id
+         AND highway_tag.k = 'highway'
+        LEFT JOIN current_way_tags AS way_tag
+          ON way_tag.way_id = other_way.id
+        WHERE other_way.id IS NULL OR highway_tag.way_id IS NOT NULL
         GROUP BY n.id, n.latitude, n.longitude, other_way.id
         ORDER BY n.id, other_way.id
       SQL
 
       rows = ActiveRecord::Base.connection.select_all(sql).to_a
       rows.group_by { |row| row["node_id"].to_i }.filter_map do |node_id, connected|
-        connected = connected.reject { |row| row["name"] == road_name }
-        next if connected.empty?
+        connected = connected.reject { |row| row["way_name"] == road_name || row["way_id"].nil? }
+        first = connected.first || rows.find { |row| row["node_id"].to_i == node_id }
+        node_name = first["node_name"].to_s.strip
+        next if node_name.empty? && connected.empty?
 
-        first = connected.first
         {
           :node_id => node_id,
+          :name => node_name.presence,
+          :name_ko => first["node_name_ko"].presence,
+          :name_en => first["node_name_en"].presence,
           :lat => first["lat"].to_f.round(7),
           :lon => first["lon"].to_f.round(7),
           :connected_ways => connected.map do |row|
             {
               :id => row["way_id"].to_i,
-              :name => row["name"],
+              :name => row["way_name"],
               :highway => row["highway"],
               :lanes => row["lanes"],
               :layer => row["layer"],
               :bridge => row["bridge"],
               :tunnel => row["tunnel"]
-            }
+            }.compact
           end
         }
       end
@@ -364,6 +380,7 @@ module Api
                   xml.tag!(
                     "openmap:intersection",
                     :node => intersection[:node_id],
+                    :name => intersection[:name],
                     :lat => intersection[:lat],
                     :lon => intersection[:lon]
                   ) do
