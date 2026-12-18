@@ -152,8 +152,8 @@ module Api
             :changeset => segment["changeset_id"].to_i,
             :length_m => segment["length_m"].to_f.round(1),
             :node_count => segment["node_count"].to_i,
-            :nodes => segment["nodes"],
-            :tags => segment["tags"] || {}
+            :nodes => parse_json_column(segment["nodes"], []),
+            :tags => parse_json_column(segment["tags"], {})
           }
         end
 
@@ -182,6 +182,14 @@ module Api
           :ways => ways
         }
       end
+    end
+
+    def parse_json_column(value, fallback)
+      return fallback if value.nil?
+
+      value.is_a?(String) ? JSON.parse(value) : value
+    rescue JSON::ParserError
+      fallback
     end
 
     def build_osm_xml(roads)
