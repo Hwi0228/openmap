@@ -160,6 +160,21 @@ module Api
           }
         end
 
+        ways.each do |way|
+          way[:centerline] = {
+            :type => "LineString",
+            :coordinates => way[:nodes].map { |node| [node["lon"].to_f, node["lat"].to_f] }
+          }
+          way[:lane_details] = {
+            :total => way[:tags]["lanes"],
+            :forward => way[:tags]["lanes:forward"],
+            :backward => way[:tags]["lanes:backward"],
+            :turn_lanes => way[:tags]["turn:lanes"],
+            :turn_lanes_forward => way[:tags]["turn:lanes:forward"],
+            :turn_lanes_backward => way[:tags]["turn:lanes:backward"]
+          }.compact
+        end
+
         tag_values = ways.flat_map { |way| way[:tags].to_a }
                          .group_by(&:first)
                          .transform_values { |pairs| pairs.map(&:last).uniq.sort }
@@ -328,8 +343,41 @@ module Api
                 :east => road[:bbox][:east],
                 :north => road[:bbox][:north]
               )
+              xml.tag!(
+                "openmap:view",
+                :center_lat => road[:center][:lat],
+                :center_lon => road[:center][:lon],
+                :recommended_zoom => road[:recommended_zoom]
+              )
               road[:ways].each do |way|
-                xml.tag!("openmap:way", :ref => way[:id], :length_m => way[:length_m])
+                xml.tag!(
+                  "openmap:way",
+                  :ref => way[:id],
+                  :length_m => way[:length_m],
+                  :lanes => way[:lane_details][:total],
+                  :lanes_forward => way[:lane_details][:forward],
+                  :lanes_backward => way[:lane_details][:backward]
+                )
+              end
+              xml.tag!("openmap:intersections") do
+                road[:intersections].each do |intersection|
+                  xml.tag!(
+                    "openmap:intersection",
+                    :node => intersection[:node_id],
+                    :lat => intersection[:lat],
+                    :lon => intersection[:lon]
+                  ) do
+                    intersection[:connected_ways].each do |connected_way|
+                      xml.tag!(
+                        "openmap:connected_way",
+                        :ref => connected_way[:id],
+                        :name => connected_way[:name],
+                        :highway => connected_way[:highway],
+                        :lanes => connected_way[:lanes]
+                      )
+                    end
+                  end
+                end
               end
             end
           end
