@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "builder"
+
 module Api
   # Read-only road-name lookup for document generation.
   #
@@ -194,7 +196,7 @@ module Api
     end
 
     def build_osm_xml(roads)
-      xml = Builder::XmlMarkup.new(:indent => 2)
+      xml = ::Builder::XmlMarkup.new(:indent => 2)
       xml.instruct! :xml, :version => "1.0", :encoding => "UTF-8"
       xml.osm :version => "0.6", :generator => "OpenMap" do
         nodes = roads.flat_map { |road| road[:ways].flat_map { |way| way[:nodes] } }
