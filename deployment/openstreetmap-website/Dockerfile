@@ -190,6 +190,23 @@ RUBY
 
 # Rails initialization reads database.yml even for asset tasks. A build-only URL
 # satisfies configuration loading; it is never used to connect to a database.
+
+# Add the read-only road-name lookup to the upstream OSM-compatible API.
+COPY deployment/openstreetmap-website/road_metadata_controller.rb /app/app/controllers/api/roads_controller.rb
+RUN python3 - <<'PY'
+from pathlib import Path
+
+path = Path("config/routes.rb")
+source = path.read_text()
+marker = '    resources :ways, :only => [:index, :create]\\n'
+route = '    get "roads" => "roads#index", :as => :roads\\n\\n' + marker
+if source.count(marker) != 1:
+    raise SystemExit("Expected API ways route was not found exactly once.")
+if 'get "roads" => "roads#index"' not in source:
+    source = source.replace(marker, route, 1)
+path.write_text(source)
+PY
+
 RUN DATABASE_URL=postgresql://127.0.0.1/openmap_build \
     SECRET_KEY_BASE_DUMMY=1 RAILS_ENV=production bundle exec i18n export \
  && DATABASE_URL=postgresql://127.0.0.1/openmap_build \
