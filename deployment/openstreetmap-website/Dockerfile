@@ -198,8 +198,8 @@ from pathlib import Path
 
 path = Path("config/routes.rb")
 source = path.read_text()
-marker = '    resources :ways, :only => [:index, :create]\\n'
-route = '    get "roads" => "roads#index", :as => :roads\\n\\n' + marker
+marker = '    resources :ways, :only => [:index, :create]\n'
+route = '    get "roads" => "roads#index", :as => :roads\n\n' + marker
 if source.count(marker) != 1:
     raise SystemExit("Expected API ways route was not found exactly once.")
 if 'get "roads" => "roads#index"' not in source:
