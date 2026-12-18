@@ -34,6 +34,7 @@ final class MasterPlanGenerator {
   final DataSet ds; final Frame frame; final List<P> boundary=new ArrayList<>();
   final List<List<P>> roads=new ArrayList<>(); final List<Building> buildings=new ArrayList<>();
   final List<List<P>> obstacles=new ArrayList<>(); final Map<String,Node> nodes=new HashMap<>();
+  final Set<Node> scheduledNodes=Collections.newSetFromMap(new IdentityHashMap<>());
   final Random random; final double minX,minY,maxX,maxY; final int roadWidth; final boolean avoid;
   Site(Way way,int width,int seed,DataSet data,boolean avoidExisting) {
    ds=data;roadWidth=width;avoid=avoidExisting;
@@ -174,9 +175,9 @@ final class MasterPlanGenerator {
   // a short footway, starting just outside its footprint rather than its centre.
   for(Building b:s.buildings) {
    P c=b.center(),nearest=null;double best=Double.MAX_VALUE;
-   for(List<P> road:s.roads)for(int i=1;i<road.size();i++) {
-    P a=road.get(i-1),z=road.get(i);double d=s.segmentDistance(c,a,z);
-    if(d<best){best=d;P v=z.sub(a);double t=Math.max(0,Math.min(1,((c.x-a.x)*v.x+(c.y-a.y)*v.y)/(v.x*v.x+v.y*v.y+1e-9)));nearest=a.add(v.mul(t));}
+   for(List<P> road:s.roads)for(P vertex:road) {
+    double d=vertex.sub(c).len();
+    if(d<best){best=d;nearest=vertex;}
    }
    if(nearest!=null&&best<48) {
     P direction=nearest.sub(c);double dl=direction.len();if(dl>0) {
@@ -189,8 +190,7 @@ final class MasterPlanGenerator {
  }
  private static Way makeWay(Site s,List<P> points,DataSet ds,Result out,boolean closed) {
   Way w=new Way();for(P p:points)w.addNode(s.node(p));if(closed)w.addNode(w.getNode(0));
-  Set<Node> added=Collections.newSetFromMap(new IdentityHashMap<>());
-  for(Node n:w.getNodes())if(added.add(n)&&n.isNew())out.commands.add(new AddCommand(ds,n));
+  for(Node n:w.getNodes())if(n.isNew()&&s.scheduledNodes.add(n))out.commands.add(new AddCommand(ds,n));
   out.commands.add(new AddCommand(ds,w));out.created.add(w);return w;
  }
  private static P centroid(List<P> p){double x=0,y=0;for(P q:p){x+=q.x;y+=q.y;}return new P(x/p.size(),y/p.size());}
