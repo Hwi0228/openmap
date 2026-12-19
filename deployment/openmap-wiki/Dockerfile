@@ -18,7 +18,7 @@ RUN cd node_modules/ip-location-api \
     && ILA_FIELDS=country npm run updatedb
 
 WORKDIR /opt/thetree/frontend
-RUN printf 'SKIN_NAME=liberty\n' > .env.local \
+RUN printf 'SKIN_NAME=liberty\\n' > .env.local \
     && npm ci --include=dev \
     && npm run build
 RUN mkdir -p /opt/thetree/skins/liberty \
@@ -39,8 +39,9 @@ COPY bootstrap-admin.cjs ./bootstrap-admin.cjs
 COPY entrypoint.sh /usr/local/bin/openmap-wiki-entrypoint
 COPY normalize-mongodb-uri.cjs /usr/local/bin/normalize-mongodb-uri.cjs
 COPY render-port-fix.cjs /usr/local/lib/render-port-fix.cjs
+COPY search-index-bootstrap.cjs /usr/local/lib/search-index-bootstrap.cjs
 RUN chmod +x /usr/local/bin/openmap-wiki-entrypoint
 
 EXPOSE 3000
 ENTRYPOINT ["/usr/local/bin/openmap-wiki-entrypoint"]
-CMD ["node", "--require", "/usr/local/lib/render-port-fix.cjs", "main.js"]
+CMD ["node", "--require", "/usr/local/lib/search-index-bootstrap.cjs", "--require", "/usr/local/lib/render-port-fix.cjs", "main.js"]
